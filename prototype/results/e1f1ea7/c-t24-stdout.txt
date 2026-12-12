@@ -1,0 +1,125 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test depth_4_single_run ... ignored, heavy: run in the lab
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test circuit::tests::blake2s_gadget_matches_hash_pair ... ok
+test circuit::tests::sha256_gadget_matches_hash_pair ... ok
+test tree::tests::pedersen_node_gadget_matches_native ... ok
+test tree::tests::pedersen_tree_paths_recompute_root ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.75s
+
+
+running 2 tests
+test forged_proof_is_bound_to_its_statement ... ok
+test forged_proof_of_inflation_verifies_under_the_curve_family_alone ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.91s
+
+
+running 3 tests
+test breakdown_figures_are_in_range ... ok
+test curve_family_suite ... ok
+test false_cases_are_rejected_by_the_constraint_system ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 340.36s
+
+
+running 8 tests
+test blake2s::tests::blake2s_matches_reference ... ok
+test blake2s::tests::report_circuit_size_33_bytes ... ok
+test blake2s::tests::wrong_digest_does_not_prove ... ok
+test sha256::tests::report_circuit_size_33_bytes ... ok
+test sha256::tests::sha256_matches_reference ... ok
+test sha256::tests::wrong_digest_does_not_prove ... ok
+test statement::tests::rejections_map_to_prove_errors ... ok
+test tree::tests::poseidon_tree_paths_recompute_root ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.06s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test false_cases_are_rejected_by_the_circuit ... ignored, heavy: run in the lab
+test hash_family_suite ... ignored, heavy: run in the lab
+test honest_proves_and_verifies ... ignored, heavy: run in the lab
+test proof_hides_witness_config ... ignored, heavy: run in the lab
+
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test check::tests::check_accepts_honest ... ok
+test check::tests::check_rejects_every_false_case ... ok
+test testkit::tests::paths_for_aliased_position_use_low_bits ... ok
+test testkit::tests::suite_fails_for_accept_everything_family - should panic ... ok
+test testkit::tests::suite_fails_for_lax_verifier - should panic ... ok
+test testkit::tests::suite_passes_for_fake_family ... ok
+test tests::nullifier_depends_on_position ... ok
+test tests::pair_is_sha256_and_blake2s ... ok
+test tests::preimage_layouts ... ok
+test tree::tests::path_panics_beyond_depth - should panic ... ok
+test tree::tests::tree_paths_recompute_root ... ok
+test tree::tests::tree_root_changes_on_append ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+test a_broken_curve_alone_cannot_counterfeit ... ignored, heavy: run in the lab
+test a_broken_curve_alone_cannot_double_spend ... ignored, heavy: run in the lab
+test both_trees_hold_the_same_leaves ... ok
+test double_spend_is_rejected ... ignored, heavy: run in the lab
+test duplicate_nullifier_in_tx ... ok
+test duplicate_nullifier_in_tx_leaves_ledger_unchanged ... ignored, heavy: run in the lab
+test full_tree_is_rejected_before_any_change ... ok
+test honest_tx_is_applied_and_outputs_become_spendable ... ignored, heavy: run in the lab
+test hostile_length_prefix_is_rejected ... ok
+test missing_or_garbage_proof_is_rejected ... ignored, heavy: run in the lab
+test noncanonical_root_rejected ... ok
+test proofs_from_another_tx_do_not_transfer ... ignored, heavy: run in the lab
+test root_exactly_at_modulus_is_malformed ... ok
+test serialisation_round_trips ... ok
+test tampered_statement_fails_both_proofs ... ignored, heavy: run in the lab
+test unknown_root_is_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

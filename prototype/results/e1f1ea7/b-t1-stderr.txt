@@ -1,0 +1,2 @@
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running `target/release/bench --depth 32 --runs 5 --out results/bench-depth32-t1.json`

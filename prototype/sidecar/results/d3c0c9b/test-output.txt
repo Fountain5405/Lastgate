@@ -1,0 +1,132 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test boundaries_satisfy ... ok
+test carries_with_borrow_satisfy ... ok
+test degree_is_three ... ok
+test each_constraint_group_is_live ... ok
+test every_cell_is_pinned_or_listed_free ... ok
+test every_polynomial_fires ... ok
+test fee_changes_are_caught ... ok
+test limb_of_65536_is_rejected_on_an_input ... ok
+test limb_of_65536_is_rejected_on_an_output ... ok
+test reference_and_table_agree_on_mutations ... ok
+test same_leaf_twice_with_equal_amounts_is_accepted_by_the_table ... ok
+test valid_instances_satisfy ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.26s
+
+
+running 9 tests
+test h2_is_truncated_permutation_and_order_matters ... ok
+test hs_one_block_is_one_permutation_with_tag_in_capacity ... ok
+test hs_rejects_other_lengths - should panic ... ok
+test hs_second_block_overwrites_rate_and_keeps_capacity ... ok
+test hs_three_blocks_are_three_chained_permutations ... ok
+test limbs_are_low_first_sixteen_bits ... ok
+test permutation_matches_plonky3_published_vector ... ok
+test tag_constants_are_one_to_five ... ok
+test tags_separate_hashes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test multistark_old_parameters_fail ... ok
+test multistark_parameters_reach_100_bits ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 14 tests
+test equal_markers_rejected_before_decoding ... ok
+test garbage_is_rejected_without_panic ... ok
+test hiding_floor_formula ... ok
+test invalid_witness_gives_no_accepted_proof ... ok
+test prove_refuses_below_hiding_floor ... ok
+test roundtrip_each_extension ... ok
+test roundtrip_heights ... ok
+test same_leaf_twice_rejected_by_verifier ... ok
+test security_is_monotone_in_queries ... ok
+test security_of_proof_matches_security ... ok
+test truncated_proof_rejected ... ok
+test two_proofs_of_one_instance_differ ... ok
+test wrong_public_inputs_rejected ... ok
+test wrong_settings_rejected ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+
+running 20 tests
+test altered_amount ... ok
+test altered_output ... ok
+test balance_only_mod_2_64 ... ok
+test boundaries_pass ... ok
+test derived_values_match_written_out_messages ... ok
+test marker_of_another_record ... ok
+test never_inserted_index_verifies_against_zero_leaf ... ok
+test public_values_layout ... ok
+test same_leaf_twice ... ok
+test single_leaf_at_index_0_and_1 ... ok
+test swapped_markers ... ok
+test tree_path_roundtrip ... ok
+test two_leaves_at_2_pow_31 ... ok
+test unbalanced ... ok
+test unrelated_leaves_never_land_on_note_indices ... ok
+test valid_instances_pass ... ok
+test wrong_index ... ok
+test wrong_marker ... ok
+test wrong_path ... ok
+test wrong_secret ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 11 tests
+test build_is_single_threaded ... ok
+test fit_meets_target_and_is_minimal ... ok
+test fit_rejects_site_above_19_bits ... ok
+test fit_rejects_work_above_2_20 ... ok
+test fit_respects_grinding_limit ... ok
+test fit_respects_hiding_floor ... ok
+test grid_size ... ok
+test rating_is_non_decreasing_in_queries ... ok
+test reachable_counts ... ok
+test sampled_fits_meet_their_targets ... ok
+test unreachable_target_is_none ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 253.42s
+
+
+running 9 tests
+test digests_land_where_the_layout_says ... ok
+test every_row_is_the_reference_permutation ... ok
+test invalid_witness_does_not_panic ... ok
+test out_of_range_limb_is_peeled_not_rejected ... ok
+test p_width_matches_library ... ok
+test registers_and_accumulators ... ok
+test selector_table_shape ... ok
+test selectors_reject_other_heights - should panic ... ok
+test trace_satisfies_the_selector_lines ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

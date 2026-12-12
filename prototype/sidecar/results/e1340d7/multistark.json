@@ -1,0 +1,86 @@
+{
+  "derived_parameters": {
+    "commitment_ood_samples": 1,
+    "final_folding_grinding_bits": 0,
+    "folding_schedule": [
+      4,
+      4,
+      4
+    ],
+    "grinding_work_log2": null,
+    "max_grinding_bits_at_one_site": 0,
+    "rounds": [
+      {
+        "grinding_bits_folding": 0,
+        "grinding_bits_queries": 0,
+        "ood_samples": 1,
+        "queries": 109
+      },
+      {
+        "grinding_bits_folding": 0,
+        "grinding_bits_queries": 0,
+        "ood_samples": 1,
+        "queries": 42
+      }
+    ],
+    "stacked_num_variables": 15,
+    "starting_folding_grinding_bits": 0,
+    "terminal": {
+      "grinding_bits": 0,
+      "queries": 26
+    }
+  },
+  "git_commit": "e1340d7",
+  "hash": "Keccak-256 byte path (Merkle trees and transcript)",
+  "label": "NOT zero-knowledge; shape comparison only",
+  "parallel_feature": false,
+  "plonky3_version": "0.8.0",
+  "proof_bytes": 88047,
+  "public_bytes": 208,
+  "security_report": {
+    "terms": [
+      {
+        "bits": 233.383451156221,
+        "component": null,
+        "label": "constraint-batching"
+      },
+      {
+        "bits": 238.87071698305502,
+        "component": null,
+        "label": "zerocheck"
+      },
+      {
+        "bits": 236.87071698305502,
+        "component": null,
+        "label": "constraint-sumcheck"
+      },
+      {
+        "bits": 100.21220013467718,
+        "component": "main-pcs",
+        "label": "whir-opening"
+      },
+      {
+        "bits": 128.0,
+        "component": null,
+        "label": "commitment-and-transcript-collision"
+      }
+    ],
+    "total_bits_johnson_bound": 100.21220012845112,
+    "unassessed_components": []
+  },
+  "settings": {
+    "challenge_field_degree": 8,
+    "collision_resistance_bits": 128,
+    "crate": "p3-multi-stark with WHIR",
+    "folding_factor": 4,
+    "log_trace_height": 7,
+    "per_term_security_bits": 101,
+    "pow_bits_budget_per_site": 0,
+    "soundness_type": "JohnsonBound (the library's no-conjecture setting)",
+    "starting_log_inv_rate": 2,
+    "sumcheck_grinding_bits": 0
+  },
+  "target_bits": 100,
+  "threads": 1,
+  "verified": true
+}

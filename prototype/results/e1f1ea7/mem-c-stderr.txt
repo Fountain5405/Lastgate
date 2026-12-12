@@ -1,0 +1,21 @@
+   Compiling ahash v0.8.16
+   Compiling syn v1.0.109
+   Compiling num-bigint v0.4.8
+   Compiling ark-serialize v0.6.0
+   Compiling ark-ff v0.6.0
+   Compiling derivative v2.2.0
+   Compiling ark-poly v0.6.0
+   Compiling ark-ec v0.6.0
+   Compiling ark-relations v0.6.0
+   Compiling ark-snark v0.6.0
+   Compiling ark-r1cs-std v0.6.0
+   Compiling ark-bls12-381 v0.6.0
+   Compiling ark-crypto-primitives v0.6.0
+   Compiling ark-ed-on-bls12-381 v0.6.0
+   Compiling ark-groth16 v0.6.0
+   Compiling curvefam v0.1.0 (prototype/crates/curvefam)
+    Finished `release` profile [optimized] target(s) in 20.27s
+     Running unittests src/lib.rs (target/release/deps/curvefam-430b1b15df3bb35a)
+     Running tests/forgery.rs (target/release/deps/forgery-cecf5dd331f9f81e)
+     Running tests/suite.rs (target/release/deps/suite-1bd2fb13b4957bb6)
+   Doc-tests curvefam

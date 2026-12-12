@@ -1,0 +1,29 @@
+
+running 4 tests
+test circuit::tests::blake2s_gadget_matches_hash_pair ... ok
+test circuit::tests::sha256_gadget_matches_hash_pair ... ok
+test tree::tests::pedersen_node_gadget_matches_native ... ok
+test tree::tests::pedersen_tree_paths_recompute_root ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.14s
+
+
+running 2 tests
+test forged_proof_is_bound_to_its_statement ... ok
+test forged_proof_of_inflation_verifies_under_the_curve_family_alone ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.37s
+
+
+running 3 tests
+test breakdown_figures_are_in_range ... ok
+test curve_family_suite ... ok
+test false_cases_are_rejected_by_the_constraint_system ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 256.52s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,227 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling autocfg v1.5.1
+   Compiling serde v1.0.230
+   Compiling libc v0.2.191
+   Compiling rand_core v0.10.1
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.4
+   Compiling paste v1.0.15
+   Compiling cpufeatures v0.3.1
+   Compiling either v1.19.0
+   Compiling pin-project-lite v0.2.19
+   Compiling tracing-core v0.1.36
+   Compiling p3-maybe-rayon v0.8.0
+   Compiling chacha20 v0.10.2
+   Compiling thiserror v2.0.21
+   Compiling scopeguard v1.2.0
+   Compiling crunchy v0.2.4
+   Compiling tiny-keccak v2.0.2
+   Compiling itertools v0.15.0
+   Compiling lock_api v0.4.14
+   Compiling libm v0.2.16
+   Compiling num-traits v0.2.19
+   Compiling foldhash v0.2.0
+   Compiling spin v0.12.3
+   Compiling equivalent v1.0.3
+   Compiling allocator-api2 v0.2.22
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling hashbrown v0.17.2
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.5.1
+   Compiling rand v0.10.5
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+   Compiling cobs v0.3.0
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing v0.1.44
+   Compiling p3-util v0.8.0
+   Compiling postcard v1.2.0
+   Compiling p3-field v0.8.0
+   Compiling p3-matrix v0.8.0
+   Compiling p3-symmetric v0.8.0
+   Compiling p3-keccak v0.8.0
+   Compiling p3-challenger v0.8.0
+   Compiling p3-dft v0.8.0
+   Compiling p3-air v0.8.0
+   Compiling p3-multilinear-util v0.8.0
+   Compiling p3-binary-field v0.8.0
+   Compiling p3-commit v0.8.0
+   Compiling p3-mds v0.8.0
+   Compiling p3-zk-codes v0.8.0
+   Compiling p3-poseidon2 v0.8.0
+   Compiling p3-poseidon1 v0.8.0
+   Compiling p3-lookup v0.8.0
+   Compiling p3-poseidon2-air v0.8.0
+   Compiling p3-security v0.8.0
+   Compiling p3-merkle-tree v0.8.0
+   Compiling p3-monty-31 v0.8.0
+   Compiling p3-uni-stark v0.8.0
+   Compiling p3-fri v0.8.0
+   Compiling p3-koala-bear v0.8.0
+   Compiling p3-sumcheck v0.8.0
+   Compiling p3-bus v0.8.0
+   Compiling p3-whir v0.8.0
+   Compiling p3-multi-stark v0.8.0
+   Compiling sidecar v0.1.0 (<job>/prototype/sidecar)
+    Finished `release` profile [optimized] target(s) in 33.77s
+     Running unittests src/lib.rs (target/release/deps/sidecar-93f62cc2159dc9ef)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/measure.rs (target/release/deps/measure-b689432641a4fce8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/multistark_reading.rs (target/release/deps/multistark_reading-f1f9bb627f2a4d17)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/air.rs (target/release/deps/air-56e296edee759590)
+
+running 15 tests
+test boundaries_satisfy ... ok
+test carries_with_borrow_satisfy ... ok
+test degree_is_three ... ok
+test each_constraint_group_is_live ... ok
+test every_cell_is_pinned_or_listed_free ... ok
+test every_polynomial_fires ... ok
+test fee_changes_are_caught ... ok
+test limb_of_65536_is_rejected_on_an_input ... ok
+test limb_of_65536_is_rejected_on_an_output ... ok
+test reference_and_table_agree_on_mutations ... ok
+test repeated_table_is_rejected_by_the_table ... ok
+test repeated_valid_table_is_harmless ... ok
+test same_leaf_twice_with_equal_amounts_is_accepted_by_the_table ... ok
+test trace_of_the_wrong_height_is_not_satisfying ... ok
+test valid_instances_satisfy ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.43s
+
+     Running tests/hash.rs (target/release/deps/hash-604a6d568c95b7ed)
+
+running 9 tests
+test h2_is_truncated_permutation_and_order_matters ... ok
+test hs_one_block_is_one_permutation_with_tag_in_capacity ... ok
+test hs_rejects_other_lengths - should panic ... ok
+test hs_second_block_overwrites_rate_and_keeps_capacity ... ok
+test hs_three_blocks_are_three_chained_permutations ... ok
+test limbs_are_low_first_sixteen_bits ... ok
+test permutation_matches_plonky3_published_vector ... ok
+test tag_constants_are_one_to_five ... ok
+test tags_separate_hashes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/multistark.rs (target/release/deps/multistark-a2423d15483fd888)
+
+running 3 tests
+test multistark_old_parameters_fail ... ok
+test multistark_parameters_reach_100_bits ... ok
+test multistark_term_target_101_is_the_smallest ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/prove.rs (target/release/deps/prove-f245a6856f28d85b)
+
+running 19 tests
+test equal_markers_rejected_before_decoding ... ok
+test field_bits_are_the_floor_of_degree_times_log2_p ... ok
+test garbage_is_rejected_without_panic ... ok
+test hiding_floor_formula ... ok
+test invalid_witness_gives_no_accepted_proof ... ok
+test proof_at_double_height_is_rejected ... ok
+test prove_refuses_a_trace_of_the_wrong_shape ... ok
+test prove_refuses_below_hiding_floor ... ok
+test roundtrip_each_extension ... ok
+test roundtrip_heights ... ok
+test same_leaf_twice_rejected_by_verifier ... ok
+test security_is_monotone_in_queries ... ok
+test security_of_proof_matches_security ... ok
+test settings_with_unsupported_height_are_rejected_not_panicked ... ok
+test truncated_proof_rejected ... ok
+test two_proofs_of_one_instance_differ ... ok
+test unbalanced_proof_at_double_height_is_rejected ... ok
+test wrong_public_inputs_rejected ... ok
+test wrong_settings_rejected ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+     Running tests/reference.rs (target/release/deps/reference-4b2ad5fa010ea70f)
+
+running 20 tests
+test altered_amount ... ok
+test altered_output ... ok
+test balance_only_mod_2_64 ... ok
+test boundaries_pass ... ok
+test derived_values_match_written_out_messages ... ok
+test marker_of_another_record ... ok
+test never_inserted_index_verifies_against_zero_leaf ... ok
+test public_values_layout ... ok
+test same_leaf_twice ... ok
+test single_leaf_at_index_0_and_1 ... ok
+test swapped_markers ... ok
+test tree_path_roundtrip ... ok
+test two_leaves_at_2_pow_31 ... ok
+test unbalanced ... ok
+test unrelated_leaves_never_land_on_note_indices ... ok
+test valid_instances_pass ... ok
+test wrong_index ... ok
+test wrong_marker ... ok
+test wrong_path ... ok
+test wrong_secret ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/search.rs (target/release/deps/search-8c823573e79108d7)
+
+running 12 tests
+test build_is_single_threaded ... ok
+test fit_meets_target_and_is_minimal ... ok
+test fit_rejects_site_above_19_bits ... ok
+test fit_rejects_work_above_2_20 ... ok
+test fit_reports_why_a_point_does_not_fit ... ok
+test fit_respects_grinding_limit ... ok
+test fit_respects_hiding_floor ... ok
+test grid_size ... ok
+test rating_is_non_decreasing_in_queries ... ok
+test reachable_counts ... ok
+test sampled_fits_meet_their_targets ... ok
+test unreachable_target_is_none ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 481.99s
+
+     Running tests/trace.rs (target/release/deps/trace-31ee83b9808476eb)
+
+running 9 tests
+test digests_land_where_the_layout_says ... ok
+test every_row_is_the_reference_permutation ... ok
+test invalid_witness_does_not_panic ... ok
+test out_of_range_limb_is_peeled_not_rejected ... ok
+test p_width_matches_library ... ok
+test registers_and_accumulators ... ok
+test selector_table_shape ... ok
+test selectors_reject_other_heights - should panic ... ok
+test trace_satisfies_the_selector_lines ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests sidecar
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

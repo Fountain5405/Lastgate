@@ -1,0 +1,14 @@
+commit d3c0c9b329a790445ffbf3ec8526d1d093025ecc
+start 2026-12-09T17:32:15Z
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo 1.99.1 (5f94df478 2026-08-27)
+Model name: AMD Ryzen 9 5900XT 16-Core Processor
+Thread(s) per core: 2
+Core(s) per socket: 16
+Socket(s): 1
+memory total GB: 31
+load: 0.08 0.02 0.01 1/540 706777
+note: the machine runs the reference monerod (testnet) at all times; not a timing run
+step a start 2026-12-09T17:32:42Z
+step c start 2026-12-09T17:37:00Z
+end 2026-12-09T17:37:00Z load: 1.01 0.77 0.37 1/541 709935

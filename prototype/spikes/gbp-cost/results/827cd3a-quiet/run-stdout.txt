@@ -1,0 +1,11 @@
+positive check k=8: verify OK
+negative check k=8: wrong constant rejected OK
+k8: gates 256 setup 3.8 ms prove [47.939059, 47.556696, 47.668116000000005] verify [4.0907089999999995, 4.135853999999999, 4.121488] proof 929 B (prove OK, verify OK)
+k9: gates 512 setup 7.6 ms prove [94.892494, 92.922212, 94.10067799999999] verify [7.215714, 7.1658290000000004, 7.221776] proof 993 B (prove OK, verify OK)
+k12: gates 4096 setup 60.7 ms prove [721.951907, 711.432411, 711.022796] verify [45.849641, 45.964687999999995, 45.716839] proof 1185 B (prove OK, verify OK)
+k15: gates 32768 setup 486.1 ms prove [5796.106498, 5747.124215000001, 5738.133002] verify [364.3569, 353.651252, 357.08542] proof 1377 B (prove OK, verify OK)
+k16: gates 65536 setup 971.1 ms prove [11520.016073, 11532.581018, 11483.053908] verify [731.593154, 724.992208, 725.7773579999999] proof 1441 B (prove OK, verify OK)
+k17: gates 131072 setup 1942.4 ms prove [23127.322078999998] verify [1444.827973] proof 1505 B (prove OK, verify OK)
+k18: gates 262144 setup 3885.6 ms prove [46253.433033] verify [2881.11046] proof 1569 B (prove OK, verify OK)
+k19: gates 524288 setup 7769.9 ms prove [93295.003591] verify [5737.123539] proof 1633 B (prove OK, verify OK)
+k20: gates 1048576 setup 15615.0 ms prove [184429.713789] verify [11439.436209] proof 1697 B (prove OK, verify OK)

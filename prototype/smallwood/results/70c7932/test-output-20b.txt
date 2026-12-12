@@ -1,0 +1,28 @@
+
+running 4 tests
+test every_97th_byte ... ok
+test every_byte ... ok
+test noncanonical_word ... ok
+test truncated_and_extended ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1220.33s
+
+
+running 8 tests
+test absorb_states_match_kat ... ok
+test chal_is_pure_and_labels_differ ... ok
+test challenge_vectors ... ok
+test hash_vectors ... ok
+test init_with_public_struct_uses_52_words ... ok
+test leaf_set_shape_and_k_not_123_hook ... ok
+test sampling_vectors ... ok
+test stream_f_canonical ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test counting_argument_on_the_real_point_sets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

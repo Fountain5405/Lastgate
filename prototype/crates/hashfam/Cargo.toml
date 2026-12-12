@@ -1,0 +1,18 @@
+[package]
+name = "hashfam"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+# Test-only hooks (a deliberately unsound circuit variant, a carry override). Off by default.
+test-hooks = []
+
+[dependencies]
+plonky2 = "1.1.0"
+anyhow = "1"
+record = { path = "../record" }
+
+[dev-dependencies]
+sha2 = "0.11"
+blake2 = "0.11"
+record = { path = "../record", features = ["testkit"] }

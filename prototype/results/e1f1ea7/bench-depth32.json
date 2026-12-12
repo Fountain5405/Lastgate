@@ -1,0 +1,59 @@
+{
+  "commit": "e1f1ea7",
+  "cpu": "AMD Ryzen 9 5900XT 16-Core Processor",
+  "curve": {
+    "breakdown": {
+      "blake2s_per_block": 21280,
+      "pedersen_per_level": 3183,
+      "sha256_per_block": 39827
+    },
+    "constraints": 1071727,
+    "id": "curve/groth16-bls12-381",
+    "proof_bytes": 192,
+    "prove_s": [
+      23.070666134,
+      23.253516269,
+      23.063421293,
+      23.173641363,
+      23.262248107
+    ],
+    "setup_s": 16.120731156,
+    "verify_ms": [
+      3.02732,
+      3.127533,
+      3.0190669999999997,
+      4.56186,
+      4.553034
+    ]
+  },
+  "depth": 32,
+  "hash": {
+    "build_s": 7.984963298,
+    "degree_bits": 17,
+    "id": "hash/plonky2-poseidon-goldilocks",
+    "proof_bytes": 168628,
+    "prove_s": [
+      7.7177217129999995,
+      7.486944627,
+      7.497144202,
+      7.203683479,
+      7.351034539
+    ],
+    "verify_ms": [
+      5.881539,
+      6.095961,
+      5.8464160000000005,
+      6.506681,
+      6.125211999999999
+    ]
+  },
+  "notes": [
+    "hash.prove_s includes one internal verification of the proof just made; see hash.verify_ms for what one verification costs.",
+    "curve.prove_s includes two syntheses of the constraint system: one to check satisfiability, one inside Groth16. A bare Groth16 prover does one."
+  ],
+  "peak_rss_kb": 7057472,
+  "peak_rss_note": "whole process, both families resident",
+  "runs": 5,
+  "threads": 24,
+  "tx_bytes": 169156
+}

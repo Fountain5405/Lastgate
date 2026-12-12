@@ -1,0 +1,7 @@
+fixed_mul: gates_before_padding=20269 degree_bits=16 build_ms=3538 prove_ms_mean=3744 verify_ms_mean=5.5 proof_bytes=162628
+fixed_mul_64: gates_before_padding=5269 degree_bits=14 build_ms=627 prove_ms_mean=1159 verify_ms_mean=6.0 proof_bytes=149892
+var_mul: gates_before_padding=129632 degree_bits=18 build_ms=16069 prove_ms_mean=15703 verify_ms_mean=6.3 proof_bytes=183584
+scalar_arith: gates_before_padding=80 degree_bits=14 build_ms=629 prove_ms_mean=1122 verify_ms_mean=5.0 proof_bytes=149588
+commitment: gates_before_padding=25799 degree_bits=16 build_ms=2787 prove_ms_mean=3809 verify_ms_mean=7.6 proof_bytes=162628
+one_input: gates_before_padding=196380 degree_bits=18 build_ms=15403 prove_ms_mean=16257 verify_ms_mean=10.3 proof_bytes=183584
+tx_2in_2out: gates_before_padding=444360 degree_bits=19 build_ms=33739 prove_ms_mean=34211 verify_ms_mean=10.3 proof_bytes=191216

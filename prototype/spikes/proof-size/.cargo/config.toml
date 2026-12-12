@@ -1,0 +1,2 @@
+[env]
+RUSTC_BOOTSTRAP = "plonky2_field"

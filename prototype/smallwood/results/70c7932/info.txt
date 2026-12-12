@@ -1,0 +1,46 @@
+Measuring run of stage D1 (SmallWood+ proof of the stage A statement), lab job 20.
+
+commit measured: 70c7932 (the tree was sent as an archive of prototype/ at that commit)
+commands, from prototype/smallwood, each under /usr/bin/time -v with a 20-minute timeout, no retries:
+  a. cargo test --release --locked -- --include-ignored --test-threads=1
+  b. CARGO_TARGET_DIR=target-measure cargo build --release --locked --bin measure
+  c. target-measure/release/measure info
+  d. target-measure/release/measure size --lambda L --log-n n --proofs 5 --seed 1   (L in 128, 100; n in 10..16)
+  e. target-measure/release/measure sweep --lambda L --log-n n --seed 1              (L in 128, 100; n in 12, 14, 16)
+exit codes: step a 124 (stopped by the 20-minute timeout, see below); every other step 0
+
+step a, what ran: 94 tests in 14 test binaries passed, 0 failed, among them the two long forgery tests
+  (tightness, factor_q). In the tamper tests, every_97th_byte passed and every_byte was still running
+  when the timeout stopped the step. The remaining tamper tests and the test binaries after it
+  (transcript, zk_structure) did not run in this job. The 20-minute limit was the requester's own
+  number and was too short for every_byte on one thread.
+
+follow-up job 20b, same commit, same machine and conditions, reusing job 20's build (nothing recompiled):
+  cargo test --release --locked --test tamper --test transcript --test zk_structure -- --include-ignored --test-threads=1
+  under /usr/bin/time -v with a 60-minute limit; exit code 0; 13 tests passed, 0 failed:
+  tamper 4 of 4 in 1,220.33 s (every_97th_byte, every_byte, noncanonical_word, truncated_and_extended),
+  transcript 8 of 8, zk_structure 1 of 1. Run 2026-12-10 00:29:48 to 00:50:09 UTC; peak 31.7 MB.
+  Files: test-output-20b.txt, time-v-tests-20b.txt, tests-20b-exit-code.txt (renamed from the lab's
+  test-output.txt, time-v-tests.txt, exit-code.txt; contents unedited, checksums verified before renaming).
+  Jobs 20 and 20b together: 107 tests passed, 0 failed, every test of the suite run once.
+
+the measured binary: built in step b with default features, after and apart from the test build
+  (the test build switches on the test-only cargo feature); its sha256 is in measure-binary-sha256.txt
+
+machine: one desktop machine, AMD Ryzen 5 5600G (6 cores / 12 threads), 14 GB RAM, Linux 6.8
+  (the same machine as stage A's final run)
+toolchain: rustc 1.99.1 (2026-10-13), cargo 1.99.1
+governor during the run: performance
+threads used by the prover and verifier: 1
+run: 2026-12-09 23:58:48 to 2026-12-10 00:21:07 UTC, in a service with no network, no swap,
+  a 4 GB memory cap and a 2-hour limit; nice 0; no pinning
+idle: the machine was quiet for 5 minutes before the start; a check every 30 s during the run found
+  no other build, node or heavy process
+memory: per-process peaks are in the time-v-*.txt files (about 18 MB for a size run at 4096 leaves,
+  about 190 MB at 65,536 leaves, about 525 MB for a sweep at 65,536 leaves, about 606 MB for the
+  compile steps)
+
+files here: test-output.txt, info.json, 14 size-*.json, 6 sweep-*.json, the time-v file and the
+  exit-code file of each step, measure-binary-sha256.txt. They are the files the run wrote,
+  unedited, and match the lab's checksums. Machine name, user name and paths are removed from this
+  file; the lab's own logs (stdout, stderr, load and memory samples) are not copied here.

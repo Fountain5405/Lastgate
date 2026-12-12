@@ -1,0 +1,12 @@
+[package]
+name = "record"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+testkit = ["dep:rand"]
+
+[dependencies]
+sha2 = "0.11"
+blake2 = "0.11"
+rand = { version = "0.8", optional = true }

@@ -1,0 +1,24 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling serde_core v1.0.229
+   Compiling syn v1.0.109
+   Compiling num-traits v0.2.19
+   Compiling once_cell v1.21.4
+   Compiling log v0.4.35
+   Compiling ahash v0.8.16
+   Compiling quote v1.0.47
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling syn v3.0.10
+   Compiling num-bigint v0.4.8
+   Compiling num-iter v0.1.46
+   Compiling num-rational v0.4.2
+   Compiling serde_derive v1.0.229
+   Compiling num v0.4.3
+   Compiling unroll v0.1.5
+   Compiling serde v1.0.229
+   Compiling plonky2_field v1.0.0
+   Compiling hashbrown v0.14.5
+   Compiling plonky2 v1.1.0
+   Compiling hashfam v0.1.0 (prototype/crates/hashfam)
+    Finished `release` profile [optimized] target(s) in 8.14s
+     Running tests/carry.rs (target/release/deps/carry-77bdae4c2bc25e05)

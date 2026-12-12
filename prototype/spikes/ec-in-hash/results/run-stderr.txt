@@ -1,0 +1,178 @@
+warning: associated functions `convert` and `is_safe_curve` are never used
+  --> src/ported/ecdsa/curve/curve_types.rs:30:8
+   |
+15 | pub trait Curve: 'static + Sync + Sized + Copy + Debug {
+   |           ----- associated functions in this trait
+...
+30 |     fn convert(x: Self::ScalarField) -> CurveScalar<Self> {
+   |        ^^^^^^^
+...
+34 |     fn is_safe_curve() -> bool {
+   |        ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated function `batch_to_projective` is never used
+  --> src/ported/ecdsa/curve/curve_types.rs:78:12
+   |
+49 | impl<C: Curve> AffinePoint<C> {
+   | ----------------------------- associated function in this implementation
+...
+78 |     pub fn batch_to_projective(affine_points: &[Self]) -> Vec<ProjectivePoint<C>> {
+   |            ^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `batch_to_affine`, `add_slices`, and `neg` are never used
+   --> src/ported/ecdsa/curve/curve_types.rs:173:12
+    |
+145 | impl<C: Curve> ProjectivePoint<C> {
+    | --------------------------------- associated items in this implementation
+...
+173 |     pub fn batch_to_affine(proj_points: &[Self]) -> Vec<AffinePoint<C>> {
+    |            ^^^^^^^^^^^^^^^
+...
+220 |     pub fn add_slices(a: &[Self], b: &[Self]) -> Vec<Self> {
+    |            ^^^^^^^^^^
+...
+229 |     pub fn neg(&self) -> Self {
+    |            ^^^
+
+warning: function `base_to_scalar` is never used
+   --> src/ported/ecdsa/curve/curve_types.rs:280:8
+    |
+280 | pub fn base_to_scalar<C: Curve>(x: C::BaseField) -> C::ScalarField {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `scalar_to_base` is never used
+   --> src/ported/ecdsa/curve/curve_types.rs:284:8
+    |
+284 | pub fn scalar_to_base<C: Curve>(x: C::ScalarField) -> C::BaseField {
+    |        ^^^^^^^^^^^^^^
+
+warning: methods `zero_biguint`, `mul_add_biguint`, `div_rem_biguint`, `div_biguint`, and `rem_biguint` are never used
+  --> src/ported/ecdsa/gadgets/biguint.rs:35:8
+   |
+32 | pub trait CircuitBuilderBiguint<F: RichField + Extendable<D>, const D: usize> {
+   |           --------------------- methods in this trait
+...
+35 |     fn zero_biguint(&mut self) -> BigUintTarget;
+   |        ^^^^^^^^^^^^
+...
+60 |     fn mul_add_biguint(
+   |        ^^^^^^^^^^^^^^^
+...
+67 |     fn div_rem_biguint(
+   |        ^^^^^^^^^^^^^^^
+...
+73 |     fn div_biguint(&mut self, a: &BigUintTarget, b: &BigUintTarget) -> BigUintTarget;
+   |        ^^^^^^^^^^^
+74 |
+75 |     fn rem_biguint(&mut self, a: &BigUintTarget, b: &BigUintTarget) -> BigUintTarget;
+   |        ^^^^^^^^^^^
+
+warning: struct `BigUintDivRemGenerator` is never constructed
+   --> src/ported/ecdsa/gadgets/biguint.rs:317:8
+    |
+317 | struct BigUintDivRemGenerator<F: RichField + Extendable<D>, const D: usize> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `to_vec` is never used
+  --> src/ported/ecdsa/gadgets/curve.rs:22:12
+   |
+21 | impl<C: Curve> AffinePointTarget<C> {
+   | ----------------------------------- method in this implementation
+22 |     pub fn to_vec(&self) -> Vec<NonNativeTarget<C::BaseField>> {
+   |            ^^^^^^
+
+warning: methods `connect_affine_point`, `curve_conditional_neg`, and `curve_scalar_mul` are never used
+  --> src/ported/ecdsa/gadgets/curve.rs:30:8
+   |
+27 | pub trait CircuitBuilderCurve<F: RichField + Extendable<D>, const D: usize> {
+   |           ------------------- methods in this trait
+...
+30 |     fn connect_affine_point<C: Curve>(
+   |        ^^^^^^^^^^^^^^^^^^^^
+...
+42 |     fn curve_conditional_neg<C: Curve>(
+   |        ^^^^^^^^^^^^^^^^^^^^^
+...
+70 |     fn curve_scalar_mul<C: Curve>(
+   |        ^^^^^^^^^^^^^^^^
+
+warning: method `if_affine_point` is never used
+  --> src/ported/ecdsa/gadgets/curve_windowed_mul.rs:35:8
+   |
+23 | pub trait CircuitBuilderWindowedMul<F: RichField + Extendable<D>, const D: usize> {
+   |           ------------------------- method in this trait
+...
+35 |     fn if_affine_point<C: Curve>(
+   |        ^^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> src/ported/ecdsa/gadgets/nonnative.rs:42:8
+    |
+ 28 | pub trait CircuitBuilderNonNative<F: RichField + Extendable<D>, const D: usize> {
+    |           ----------------------- methods in this trait
+...
+ 42 |     fn zero_nonnative<FF: PrimeField>(&mut self) -> NonNativeTarget<FF>;
+    |        ^^^^^^^^^^^^^^
+...
+ 70 |     fn if_nonnative<FF: PrimeField>(
+    |        ^^^^^^^^^^^^
+...
+ 77 |     fn add_many_nonnative<FF: PrimeField>(
+    |        ^^^^^^^^^^^^^^^^^^
+...
+ 95 |     fn mul_many_nonnative<FF: PrimeField>(
+    |        ^^^^^^^^^^^^^^^^^^
+...
+105 |     fn reduce<FF: Field>(&mut self, x: &BigUintTarget) -> NonNativeTarget<FF>;
+    |        ^^^^^^
+106 |
+107 |     fn reduce_nonnative<FF: Field>(&mut self, x: &NonNativeTarget<FF>) -> NonNativeTarget<FF>;
+    |        ^^^^^^^^^^^^^^^^
+108 |
+109 |     fn bool_to_nonnative<FF: Field>(&mut self, b: &BoolTarget) -> NonNativeTarget<FF>;
+    |        ^^^^^^^^^^^^^^^^^
+...
+112 |     fn split_nonnative_to_bits<FF: Field>(&mut self, x: &NonNativeTarget<FF>) -> Vec<BoolTarget>;
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+113 |
+114 |     fn nonnative_conditional_neg<FF: PrimeField>(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `NonNativeMultipleAddsGenerator` is never constructed
+   --> src/ported/ecdsa/gadgets/nonnative.rs:503:8
+    |
+503 | struct NonNativeMultipleAddsGenerator<F: RichField + Extendable<D>, const D: usize, FF: PrimeField>
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `split_nonnative_to_2_bit_limbs` and `recombine_nonnative_4_bit_limbs` are never used
+  --> src/ported/ecdsa/gadgets/split_nonnative.rs:23:8
+   |
+15 | pub trait CircuitBuilderSplit<F: RichField + Extendable<D>, const D: usize> {
+   |           ------------------- methods in this trait
+...
+23 |     fn split_nonnative_to_2_bit_limbs<FF: Field>(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+29 |     fn recombine_nonnative_4_bit_limbs<FF: Field>(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `SplitToU32Generator` is never constructed
+   --> src/ported/u32lib/gadgets/arithmetic_u32.rs:234:8
+    |
+234 | struct SplitToU32Generator<F: RichField + Extendable<D>, const D: usize> {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: method `get_u32_target` is never used
+ --> src/ported/u32lib/witness.rs:9:8
+  |
+7 | pub trait WitnessU32<F: PrimeField64>: Witness<F> {
+  |           ---------- method in this trait
+8 |     fn set_u32_target(&mut self, target: U32Target, value: u32);
+9 |     fn get_u32_target(&self, target: U32Target) -> (u32, u32);
+  |        ^^^^^^^^^^^^^^
+
+warning: `ec-in-hash` (bin "ec-in-hash") generated 15 warnings
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running `target/release/ec-in-hash --out results.json --prove-runs 3`

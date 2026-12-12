@@ -1,0 +1,16 @@
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src/main.rs (target/release/deps/bench-b197af1bd2730048)
+     Running tests/smoke.rs (target/release/deps/smoke-21436966bed250cb)
+     Running unittests src/lib.rs (target/release/deps/curvefam-10910d6f0cd976fe)
+     Running tests/forgery.rs (target/release/deps/forgery-7cc7423592dc20b5)
+     Running tests/suite.rs (target/release/deps/suite-1e17e00965474f43)
+     Running unittests src/lib.rs (target/release/deps/hashfam-f99ffa7feef35a63)
+     Running tests/carry.rs (target/release/deps/carry-e61c62bac74f6561)
+     Running tests/suite.rs (target/release/deps/suite-e6fc24655f392983)
+     Running unittests src/lib.rs (target/release/deps/record-aa79624648fe7590)
+     Running unittests src/lib.rs (target/release/deps/twoproofs-bc5bb08d45ad6b97)
+     Running tests/rule.rs (target/release/deps/rule-05026bd3f976898c)
+   Doc-tests curvefam
+   Doc-tests hashfam
+   Doc-tests record
+   Doc-tests twoproofs

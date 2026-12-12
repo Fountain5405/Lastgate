@@ -1,0 +1,13 @@
+[package]
+name = "twoproofs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+record = { path = "../record" }
+hashfam = { path = "../hashfam" }
+curvefam = { path = "../curvefam" }
+ark-ff = "0.6.0"
+
+[dev-dependencies]
+rand = "0.8"

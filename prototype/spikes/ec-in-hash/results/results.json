@@ -1,0 +1,138 @@
+{
+  "commitment": {
+    "build_ms": 2786.8830120000002,
+    "degree_bits": 16,
+    "gates_before_padding": 25799,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 162628,
+    "prove_ms": [
+      3853.954689,
+      3812.644465,
+      3759.764679
+    ],
+    "verify_ms": [
+      11.832445,
+      5.541589,
+      5.514406999999999
+    ]
+  },
+  "config": {
+    "name": "standard_ecc_config + zero_knowledge",
+    "num_routed_wires": 80,
+    "num_wires": 136,
+    "security_bits": 100,
+    "zero_knowledge": true
+  },
+  "curve": "secp256k1 (stand-in)",
+  "fixed_mul": {
+    "build_ms": 3538.226295,
+    "degree_bits": 16,
+    "gates_before_padding": 20269,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 162628,
+    "prove_ms": [
+      3852.3127449999997,
+      3686.190045,
+      3693.99587
+    ],
+    "verify_ms": [
+      5.319403,
+      5.53708,
+      5.521069
+    ]
+  },
+  "fixed_mul_64": {
+    "build_ms": 627.283382,
+    "degree_bits": 14,
+    "gates_before_padding": 5269,
+    "note": "64-bit amount passed as a 2-limb non-native scalar; fixed-base gadget runs 16 4-bit windows (not 64); limbs range-checked to 32 bits by the window split",
+    "num_public_inputs": 16,
+    "proof_bytes": 149892,
+    "prove_ms": [
+      1178.5107189999999,
+      1157.141684,
+      1140.986971
+    ],
+    "verify_ms": [
+      8.201501,
+      4.970603,
+      4.975804
+    ]
+  },
+  "one_input": {
+    "build_ms": 15402.521967,
+    "degree_bits": 18,
+    "gates_before_padding": 196380,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 183584,
+    "prove_ms": [
+      16331.049480000001,
+      16071.529589000002,
+      16368.018268
+    ],
+    "verify_ms": [
+      6.103357,
+      10.999217999999999,
+      13.903178
+    ]
+  },
+  "plonky2_version": "1.1.0",
+  "scalar_arith": {
+    "build_ms": 628.539329,
+    "degree_bits": 14,
+    "gates_before_padding": 80,
+    "note": null,
+    "num_public_inputs": 8,
+    "proof_bytes": 149588,
+    "prove_ms": [
+      1115.890219,
+      1126.9028329999999,
+      1122.189444
+    ],
+    "verify_ms": [
+      4.9606650000000005,
+      4.944574,
+      4.944915
+    ]
+  },
+  "threads": 16,
+  "tx_2in_2out": {
+    "build_ms": 33738.611872999994,
+    "degree_bits": 19,
+    "gates_before_padding": 444360,
+    "note": null,
+    "num_public_inputs": 66,
+    "proof_bytes": 191216,
+    "prove_ms": [
+      34532.932713,
+      33599.14286,
+      34499.647768
+    ],
+    "verify_ms": [
+      10.588280000000001,
+      9.836999,
+      10.527353999999999
+    ]
+  },
+  "var_mul": {
+    "build_ms": 16068.97879,
+    "degree_bits": 18,
+    "gates_before_padding": 129632,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 183584,
+    "prove_ms": [
+      15952.484692,
+      15485.953393999998,
+      15671.796135999999
+    ],
+    "verify_ms": [
+      6.410466,
+      6.070744,
+      6.364056
+    ]
+  }
+}

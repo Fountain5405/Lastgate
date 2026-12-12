@@ -1,0 +1,3 @@
+Files under u32lib/ are copied from plonky2_u32 0.1.0 (crates.io), licence "MIT OR Apache-2.0" per its Cargo.toml (LICENSE-MIT, LICENSE-APACHE copied alongside).
+Files under ecdsa/ are copied from plonky2_ecdsa 0.1.0 (crates.io), licence "MIT OR Apache-2.0" per its Cargo.toml (LICENSE-MIT, LICENSE-APACHE copied alongside).
+Ported to the plonky2 1.1.0 API; test modules removed; mod.rs files rewritten. Skipped: ecdsa, glv, msm, curve_summation. See ../../NOTES.md for every change.

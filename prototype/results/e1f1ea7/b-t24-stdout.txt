@@ -1,0 +1,4 @@
+depth 32, 5 runs, 24 threads
+hash : prove median 7.473 s, verify median 6.220 ms, proof 168628 bytes, degree bits 17
+curve: prove median 22.928 s, verify median 3.054 ms, proof 192 bytes, 1071727 constraints
+transaction 169156 bytes, peak memory 7125552 kB

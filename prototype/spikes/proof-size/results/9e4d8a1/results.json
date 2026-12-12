@@ -1,0 +1,286 @@
+{
+  "depth": 32,
+  "plonky2_version": "1.1.0",
+  "results": {
+    "base": {
+      "compressed_proof_bytes": 157850,
+      "degree_bits": 17,
+      "proof_bytes": 168628,
+      "zero_knowledge": true
+    },
+    "middle": {
+      "build_ms": 319.251607,
+      "compressed_proof_bytes": 123039,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 28,
+      "proof_bytes": 133384,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        293.75485499999996,
+        303.152517,
+        292.09541900000005
+      ],
+      "rate_bits": 3,
+      "verify_ms": [
+        4.736097,
+        4.628441,
+        4.637648
+      ],
+      "zero_knowledge": false
+    },
+    "one_layer_r3": {
+      "build_ms": 313.249969,
+      "compressed_proof_bytes": 121870,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 28,
+      "proof_bytes": 133384,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        294.001553,
+        284.80256399999996,
+        285.14808600000003
+      ],
+      "rate_bits": 3,
+      "verify_ms": [
+        4.7280999999999995,
+        4.75409,
+        4.733772
+      ],
+      "zero_knowledge": false
+    },
+    "one_layer_r4": {
+      "build_ms": 407.176318,
+      "compressed_proof_bytes": 98329,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 21,
+      "proof_bytes": 106014,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        479.374114,
+        480.809913,
+        483.023621
+      ],
+      "rate_bits": 4,
+      "verify_ms": [
+        3.829992,
+        3.799533,
+        3.8175879999999998
+      ],
+      "zero_knowledge": false
+    },
+    "one_layer_r5": {
+      "build_ms": 577.763459,
+      "compressed_proof_bytes": 85329,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 17,
+      "proof_bytes": 90566,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        898.750795,
+        917.016523,
+        896.554026
+      ],
+      "rate_bits": 5,
+      "verify_ms": [
+        3.268977,
+        3.214804,
+        3.1973510000000003
+      ],
+      "zero_knowledge": false
+    },
+    "one_layer_r6": {
+      "build_ms": 938.528859,
+      "compressed_proof_bytes": 76516,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 14,
+      "proof_bytes": 78644,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        1782.309883,
+        1783.549096,
+        1799.743016
+      ],
+      "rate_bits": 6,
+      "verify_ms": [
+        2.824577,
+        2.804258,
+        2.783518
+      ],
+      "zero_knowledge": false
+    },
+    "one_layer_r7": {
+      "build_ms": 1900.0342140000002,
+      "compressed_proof_bytes": 70096,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 12,
+      "proof_bytes": 70824,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        4197.103372,
+        4027.680558,
+        4024.719202
+      ],
+      "rate_bits": 7,
+      "verify_ms": [
+        2.546315,
+        2.528741,
+        2.529522
+      ],
+      "zero_knowledge": false
+    },
+    "one_layer_r8": {
+      "build_ms": 4007.739029,
+      "compressed_proof_bytes": 66790,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 11,
+      "proof_bytes": 67682,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        9503.519040000001,
+        9148.63799,
+        9076.817718999999
+      ],
+      "rate_bits": 8,
+      "verify_ms": [
+        2.4906580000000003,
+        2.4623340000000002,
+        2.4721830000000002
+      ],
+      "zero_knowledge": false
+    },
+    "two_layer_r3": {
+      "build_ms": 155.097966,
+      "compressed_proof_bytes": 116302,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "num_query_rounds": 28,
+      "proof_bytes": 127752,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        159.790569,
+        164.52034500000002,
+        161.095768
+      ],
+      "rate_bits": 3,
+      "verify_ms": [
+        4.358333,
+        4.374635,
+        4.399513
+      ],
+      "zero_knowledge": false
+    },
+    "two_layer_r4": {
+      "build_ms": 196.93489,
+      "compressed_proof_bytes": 95754,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "num_query_rounds": 21,
+      "proof_bytes": 101726,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        261.92616200000003,
+        252.38995600000004,
+        254.553308
+      ],
+      "rate_bits": 4,
+      "verify_ms": [
+        3.518075,
+        3.641973,
+        3.5124039999999996
+      ],
+      "zero_knowledge": false
+    },
+    "two_layer_r5": {
+      "build_ms": 286.015151,
+      "compressed_proof_bytes": 82338,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "num_query_rounds": 17,
+      "proof_bytes": 87046,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        457.378045,
+        453.37332000000004,
+        460.586078
+      ],
+      "rate_bits": 5,
+      "verify_ms": [
+        3.140072,
+        3.120965,
+        3.1705200000000002
+      ],
+      "zero_knowledge": false
+    },
+    "two_layer_r6": {
+      "build_ms": 461.66298099999995,
+      "compressed_proof_bytes": 73956,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "num_query_rounds": 14,
+      "proof_bytes": 75700,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        894.5580279999999,
+        891.749794,
+        891.535707
+      ],
+      "rate_bits": 6,
+      "verify_ms": [
+        2.795522,
+        2.718825,
+        2.717082
+      ],
+      "zero_knowledge": false
+    },
+    "two_layer_r7": {
+      "build_ms": 825.098718,
+      "compressed_proof_bytes": 65424,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "num_query_rounds": 12,
+      "proof_bytes": 68264,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        1778.55571,
+        1775.571336,
+        1788.143043
+      ],
+      "rate_bits": 7,
+      "verify_ms": [
+        2.474437,
+        2.460301,
+        2.467123
+      ],
+      "zero_knowledge": false
+    },
+    "two_layer_r8": {
+      "build_ms": 1772.604364,
+      "compressed_proof_bytes": 61542,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "num_query_rounds": 11,
+      "proof_bytes": 65314,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        3985.88674,
+        3972.001773,
+        3973.609135
+      ],
+      "rate_bits": 8,
+      "verify_ms": [
+        2.3558199999999996,
+        2.341322,
+        2.323619
+      ],
+      "zero_knowledge": false
+    }
+  },
+  "threads": 16
+}

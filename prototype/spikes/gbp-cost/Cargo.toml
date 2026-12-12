@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "gbp-cost"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+bulletproofs = { version = "=4.0.0", features = ["yoloproofs"] }
+curve25519-dalek-ng = "4"
+merlin = "3"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3

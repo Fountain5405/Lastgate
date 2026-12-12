@@ -1,0 +1,150 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling autocfg v1.5.1
+   Compiling zerocopy v0.8.66
+   Compiling typenum v1.20.1
+   Compiling version_check v0.9.5
+   Compiling crunchy v0.2.4
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling either v1.19.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling getrandom v0.4.4
+   Compiling tiny-keccak v2.0.2
+   Compiling once_cell v1.21.4
+   Compiling log v0.4.35
+   Compiling subtle v2.6.1
+   Compiling syn v1.0.109
+   Compiling byteorder v1.5.1
+   Compiling cmov v0.5.4
+   Compiling allocator-api2 v0.2.22
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling lazy_static v1.5.1
+   Compiling thread_local v1.1.10
+   Compiling serde_core v1.0.229
+   Compiling pin-project-lite v0.2.19
+   Compiling sharded-slab v0.1.7
+   Compiling equivalent v1.0.3
+   Compiling smallvec v1.16.6
+   Compiling nu-ansi-term v0.50.3
+   Compiling static_assertions v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling foldhash v0.1.5
+   Compiling serde v1.0.229
+   Compiling itertools v0.14.0
+   Compiling anyhow v1.0.105
+   Compiling ctutils v0.4.9
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.8.16
+   Compiling hex v0.4.3
+   Compiling num-traits v0.2.19
+   Compiling fixed-hash v0.7.0
+   Compiling keccak v0.1.6
+   Compiling cpufeatures v0.2.17
+   Compiling itertools v0.11.0
+   Compiling plonky2_util v1.0.0
+   Compiling web-time v1.1.0
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling uint v0.9.5
+   Compiling primitive-types v0.10.1
+   Compiling tracing-log v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling hybrid-array v0.4.15
+   Compiling indexmap v2.14.2
+   Compiling num-integer v0.1.47
+   Compiling keccak-hash v0.8.0
+   Compiling getrandom v0.2.17
+   Compiling const-random-macro v0.1.18
+   Compiling rayon v1.12.0
+   Compiling block-buffer v0.12.2
+   Compiling crypto-common v0.2.2
+   Compiling rand_core v0.6.4
+   Compiling num-bigint v0.4.8
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling num-iter v0.1.46
+   Compiling digest v0.10.7
+   Compiling const-random v0.1.20
+   Compiling sha2 v0.10.9
+   Compiling blake2 v0.10.6
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling blake2 v0.11.0
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling serde_derive v1.0.229
+   Compiling enum-ordinalize v4.4.2
+   Compiling plonky2_maybe_rayon v1.0.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling derivative v2.2.0
+   Compiling unroll v0.1.5
+   Compiling rand_chacha v0.3.1
+   Compiling zeroize_derive v1.5.0
+   Compiling ark-serialize-derive v0.6.0
+   Compiling educe v0.6.0
+   Compiling ark-ff-asm v0.6.0
+   Compiling ark-ff-macros v0.6.0
+   Compiling tracing-attributes v0.1.31
+   Compiling ark-crypto-primitives-macros v0.5.0
+   Compiling rand v0.8.8
+   Compiling zeroize v1.9.2
+   Compiling merlin v3.0.0
+   Compiling tracing v0.1.44
+   Compiling hashbrown v0.14.5
+   Compiling ark-std v0.6.0
+   Compiling record v0.1.0 (prototype/crates/record)
+   Compiling num-complex v0.4.6
+   Compiling ark-serialize v0.6.0
+   Compiling num-rational v0.4.2
+   Compiling num v0.4.3
+   Compiling ark-ff v0.6.0
+   Compiling plonky2_field v1.0.0
+   Compiling plonky2 v1.1.0
+   Compiling ark-poly v0.6.0
+   Compiling hashfam v0.1.0 (prototype/crates/hashfam)
+   Compiling ark-relations v0.6.0
+   Compiling ark-ec v0.6.0
+   Compiling ark-snark v0.6.0
+   Compiling ark-r1cs-std v0.6.0
+   Compiling ark-bls12-381 v0.6.0
+   Compiling ark-crypto-primitives v0.6.0
+   Compiling ark-ed-on-bls12-381 v0.6.0
+   Compiling ark-groth16 v0.6.0
+   Compiling curvefam v0.1.0 (prototype/crates/curvefam)
+   Compiling twoproofs v0.1.0 (prototype/crates/twoproofs)
+   Compiling bench v0.1.0 (prototype/crates/bench)
+    Finished `release` profile [optimized] target(s) in 25.03s
+     Running unittests src/main.rs (target/release/deps/bench-6ca4e94777e28ba5)
+     Running tests/smoke.rs (target/release/deps/smoke-5ec6633b7d9df337)
+     Running unittests src/lib.rs (target/release/deps/curvefam-10910d6f0cd976fe)
+     Running tests/forgery.rs (target/release/deps/forgery-7cc7423592dc20b5)
+     Running tests/suite.rs (target/release/deps/suite-1e17e00965474f43)
+     Running unittests src/lib.rs (target/release/deps/hashfam-ab417af082b33884)
+     Running tests/carry.rs (target/release/deps/carry-8bd04f0c6e19b425)
+     Running tests/suite.rs (target/release/deps/suite-3cc86c833339bf3e)
+     Running unittests src/lib.rs (target/release/deps/record-aa79624648fe7590)
+     Running unittests src/lib.rs (target/release/deps/twoproofs-a72e7eca1003584a)
+     Running tests/rule.rs (target/release/deps/rule-7fc2b9f8e12f51ed)
+   Doc-tests curvefam
+   Doc-tests hashfam
+   Doc-tests record
+   Doc-tests twoproofs
+   Compiling record v0.1.0 (prototype/crates/record)
+   Compiling hashfam v0.1.0 (prototype/crates/hashfam)
+   Compiling curvefam v0.1.0 (prototype/crates/curvefam)
+   Compiling twoproofs v0.1.0 (prototype/crates/twoproofs)
+   Compiling bench v0.1.0 (prototype/crates/bench)
+    Finished `release` profile [optimized] target(s) in 7.17s
+     Running `target/release/bench --depth 32 --runs 5 --out results/bench-depth32.json`
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running `target/release/bench --depth 4 --runs 5 --out results/bench-depth4.json`

@@ -1,0 +1,28 @@
+[package]
+name = "smallwood"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+num-bigint = "0.4"
+p3-field = "=0.8.0"
+p3-koala-bear = "=0.8.0"
+sidecar = { path = "../sidecar" }
+sha3 = "0.10"
+rand = "0.10"
+serde_json = "1"
+
+[features]
+# Test hooks (forger, finishing a commitment, a verifier for toy sets). Never enable in a build that proves real statements.
+test-instruments = []
+
+[dev-dependencies]
+smallwood = { path = ".", features = ["test-instruments"] }
+
+[profile.release]
+opt-level = 3
+
+[profile.test]
+opt-level = 3

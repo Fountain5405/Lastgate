@@ -1,0 +1,192 @@
+{
+  "commitment": {
+    "build_ms": 2796.081416,
+    "degree_bits": 16,
+    "gates_before_padding": 25799,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 162628,
+    "prove_ms": [
+      3736.611887,
+      3777.321683,
+      3830.2651889999997
+    ],
+    "verify_ms": [
+      5.559031,
+      5.512732000000001,
+      5.502123
+    ]
+  },
+  "config": {
+    "name": "standard_ecc_config + zero_knowledge",
+    "num_routed_wires": 80,
+    "num_wires": 136,
+    "security_bits": 100,
+    "zero_knowledge": true
+  },
+  "curve": "secp256k1 (stand-in)",
+  "fixed_mul": {
+    "build_ms": 3526.291393,
+    "degree_bits": 16,
+    "gates_before_padding": 20269,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 162628,
+    "prove_ms": [
+      3999.392699,
+      3822.399045,
+      3734.409132
+    ],
+    "verify_ms": [
+      9.914024000000001,
+      5.606812,
+      5.6039769999999995
+    ]
+  },
+  "fixed_mul_64": {
+    "build_ms": 647.206147,
+    "degree_bits": 14,
+    "gates_before_padding": 5269,
+    "note": "64-bit amount passed as a 2-limb non-native scalar; fixed-base gadget runs 16 4-bit windows (not 64); limbs range-checked to 32 bits by the window split",
+    "num_public_inputs": 16,
+    "proof_bytes": 149892,
+    "prove_ms": [
+      1160.05113,
+      1157.644021,
+      1170.571741
+    ],
+    "verify_ms": [
+      5.195685,
+      5.220853,
+      5.082398
+    ]
+  },
+  "hash_marker": {
+    "build_ms": 1196.9497760000002,
+    "degree_bits": 15,
+    "gates_before_padding": 10343,
+    "note": "SHA-256 and BLAKE2s-256 of 96 private bytes; no curve work",
+    "num_public_inputs": 16,
+    "proof_bytes": 155508,
+    "prove_ms": [
+      1832.508121,
+      1847.810066,
+      1842.3327519999998
+    ],
+    "verify_ms": [
+      5.09863,
+      5.1621619999999995,
+      5.131473
+    ]
+  },
+  "one_input": {
+    "build_ms": 15806.637765,
+    "degree_bits": 18,
+    "gates_before_padding": 196380,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 183584,
+    "prove_ms": [
+      16232.764469,
+      15985.82081,
+      16049.441722000001
+    ],
+    "verify_ms": [
+      6.3965760000000005,
+      8.578918,
+      8.496961
+    ]
+  },
+  "one_input_hm": {
+    "build_ms": 6019.05264,
+    "degree_bits": 17,
+    "gates_before_padding": 77077,
+    "note": "one_input without I and L; marker over x||K.x||K.y (little-endian limbs) wired from the same limb targets via 32-bit splits; K.x/K.y/x limbs are not range-checked beyond that split; marker input limbs are not checked canonical (below p / below n)",
+    "num_public_inputs": 16,
+    "proof_bytes": 169156,
+    "prove_ms": [
+      7515.286884,
+      7588.078558,
+      7503.83104
+    ],
+    "verify_ms": [
+      5.89199,
+      5.989578,
+      6.023242
+    ]
+  },
+  "plonky2_version": "1.1.0",
+  "scalar_arith": {
+    "build_ms": 636.288262,
+    "degree_bits": 14,
+    "gates_before_padding": 80,
+    "note": null,
+    "num_public_inputs": 8,
+    "proof_bytes": 149588,
+    "prove_ms": [
+      1118.9059610000002,
+      1126.2389930000002,
+      1135.249118
+    ],
+    "verify_ms": [
+      4.944494,
+      4.940726000000001,
+      4.9489019999999995
+    ]
+  },
+  "threads": 16,
+  "tx_2in_2out": {
+    "build_ms": 33952.606943,
+    "degree_bits": 19,
+    "gates_before_padding": 444360,
+    "note": null,
+    "num_public_inputs": 66,
+    "proof_bytes": 191216,
+    "prove_ms": [
+      34419.072871,
+      33391.796717,
+      33313.729827
+    ],
+    "verify_ms": [
+      8.634375,
+      6.3324039999999995,
+      11.944056999999999
+    ]
+  },
+  "tx_2in_2out_hm": {
+    "build_ms": 14962.454109999999,
+    "degree_bits": 18,
+    "gates_before_padding": 205759,
+    "note": "two one_input_hm; see one_input_hm note",
+    "num_public_inputs": 66,
+    "proof_bytes": 183984,
+    "prove_ms": [
+      16264.714258000002,
+      15737.476793999998,
+      15808.903766
+    ],
+    "verify_ms": [
+      6.357512,
+      6.072997,
+      6.343145
+    ]
+  },
+  "var_mul": {
+    "build_ms": 16279.715816,
+    "degree_bits": 18,
+    "gates_before_padding": 129632,
+    "note": null,
+    "num_public_inputs": 16,
+    "proof_bytes": 183584,
+    "prove_ms": [
+      16085.349119,
+      15514.370427,
+      15761.461822
+    ],
+    "verify_ms": [
+      6.517646999999999,
+      7.116114,
+      6.378281
+    ]
+  }
+}

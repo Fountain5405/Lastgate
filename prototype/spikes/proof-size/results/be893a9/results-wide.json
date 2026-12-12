@@ -1,0 +1,6743 @@
+{
+  "depth": 32,
+  "mode": "wide",
+  "plonky2_version": "1.1.0",
+  "results": {
+    "base": {
+      "compressed_proof_bytes": 155465,
+      "degree_bits": 17,
+      "proof_bytes": 168628,
+      "zero_knowledge": true
+    },
+    "middle_r3": {
+      "build_ms": 881.690931,
+      "compressed_proof_bytes": 121646,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 28,
+      "proof_bytes": 133384,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        602.414113,
+        628.528868,
+        604.1371210000001
+      ],
+      "rate_bits": 3,
+      "stage": "setup",
+      "verify_ms": [
+        9.856439,
+        7.698461,
+        7.642125
+      ],
+      "zero_knowledge": false
+    },
+    "middle_r6": {
+      "build_ms": 1568.550852,
+      "compressed_proof_bytes": 76708,
+      "degree_bits": 13,
+      "gates_before_padding": 4874,
+      "num_query_rounds": 14,
+      "proof_bytes": 78644,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        2958.494592,
+        2890.129817,
+        2855.11812
+      ],
+      "rate_bits": 6,
+      "stage": "setup",
+      "verify_ms": [
+        4.553513000000001,
+        4.533566,
+        4.5461089999999995
+      ],
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c1_ConstantArityBits2_5": {
+      "build_ms": 2554.263906,
+      "cap_height": 1,
+      "compressed_proof_bytes": 67676,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 77304,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5860.517648
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.839843
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c1_ConstantArityBits3_5": {
+      "build_ms": 2516.561651,
+      "cap_height": 1,
+      "compressed_proof_bytes": 63969,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 72525,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5861.639566
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        5.495088
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c1_ConstantArityBits3_7": {
+      "build_ms": 2474.025688,
+      "cap_height": 1,
+      "compressed_proof_bytes": 61958,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 68418,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5605.39736
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        4.107632
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c1_ConstantArityBits4_5": {
+      "build_ms": 2485.942475,
+      "cap_height": 1,
+      "compressed_proof_bytes": 61990,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 69410,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        6185.1240179999995
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        4.154301
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c1_ConstantArityBits4_7": {
+      "build_ms": 2500.4799540000004,
+      "cap_height": 1,
+      "compressed_proof_bytes": 62758,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 69410,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5729.741898
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        4.102664
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c1_MinSizeNone": {
+      "build_ms": 2450.2080610000003,
+      "cap_height": 1,
+      "compressed_proof_bytes": 61766,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 68418,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5490.198421
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.037871
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c1_MinSizeSome3": {
+      "build_ms": 2407.6624930000003,
+      "cap_height": 1,
+      "compressed_proof_bytes": 60038,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 68418,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5605.043708
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.071525
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c2_ConstantArityBits2_5": {
+      "build_ms": 2439.650897,
+      "cap_height": 2,
+      "compressed_proof_bytes": 67612,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 74936,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5646.716673
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.620139
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c2_ConstantArityBits3_5": {
+      "build_ms": 2389.5620430000004,
+      "cap_height": 2,
+      "compressed_proof_bytes": 64129,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 70445,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5502.657098000001
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        4.186512
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c2_ConstantArityBits3_7": {
+      "build_ms": 2395.160683,
+      "cap_height": 2,
+      "compressed_proof_bytes": 59782,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 66626,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5477.770461
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.9208610000000004
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c2_ConstantArityBits4_5": {
+      "build_ms": 2438.639653,
+      "cap_height": 2,
+      "compressed_proof_bytes": 60981,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 67618,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5591.15164
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        4.01073
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c2_ConstantArityBits4_7": {
+      "build_ms": 2372.2436660000003,
+      "cap_height": 2,
+      "compressed_proof_bytes": 62886,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 67618,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5440.195936
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        4.102884
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c2_MinSizeNone": {
+      "build_ms": 2476.811711,
+      "cap_height": 2,
+      "compressed_proof_bytes": 60934,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 66626,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5573.808096000001
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.91515
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c2_MinSizeSome3": {
+      "build_ms": 2371.422485,
+      "cap_height": 2,
+      "compressed_proof_bytes": 62086,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 66626,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5491.278109
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.9112929999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c3_ConstantArityBits2_5": {
+      "build_ms": 2570.791225,
+      "cap_height": 3,
+      "compressed_proof_bytes": 69276,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 73016,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5718.199860000001
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.342544999999999
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c3_ConstantArityBits3_5": {
+      "build_ms": 2537.3266160000003,
+      "cap_height": 3,
+      "compressed_proof_bytes": 61761,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 68749,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5465.419441
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        4.0368390000000005
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c3_ConstantArityBits3_7": {
+      "build_ms": 2489.9694769999996,
+      "cap_height": 3,
+      "compressed_proof_bytes": 63110,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 65154,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5646.028307
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.799592
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c3_ConstantArityBits4_5": {
+      "build_ms": 2435.6900760000003,
+      "cap_height": 3,
+      "compressed_proof_bytes": 62758,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 66146,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5441.392574
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        4.387841
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c3_ConstantArityBits4_7": {
+      "build_ms": 2512.6493490000003,
+      "cap_height": 3,
+      "compressed_proof_bytes": 62566,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 66146,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5541.898327
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.881476
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c3_MinSizeNone": {
+      "build_ms": 2538.9079429999997,
+      "cap_height": 3,
+      "compressed_proof_bytes": 61574,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 65154,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5473.737392
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.817476
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c3_MinSizeSome3": {
+      "build_ms": 2421.665795,
+      "cap_height": 3,
+      "compressed_proof_bytes": 61382,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 65154,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5550.92172
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.739348
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c4_ConstantArityBits2_5": {
+      "build_ms": 2436.782447,
+      "cap_height": 4,
+      "compressed_proof_bytes": 69532,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 71992,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5517.292635000001
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.5867759999999995
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c4_ConstantArityBits3_5": {
+      "build_ms": 2611.223352,
+      "cap_height": 4,
+      "compressed_proof_bytes": 63073,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 67821,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5406.339655
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.9234359999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c4_ConstantArityBits3_7": {
+      "build_ms": 2602.6145619999998,
+      "cap_height": 4,
+      "compressed_proof_bytes": 62662,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 64322,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5604.095370999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.7141610000000003
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c4_ConstantArityBits4_5": {
+      "build_ms": 2549.0809470000004,
+      "cap_height": 4,
+      "compressed_proof_bytes": 63270,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 65314,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5329.640051
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.757964
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c4_ConstantArityBits4_7": {
+      "build_ms": 2557.297393,
+      "cap_height": 4,
+      "compressed_proof_bytes": 63078,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 65314,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5547.067366
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.822044
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c4_MinSizeNone": {
+      "build_ms": 2488.274556,
+      "cap_height": 4,
+      "compressed_proof_bytes": 61318,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 64322,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5412.245049
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.682992
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c4_MinSizeSome3": {
+      "build_ms": 2629.075649,
+      "cap_height": 4,
+      "compressed_proof_bytes": 62278,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 64322,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5784.011893
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.7270749999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c5_ConstantArityBits2_5": {
+      "build_ms": 2493.751326,
+      "cap_height": 5,
+      "compressed_proof_bytes": 70300,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 72760,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5752.58053
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.236556
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c5_ConstantArityBits3_5": {
+      "build_ms": 2387.441277,
+      "cap_height": 5,
+      "compressed_proof_bytes": 67265,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 68429,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5591.93888
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.8931389999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c5_ConstantArityBits3_7": {
+      "build_ms": 2505.9245610000003,
+      "cap_height": 5,
+      "compressed_proof_bytes": 64454,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 64770,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5429.599302
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.617429
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c5_ConstantArityBits4_5": {
+      "build_ms": 2448.592435,
+      "cap_height": 5,
+      "compressed_proof_bytes": 63526,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 65762,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5368.18802
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.7858560000000003
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c5_ConstantArityBits4_7": {
+      "build_ms": 2465.820006,
+      "cap_height": 5,
+      "compressed_proof_bytes": 64294,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 65762,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5462.408888
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.723118
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c5_MinSizeNone": {
+      "build_ms": 2618.882892,
+      "cap_height": 5,
+      "compressed_proof_bytes": 62726,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 64770,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5778.558694
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.68187
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p16_c5_MinSizeSome3": {
+      "build_ms": 2486.6088799999998,
+      "cap_height": 5,
+      "compressed_proof_bytes": 63494,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 16,
+      "proof_bytes": 64770,
+      "proof_of_work_bits": 16,
+      "prove_ms": [
+        5336.041617
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.6203939999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c1_ConstantArityBits2_5": {
+      "build_ms": 2499.3721560000004,
+      "cap_height": 1,
+      "compressed_proof_bytes": 61712,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 70768,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5528.377967
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.439478
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c1_ConstantArityBits3_5": {
+      "build_ms": 2490.23281,
+      "cap_height": 1,
+      "compressed_proof_bytes": 56998,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 66406,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5887.568247
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        4.101681999999999
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c1_ConstantArityBits3_7": {
+      "build_ms": 2466.2178099999996,
+      "cap_height": 1,
+      "compressed_proof_bytes": 56700,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 62748,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5859.5227669999995
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.712077
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c1_ConstantArityBits4_5": {
+      "build_ms": 2370.555083,
+      "cap_height": 1,
+      "compressed_proof_bytes": 58492,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 63580,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5619.505372
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.795584
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c1_ConstantArityBits4_7": {
+      "build_ms": 2537.929815,
+      "cap_height": 1,
+      "compressed_proof_bytes": 57724,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 63580,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5790.208485
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.810623
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c1_MinSizeNone": {
+      "build_ms": 2502.6100380000003,
+      "cap_height": 1,
+      "compressed_proof_bytes": 56508,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 62748,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5517.675259
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.720183
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c1_MinSizeSome3": {
+      "build_ms": 2548.288559,
+      "cap_height": 1,
+      "compressed_proof_bytes": 57084,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 62748,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5898.595614999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.735973
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c2_ConstantArityBits2_5": {
+      "build_ms": 2742.365723,
+      "cap_height": 2,
+      "compressed_proof_bytes": 63184,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 68656,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5835.9837800000005
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.131878
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c2_ConstantArityBits3_5": {
+      "build_ms": 2669.567924,
+      "cap_height": 2,
+      "compressed_proof_bytes": 58054,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 64550,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5665.774834999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        4.185059
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c2_ConstantArityBits3_7": {
+      "build_ms": 2531.7659009999998,
+      "cap_height": 2,
+      "compressed_proof_bytes": 56444,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5695.56212
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.6057770000000002
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c2_ConstantArityBits4_5": {
+      "build_ms": 2847.434785,
+      "cap_height": 2,
+      "compressed_proof_bytes": 57468,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 61980,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6311.302167
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.675538
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c2_ConstantArityBits4_7": {
+      "build_ms": 2520.0226260000004,
+      "cap_height": 2,
+      "compressed_proof_bytes": 57468,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 61980,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5646.747126
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.6659599999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c2_MinSizeNone": {
+      "build_ms": 2626.4357179999997,
+      "cap_height": 2,
+      "compressed_proof_bytes": 56252,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5621.290589
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.579507
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c2_MinSizeSome3": {
+      "build_ms": 2545.225712,
+      "cap_height": 2,
+      "compressed_proof_bytes": 55484,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5643.966421
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.700225
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c3_ConstantArityBits2_5": {
+      "build_ms": 2560.0058599999998,
+      "cap_height": 3,
+      "compressed_proof_bytes": 62800,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 66992,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6000.345846
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.0330829999999995
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c3_ConstantArityBits3_5": {
+      "build_ms": 2741.293749,
+      "cap_height": 3,
+      "compressed_proof_bytes": 60166,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 63078,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5977.407529
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.822455
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c3_ConstantArityBits3_7": {
+      "build_ms": 2733.6055149999997,
+      "cap_height": 3,
+      "compressed_proof_bytes": 56508,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6106.477435999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.50134
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c3_ConstantArityBits4_5": {
+      "build_ms": 2559.950656,
+      "cap_height": 3,
+      "compressed_proof_bytes": 58492,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5770.4896100000005
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.564579
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c3_ConstantArityBits4_7": {
+      "build_ms": 2654.830568,
+      "cap_height": 3,
+      "compressed_proof_bytes": 58300,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5835.147924
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.5615740000000002
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c3_MinSizeNone": {
+      "build_ms": 2724.571716,
+      "cap_height": 3,
+      "compressed_proof_bytes": 56316,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6648.478459999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.461655
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c3_MinSizeSome3": {
+      "build_ms": 2685.724581,
+      "cap_height": 3,
+      "compressed_proof_bytes": 54731,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5840.715546
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.552587
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c4_ConstantArityBits2_5": {
+      "build_ms": 2745.713886,
+      "cap_height": 4,
+      "compressed_proof_bytes": 62544,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 66224,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5986.180275
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        3.8923159999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c4_ConstantArityBits3_5": {
+      "build_ms": 2928.8431259999998,
+      "cap_height": 4,
+      "compressed_proof_bytes": 59014,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 62374,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6328.791742
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.625483
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c4_ConstantArityBits3_7": {
+      "build_ms": 2524.7091720000003,
+      "cap_height": 4,
+      "compressed_proof_bytes": 57212,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59228,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5877.045078
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.405179
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c4_ConstantArityBits4_5": {
+      "build_ms": 2657.354524,
+      "cap_height": 4,
+      "compressed_proof_bytes": 59004,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 60060,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6153.110221999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.463088
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c4_ConstantArityBits4_7": {
+      "build_ms": 2582.5807369999998,
+      "cap_height": 4,
+      "compressed_proof_bytes": 59772,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 60060,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6146.178081999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.473417
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c4_MinSizeNone": {
+      "build_ms": 2743.597345,
+      "cap_height": 4,
+      "compressed_proof_bytes": 57212,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59228,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6212.393591999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.386764
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c4_MinSizeSome3": {
+      "build_ms": 2671.663352,
+      "cap_height": 4,
+      "compressed_proof_bytes": 57788,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59228,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6138.732745
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.402363
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c5_ConstantArityBits2_5": {
+      "build_ms": 2634.432914,
+      "cap_height": 5,
+      "compressed_proof_bytes": 66128,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 67248,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5825.160985
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        3.88863
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c5_ConstantArityBits3_5": {
+      "build_ms": 2561.854147,
+      "cap_height": 5,
+      "compressed_proof_bytes": 62310,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 63206,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6026.486704
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.613992
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c5_ConstantArityBits3_7": {
+      "build_ms": 2762.0784679999997,
+      "cap_height": 5,
+      "compressed_proof_bytes": 59004,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5843.613794999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        4.369726
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c5_ConstantArityBits4_5": {
+      "build_ms": 2671.7365600000003,
+      "cap_height": 5,
+      "compressed_proof_bytes": 59452,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5678.086547999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.434964
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c5_ConstantArityBits4_7": {
+      "build_ms": 2529.865128,
+      "cap_height": 5,
+      "compressed_proof_bytes": 59068,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5702.553534
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.4439520000000003
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c5_MinSizeNone": {
+      "build_ms": 2571.064346,
+      "cap_height": 5,
+      "compressed_proof_bytes": 58236,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5824.080385
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.35302
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p20_c5_MinSizeSome3": {
+      "build_ms": 2534.171053,
+      "cap_height": 5,
+      "compressed_proof_bytes": 59580,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5492.763291
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.396883
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c1_ConstantArityBits2_5": {
+      "build_ms": 2492.4770710000003,
+      "cap_height": 1,
+      "compressed_proof_bytes": 61712,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 70768,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6663.466891
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.293653
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c1_ConstantArityBits3_5": {
+      "build_ms": 2653.835533,
+      "cap_height": 1,
+      "compressed_proof_bytes": 59238,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 66406,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7163.290644
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        4.087144
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c1_ConstantArityBits3_7": {
+      "build_ms": 2741.8464679999997,
+      "cap_height": 1,
+      "compressed_proof_bytes": 56316,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 62748,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6769.640240000001
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.7399299999999998
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c1_ConstantArityBits4_5": {
+      "build_ms": 2522.3457529999996,
+      "cap_height": 1,
+      "compressed_proof_bytes": 57916,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 63580,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        9735.209992
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.805974
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c1_ConstantArityBits4_7": {
+      "build_ms": 2625.919503,
+      "cap_height": 1,
+      "compressed_proof_bytes": 57916,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 63580,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7903.637787
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.764977
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c1_MinSizeNone": {
+      "build_ms": 2636.61969,
+      "cap_height": 1,
+      "compressed_proof_bytes": 57084,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 62748,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6717.119049
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.693212
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c1_MinSizeSome3": {
+      "build_ms": 2674.276442,
+      "cap_height": 1,
+      "compressed_proof_bytes": 56892,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 62748,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        8582.799909
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.7336679999999998
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c2_ConstantArityBits2_5": {
+      "build_ms": 2783.269625,
+      "cap_height": 2,
+      "compressed_proof_bytes": 63952,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 68656,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6685.127812
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.226667
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c2_ConstantArityBits3_5": {
+      "build_ms": 2790.456484,
+      "cap_height": 2,
+      "compressed_proof_bytes": 58950,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 64550,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6972.777628
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.9414089999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c2_ConstantArityBits3_7": {
+      "build_ms": 2811.5970820000002,
+      "cap_height": 2,
+      "compressed_proof_bytes": 57020,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        8206.123798
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.588885
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c2_ConstantArityBits4_5": {
+      "build_ms": 2537.063772,
+      "cap_height": 2,
+      "compressed_proof_bytes": 57852,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 61980,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        8898.431496000001
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.7223159999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c2_ConstantArityBits4_7": {
+      "build_ms": 2592.891323,
+      "cap_height": 2,
+      "compressed_proof_bytes": 57084,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 61980,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6728.0769390000005
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.68208
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c2_MinSizeNone": {
+      "build_ms": 2570.412971,
+      "cap_height": 2,
+      "compressed_proof_bytes": 56636,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7209.491126
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.599354
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c2_MinSizeSome3": {
+      "build_ms": 2630.19097,
+      "cap_height": 2,
+      "compressed_proof_bytes": 56636,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6157.903419
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.627798
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c3_ConstantArityBits2_5": {
+      "build_ms": 2910.283719,
+      "cap_height": 3,
+      "compressed_proof_bytes": 61776,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 66992,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6588.512582
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        4.034545
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c3_ConstantArityBits3_5": {
+      "build_ms": 2761.254567,
+      "cap_height": 3,
+      "compressed_proof_bytes": 59718,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 63078,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6650.5143020000005
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.726865
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c3_ConstantArityBits3_7": {
+      "build_ms": 2838.1474940000003,
+      "cap_height": 3,
+      "compressed_proof_bytes": 57468,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6313.386252
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.5394419999999998
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c3_ConstantArityBits4_5": {
+      "build_ms": 2857.495166,
+      "cap_height": 3,
+      "compressed_proof_bytes": 57532,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7753.722761999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.5981929999999998
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c3_ConstantArityBits4_7": {
+      "build_ms": 2570.743383,
+      "cap_height": 3,
+      "compressed_proof_bytes": 58300,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7951.9759859999995
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.582623
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c3_MinSizeNone": {
+      "build_ms": 2842.939125,
+      "cap_height": 3,
+      "compressed_proof_bytes": 56124,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        11908.08216
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.507481
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c3_MinSizeSome3": {
+      "build_ms": 2667.492499,
+      "cap_height": 3,
+      "compressed_proof_bytes": 56700,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7378.511403
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.492393
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c4_ConstantArityBits2_5": {
+      "build_ms": 2796.807369,
+      "cap_height": 4,
+      "compressed_proof_bytes": 61008,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 66224,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        8231.866748
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        3.9917040000000004
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c4_ConstantArityBits3_5": {
+      "build_ms": 2735.71281,
+      "cap_height": 4,
+      "compressed_proof_bytes": 60806,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 62374,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7755.076857
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.6373260000000003
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c4_ConstantArityBits3_7": {
+      "build_ms": 2579.050909,
+      "cap_height": 4,
+      "compressed_proof_bytes": 58172,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59228,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7085.711507
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.477986
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c4_ConstantArityBits4_5": {
+      "build_ms": 2688.483255,
+      "cap_height": 4,
+      "compressed_proof_bytes": 57276,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 60060,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6407.173263
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.478727
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c4_ConstantArityBits4_7": {
+      "build_ms": 2529.081039,
+      "cap_height": 4,
+      "compressed_proof_bytes": 57468,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 60060,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        10748.472791999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.4640299999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c4_MinSizeNone": {
+      "build_ms": 2847.801328,
+      "cap_height": 4,
+      "compressed_proof_bytes": 57980,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59228,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        8595.246255999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.3886670000000003
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c4_MinSizeSome3": {
+      "build_ms": 2641.236466,
+      "cap_height": 4,
+      "compressed_proof_bytes": 58556,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59228,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        19587.810782999997
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.3959699999999997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c5_ConstantArityBits2_5": {
+      "build_ms": 2883.7912,
+      "cap_height": 5,
+      "compressed_proof_bytes": 66128,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 67248,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7798.822898
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(2, 5)",
+      "verify_ms": [
+        3.770997
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c5_ConstantArityBits3_5": {
+      "build_ms": 2858.132182,
+      "cap_height": 5,
+      "compressed_proof_bytes": 62758,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 63206,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7954.791215
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 5)",
+      "verify_ms": [
+        3.586118
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c5_ConstantArityBits3_7": {
+      "build_ms": 2956.7811060000004,
+      "cap_height": 5,
+      "compressed_proof_bytes": 58428,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        11611.472645
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(3, 7)",
+      "verify_ms": [
+        3.356124
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c5_ConstantArityBits4_5": {
+      "build_ms": 2715.341316,
+      "cap_height": 5,
+      "compressed_proof_bytes": 58492,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        19331.587901
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 5)",
+      "verify_ms": [
+        3.5336790000000002
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c5_ConstantArityBits4_7": {
+      "build_ms": 2773.608754,
+      "cap_height": 5,
+      "compressed_proof_bytes": 60412,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 60700,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7211.259166999999
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "ConstantArityBits(4, 7)",
+      "verify_ms": [
+        3.541574
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c5_MinSizeNone": {
+      "build_ms": 2896.68774,
+      "cap_height": 5,
+      "compressed_proof_bytes": 58236,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6717.353193
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.766528
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s1_r8_p24_c5_MinSizeSome3": {
+      "build_ms": 2999.379496,
+      "cap_height": 5,
+      "compressed_proof_bytes": 57660,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7436.039724
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 1,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.421188
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r10_p20_c2_MinSizeNone": {
+      "build_ms": 10143.13039,
+      "cap_height": 2,
+      "compressed_proof_bytes": 88008,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 95408,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        23586.731202,
+        24073.047452000003,
+        23592.3206
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.878721,
+        5.894349999999999,
+        6.631799
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r10_p20_c2_MinSizeSome3": {
+      "build_ms": 9979.663371999999,
+      "cap_height": 2,
+      "compressed_proof_bytes": 91960,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 100672,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24270.592019,
+        24123.800457,
+        24400.166868
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.461358000000001,
+        6.3828000000000005,
+        8.193419
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r10_p20_c3_MinSizeSome3": {
+      "build_ms": 10094.611202,
+      "cap_height": 3,
+      "compressed_proof_bytes": 91448,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 98240,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24392.618745,
+        24471.943486,
+        24284.222682
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.778842,
+        5.727536,
+        6.263486
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r10_p24_c3_MinSizeNone": {
+      "build_ms": 9892.307840000001,
+      "cap_height": 3,
+      "compressed_proof_bytes": 88840,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 16,
+      "pow_bits": 24,
+      "proof_bytes": 93360,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        24739.842404000003,
+        26277.780874,
+        24289.005374
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.803509,
+        7.145396,
+        6.735224
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r11_p20_c2_MinSizeNone": {
+      "build_ms": 20859.16383,
+      "cap_height": 2,
+      "compressed_proof_bytes": 86959,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 15,
+      "pow_bits": 20,
+      "proof_bytes": 92427,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        48492.474827000005,
+        48991.180104,
+        48778.09503800001
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.3476289999999995,
+        5.505752,
+        6.021503999999999
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r11_p20_c2_MinSizeSome3": {
+      "build_ms": 19382.053585,
+      "cap_height": 2,
+      "compressed_proof_bytes": 89646,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 15,
+      "pow_bits": 20,
+      "proof_bytes": 97178,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        50565.850145,
+        50160.546754,
+        48478.701372999996
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.894712,
+        6.0380970000000005,
+        6.484267999999999
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r11_p20_c3_MinSizeSome3": {
+      "build_ms": 20421.040619,
+      "cap_height": 3,
+      "compressed_proof_bytes": 88750,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 15,
+      "pow_bits": 20,
+      "proof_bytes": 94938,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        50183.978671,
+        48931.344447999996,
+        49985.195677
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.131565,
+        6.044851,
+        6.019883999999999
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r11_p24_c3_MinSizeNone": {
+      "build_ms": 20499.055908,
+      "cap_height": 3,
+      "compressed_proof_bytes": 81942,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 14,
+      "pow_bits": 24,
+      "proof_bytes": 85158,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        50562.277045,
+        48462.786143000005,
+        50430.415331
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.361714,
+        4.966676,
+        5.035496
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r12_p20_c2_MinSizeNone": {
+      "build_ms": 45047.06952,
+      "cap_height": 2,
+      "compressed_proof_bytes": 83510,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 89126,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        101705.597534,
+        104348.91325700001,
+        104438.911048
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.664429999999999,
+        5.643781,
+        6.08401
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r12_p20_c2_MinSizeSome3": {
+      "build_ms": 38768.067279,
+      "cap_height": 2,
+      "compressed_proof_bytes": 85348,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 93812,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        98400.47257499999,
+        99393.520233,
+        96851.549128
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.116448,
+        6.131807,
+        6.599649
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r12_p20_c3_MinSizeSome3": {
+      "build_ms": 47272.652747,
+      "cap_height": 3,
+      "compressed_proof_bytes": 87524,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 91764,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        108384.0727,
+        108629.21503200001,
+        108167.014292
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        7.478239,
+        5.931595,
+        5.999924
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r12_p24_c3_MinSizeNone": {
+      "build_ms": 46050.205729,
+      "cap_height": 3,
+      "compressed_proof_bytes": 77053,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 13,
+      "pow_bits": 24,
+      "proof_bytes": 81857,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        110311.868375,
+        118211.137119,
+        112505.89468
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.388971000000001,
+        6.742630999999999,
+        5.471857
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r7_p20_c2_MinSizeNone": {
+      "build_ms": 1317.247781,
+      "cap_height": 2,
+      "compressed_proof_bytes": 110071,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 23,
+      "pow_bits": 20,
+      "proof_bytes": 122035,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2691.33565,
+        2793.997767,
+        3020.691406
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.9360990000000005,
+        7.592975,
+        7.090439
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r7_p20_c2_MinSizeSome3": {
+      "build_ms": 1333.584522,
+      "cap_height": 2,
+      "compressed_proof_bytes": 111159,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 23,
+      "pow_bits": 20,
+      "proof_bytes": 123923,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2864.495763,
+        2807.158818,
+        2820.910235
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.877378,
+        6.897045,
+        6.903797
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r7_p20_c3_MinSizeSome3": {
+      "build_ms": 1358.6498900000001,
+      "cap_height": 3,
+      "compressed_proof_bytes": 112631,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 23,
+      "pow_bits": 20,
+      "proof_bytes": 120755,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2992.2825199999997,
+        2750.1063480000003,
+        2822.3381600000002
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.697829,
+        7.864876,
+        7.223369
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r7_p24_c3_MinSizeNone": {
+      "build_ms": 1368.415175,
+      "cap_height": 3,
+      "compressed_proof_bytes": 106654,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 22,
+      "pow_bits": 24,
+      "proof_bytes": 114126,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        5514.499796,
+        6222.3046699999995,
+        3571.41054
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.412323,
+        6.385171000000001,
+        6.451365
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r8_p20_c2_MinSizeNone": {
+      "build_ms": 2505.2333190000004,
+      "cap_height": 2,
+      "compressed_proof_bytes": 98604,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 20,
+      "pow_bits": 20,
+      "proof_bytes": 110532,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5636.965691,
+        5635.168584,
+        5615.463026
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.335329,
+        8.065467,
+        6.642788
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r8_p20_c2_MinSizeSome3": {
+      "build_ms": 2438.250329,
+      "cap_height": 2,
+      "compressed_proof_bytes": 100300,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 20,
+      "pow_bits": 20,
+      "proof_bytes": 112708,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5697.072467,
+        5805.0838,
+        5971.830714000001
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.338214,
+        6.315091,
+        6.329938
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r8_p20_c3_MinSizeSome3": {
+      "build_ms": 2476.957555,
+      "cap_height": 3,
+      "compressed_proof_bytes": 102892,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 20,
+      "pow_bits": 20,
+      "proof_bytes": 110020,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5652.226992,
+        5601.47753,
+        5915.452108
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.1471540000000005,
+        6.1500699999999995,
+        6.246090000000001
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r8_p24_c3_MinSizeNone": {
+      "build_ms": 2542.2386,
+      "cap_height": 3,
+      "compressed_proof_bytes": 96627,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 19,
+      "pow_bits": 24,
+      "proof_bytes": 102943,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        14047.846090000001,
+        15179.708602,
+        13854.046113999999
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.818666,
+        5.842641,
+        5.8002519999999995
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r9_p20_c2_MinSizeNone": {
+      "build_ms": 4941.086386,
+      "cap_height": 2,
+      "compressed_proof_bytes": 95546,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 18,
+      "pow_bits": 20,
+      "proof_bytes": 103290,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11409.100336,
+        11737.063118,
+        11552.653551000001
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.422925,
+        6.020157,
+        6.013635
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r9_p20_c2_MinSizeSome3": {
+      "build_ms": 4783.610171,
+      "cap_height": 2,
+      "compressed_proof_bytes": 98956,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 18,
+      "pow_bits": 20,
+      "proof_bytes": 108876,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11294.753999999999,
+        12126.660401000001,
+        11920.031038
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.413347,
+        6.397286,
+        7.156005
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r9_p20_c3_MinSizeSome3": {
+      "build_ms": 4828.876002,
+      "cap_height": 3,
+      "compressed_proof_bytes": 99788,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 18,
+      "pow_bits": 20,
+      "proof_bytes": 106060,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11279.951154999999,
+        11831.529205,
+        11911.528033
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.224872,
+        6.451369000000001,
+        6.15489
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r3_r9_p24_c3_MinSizeNone": {
+      "build_ms": 4933.243801,
+      "cap_height": 3,
+      "compressed_proof_bytes": 90209,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 17,
+      "pow_bits": 24,
+      "proof_bytes": 95861,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        14461.471660000001,
+        11505.31344,
+        16610.249121999997
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.497833,
+        5.410578,
+        5.498635
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r10_p20_c2_MinSizeNone": {
+      "build_ms": 10113.243808,
+      "cap_height": 2,
+      "compressed_proof_bytes": 87368,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 95408,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24307.675376,
+        23754.972969000002,
+        23471.246755
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.649328000000001,
+        5.754246,
+        5.630794
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r10_p20_c2_MinSizeSome3": {
+      "build_ms": 10345.289802,
+      "cap_height": 2,
+      "compressed_proof_bytes": 90232,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 100672,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24445.333121,
+        24627.495848,
+        24327.306268
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.9825870000000005,
+        6.561848,
+        6.236625
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r10_p20_c3_MinSizeSome3": {
+      "build_ms": 9952.036965,
+      "cap_height": 3,
+      "compressed_proof_bytes": 91832,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 98240,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24982.572183,
+        24169.201438,
+        24052.027151000002
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.385415,
+        5.855096,
+        7.844583
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r10_p24_c3_MinSizeNone": {
+      "build_ms": 9851.030391,
+      "cap_height": 3,
+      "compressed_proof_bytes": 89480,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 16,
+      "pow_bits": 24,
+      "proof_bytes": 93360,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        24040.344473,
+        25557.072518999998,
+        27943.934731999998
+      ],
+      "rate_bits": 10,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        7.291309999999999,
+        7.489684,
+        6.522924000000001
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r11_p20_c2_MinSizeNone": {
+      "build_ms": 20010.390572,
+      "cap_height": 2,
+      "compressed_proof_bytes": 85519,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 15,
+      "pow_bits": 20,
+      "proof_bytes": 92427,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        48477.49482,
+        48598.901079,
+        47585.963826
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        7.355467,
+        5.813372,
+        5.821988
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r11_p20_c2_MinSizeSome3": {
+      "build_ms": 19673.360645,
+      "cap_height": 2,
+      "compressed_proof_bytes": 89646,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 15,
+      "pow_bits": 20,
+      "proof_bytes": 97178,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        50603.062963,
+        49721.109233,
+        47175.304525
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.4238740000000005,
+        6.095756,
+        6.413003
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r11_p20_c3_MinSizeSome3": {
+      "build_ms": 20415.066095000002,
+      "cap_height": 3,
+      "compressed_proof_bytes": 88942,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 15,
+      "pow_bits": 20,
+      "proof_bytes": 94938,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        49435.793656999995,
+        49060.128132000005,
+        49000.874562
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.576157,
+        6.2807949999999995,
+        6.035071
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r11_p24_c3_MinSizeNone": {
+      "build_ms": 19540.249517,
+      "cap_height": 3,
+      "compressed_proof_bytes": 81302,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 14,
+      "pow_bits": 24,
+      "proof_bytes": 85158,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        49872.251874,
+        50090.483234,
+        50079.945031999996
+      ],
+      "rate_bits": 11,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.880714,
+        5.542181,
+        5.5621480000000005
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r12_p20_c2_MinSizeNone": {
+      "build_ms": 46175.952064,
+      "cap_height": 2,
+      "compressed_proof_bytes": 81750,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 89126,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        111257.032778,
+        110510.057245,
+        111632.530776
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.784873,
+        6.006761,
+        6.030524
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r12_p20_c2_MinSizeSome3": {
+      "build_ms": 43260.766969000004,
+      "cap_height": 2,
+      "compressed_proof_bytes": 84580,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 93812,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        101857.085667,
+        100796.52752,
+        102309.276344
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.275229,
+        6.568270999999999,
+        6.646499
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r12_p20_c3_MinSizeSome3": {
+      "build_ms": 39476.977366,
+      "cap_height": 3,
+      "compressed_proof_bytes": 87908,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 91764,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        99922.943008,
+        97954.274547,
+        98567.509951
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.964377,
+        5.929423,
+        6.069658
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r12_p24_c3_MinSizeNone": {
+      "build_ms": 46385.906687999995,
+      "cap_height": 3,
+      "compressed_proof_bytes": 78333,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 13,
+      "pow_bits": 24,
+      "proof_bytes": 81857,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        107054.846598,
+        106774.31153400001,
+        101508.90804
+      ],
+      "rate_bits": 12,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.154159,
+        5.1352530000000005,
+        5.3239790000000005
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r7_p20_c2_MinSizeNone": {
+      "build_ms": 1299.81302,
+      "cap_height": 2,
+      "compressed_proof_bytes": 110231,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 23,
+      "pow_bits": 20,
+      "proof_bytes": 122035,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2942.146625,
+        2831.0369189999997,
+        2949.740239
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.882077000000001,
+        7.155031,
+        6.89429
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r7_p20_c2_MinSizeSome3": {
+      "build_ms": 1324.716882,
+      "cap_height": 2,
+      "compressed_proof_bytes": 110359,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 23,
+      "pow_bits": 20,
+      "proof_bytes": 123923,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2830.641258,
+        2799.740553,
+        2790.442836
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.925889,
+        6.899519,
+        8.695029
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r7_p20_c3_MinSizeSome3": {
+      "build_ms": 1291.254166,
+      "cap_height": 3,
+      "compressed_proof_bytes": 111831,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 23,
+      "pow_bits": 20,
+      "proof_bytes": 120755,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2876.168526,
+        2838.8369940000002,
+        2714.305027
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.709812,
+        6.789151,
+        6.718108000000001
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r7_p24_c3_MinSizeNone": {
+      "build_ms": 1335.778014,
+      "cap_height": 3,
+      "compressed_proof_bytes": 104094,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 22,
+      "pow_bits": 24,
+      "proof_bytes": 114126,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        4889.564079000001,
+        6072.6257080000005,
+        4381.201180999999
+      ],
+      "rate_bits": 7,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.42135,
+        6.425938,
+        6.528271
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r8_p20_c2_MinSizeNone": {
+      "build_ms": 2497.8259070000004,
+      "cap_height": 2,
+      "compressed_proof_bytes": 99564,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 20,
+      "pow_bits": 20,
+      "proof_bytes": 110532,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5685.152601000001,
+        5592.56009,
+        5722.920016
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.423615,
+        6.311383999999999,
+        6.318418
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r8_p20_c2_MinSizeSome3": {
+      "build_ms": 2449.576356,
+      "cap_height": 2,
+      "compressed_proof_bytes": 101900,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 20,
+      "pow_bits": 20,
+      "proof_bytes": 112708,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5736.168401999999,
+        5725.384798,
+        5947.794400000001
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.38895,
+        6.335198,
+        6.483288
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r8_p20_c3_MinSizeSome3": {
+      "build_ms": 2489.218614,
+      "cap_height": 3,
+      "compressed_proof_bytes": 103372,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 20,
+      "pow_bits": 20,
+      "proof_bytes": 110020,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5612.490809999999,
+        5692.626335,
+        5454.537788
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.2352609999999995,
+        6.359494000000001,
+        6.425418
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r8_p24_c3_MinSizeNone": {
+      "build_ms": 2561.854991,
+      "cap_height": 3,
+      "compressed_proof_bytes": 96467,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 19,
+      "pow_bits": 24,
+      "proof_bytes": 102943,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6527.073920000001,
+        5716.996963,
+        8968.132051999999
+      ],
+      "rate_bits": 8,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.850125,
+        7.377771,
+        5.87364
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r9_p20_c2_MinSizeNone": {
+      "build_ms": 4911.448943,
+      "cap_height": 2,
+      "compressed_proof_bytes": 95066,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 18,
+      "pow_bits": 20,
+      "proof_bytes": 103290,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11577.546394,
+        11500.405407,
+        11731.956504
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.537580999999999,
+        6.29811,
+        6.034133
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r9_p20_c2_MinSizeSome3": {
+      "build_ms": 5004.070065,
+      "cap_height": 2,
+      "compressed_proof_bytes": 95884,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 18,
+      "pow_bits": 20,
+      "proof_bytes": 108876,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11646.239443,
+        11488.623351,
+        11707.961211
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.5286550000000005,
+        6.3980879999999996,
+        12.413165000000001
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r9_p20_c3_MinSizeSome3": {
+      "build_ms": 4755.069496,
+      "cap_height": 3,
+      "compressed_proof_bytes": 98252,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 18,
+      "pow_bits": 20,
+      "proof_bytes": 106060,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11306.042052,
+        11242.373907,
+        11609.479645000001
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        6.714244,
+        6.366889,
+        6.485072
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_p100_middle_r6_r9_p24_c3_MinSizeNone": {
+      "build_ms": 4819.414458,
+      "cap_height": 3,
+      "compressed_proof_bytes": 90529,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 17,
+      "pow_bits": 24,
+      "proof_bytes": 95861,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        13290.171658000001,
+        12941.980703000001,
+        15407.912681
+      ],
+      "rate_bits": 9,
+      "rule": "p100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.513082,
+        5.502772,
+        5.445595
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r10_p20_c2_MinSizeNone": {
+      "build_ms": 10500.545904999999,
+      "cap_height": 2,
+      "compressed_proof_bytes": 49000,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 53264,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24870.516992999997,
+        24178.112833,
+        24295.864863
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.207506,
+        3.453239,
+        3.491671
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r10_p20_c2_MinSizeSome3": {
+      "build_ms": 9550.81719,
+      "cap_height": 2,
+      "compressed_proof_bytes": 49576,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 53264,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        23588.967371,
+        24293.242333,
+        23709.658212000002
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.210401,
+        3.2347069999999998,
+        3.99532
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r10_p20_c3_MinSizeSome3": {
+      "build_ms": 10148.24919,
+      "cap_height": 3,
+      "compressed_proof_bytes": 50792,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 52368,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        26032.43476,
+        23552.371314999997,
+        24949.890037
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.460272,
+        3.446135,
+        3.213778
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r10_p24_c3_MinSizeNone": {
+      "build_ms": 9705.949965,
+      "cap_height": 3,
+      "compressed_proof_bytes": 50408,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 8,
+      "pow_bits": 24,
+      "proof_bytes": 52368,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        24544.229852,
+        34389.713645,
+        27347.68808
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.459641,
+        3.9710550000000002,
+        3.4913499999999997
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r11_p20_c2_MinSizeNone": {
+      "build_ms": 19332.559506999998,
+      "cap_height": 2,
+      "compressed_proof_bytes": 51112,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 54800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        49787.359639,
+        47818.021861,
+        48307.349541
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.723568,
+        3.736002,
+        3.578195
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r11_p20_c2_MinSizeSome3": {
+      "build_ms": 21826.264236,
+      "cap_height": 2,
+      "compressed_proof_bytes": 51880,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 54800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        50283.419869,
+        49894.766001,
+        49935.440587000005
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.299178,
+        3.626034,
+        5.060819
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r11_p20_c3_MinSizeSome3": {
+      "build_ms": 19077.943989000003,
+      "cap_height": 3,
+      "compressed_proof_bytes": 52328,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 53904,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        55554.012663,
+        50184.245221,
+        47294.721514000004
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.716424,
+        3.4223,
+        3.664768
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r11_p24_c3_MinSizeNone": {
+      "build_ms": 20633.721258,
+      "cap_height": 3,
+      "compressed_proof_bytes": 45534,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 7,
+      "pow_bits": 24,
+      "proof_bytes": 48042,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        53820.986408000004,
+        51327.655782999995,
+        49252.950560000005
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.181247,
+        3.23623,
+        3.245437
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r12_p20_c2_MinSizeNone": {
+      "build_ms": 43973.003935,
+      "cap_height": 2,
+      "compressed_proof_bytes": 48350,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 7,
+      "pow_bits": 20,
+      "proof_bytes": 50090,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        97082.536232,
+        102685.955146,
+        98820.490405
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        8.585920999999999,
+        3.22648,
+        3.5179199999999997
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r12_p20_c2_MinSizeSome3": {
+      "build_ms": 38154.769864,
+      "cap_height": 2,
+      "compressed_proof_bytes": 47966,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 7,
+      "pow_bits": 20,
+      "proof_bytes": 50090,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        96280.586425,
+        98880.598641,
+        99052.423198
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        8.810946999999999,
+        6.123322,
+        3.381684
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r12_p20_c3_MinSizeSome3": {
+      "build_ms": 39112.364827,
+      "cap_height": 3,
+      "compressed_proof_bytes": 48414,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 7,
+      "pow_bits": 20,
+      "proof_bytes": 49386,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        116697.00824,
+        100374.007117,
+        98810.666251
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.249365,
+        3.716435,
+        3.101145
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r12_p24_c3_MinSizeNone": {
+      "build_ms": 39105.572686,
+      "cap_height": 3,
+      "compressed_proof_bytes": 48414,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 7,
+      "pow_bits": 24,
+      "proof_bytes": 49386,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        97382.841175,
+        101755.893078,
+        98685.19910099999
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.708854,
+        3.3663260000000004,
+        4.554361
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r7_p20_c2_MinSizeNone": {
+      "build_ms": 1466.17774,
+      "cap_height": 2,
+      "compressed_proof_bytes": 64656,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 69800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2971.334163,
+        2952.5342170000004,
+        3138.4031
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.091511,
+        4.080129,
+        4.047789000000001
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r7_p20_c2_MinSizeSome3": {
+      "build_ms": 1398.6482709999998,
+      "cap_height": 2,
+      "compressed_proof_bytes": 64656,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 69800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2951.630418,
+        3262.145629,
+        3007.0408350000002
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.137307,
+        4.092102000000001,
+        4.070491
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r7_p20_c3_MinSizeSome3": {
+      "build_ms": 1513.214085,
+      "cap_height": 3,
+      "compressed_proof_bytes": 63760,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 68136,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        3023.142613,
+        3041.5944719999998,
+        3449.44306
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.961646,
+        3.944514,
+        3.9146370000000004
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r7_p24_c3_MinSizeNone": {
+      "build_ms": 1452.5698300000001,
+      "cap_height": 3,
+      "compressed_proof_bytes": 60038,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 24,
+      "proof_bytes": 63042,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        3390.482579,
+        4596.372797,
+        5451.7658950000005
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.668002,
+        3.64589,
+        3.981203
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r9_p20_c2_MinSizeNone": {
+      "build_ms": 5263.622705999999,
+      "cap_height": 2,
+      "compressed_proof_bytes": 53682,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 57398,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        12359.681093000001,
+        12245.097601,
+        12153.337072999999
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.4144449999999997,
+        3.386072,
+        3.38529
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r9_p20_c2_MinSizeSome3": {
+      "build_ms": 5306.933818,
+      "cap_height": 2,
+      "compressed_proof_bytes": 53106,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 57398,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        12474.437731,
+        12144.220761999999,
+        12608.528828
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.524983,
+        3.45937,
+        3.3908810000000003
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r9_p20_c3_MinSizeSome3": {
+      "build_ms": 5261.970171,
+      "cap_height": 3,
+      "compressed_proof_bytes": 55090,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 56310,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        13058.394760000001,
+        13942.56696,
+        13338.827330999999
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.299388,
+        3.26804,
+        3.298857
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r3_r9_p24_c3_MinSizeNone": {
+      "build_ms": 5335.0417290000005,
+      "cap_height": 3,
+      "compressed_proof_bytes": 54514,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 24,
+      "proof_bytes": 56310,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        12427.392267,
+        18552.927694,
+        13325.801039
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.2933670000000004,
+        3.37483,
+        3.30037
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r10_p20_c2_MinSizeNone": {
+      "build_ms": 10033.113512,
+      "cap_height": 2,
+      "compressed_proof_bytes": 49960,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 53264,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        25693.029184,
+        25621.287514,
+        23733.078612
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.577082,
+        3.755649,
+        3.793911
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r10_p20_c2_MinSizeSome3": {
+      "build_ms": 10274.049965,
+      "cap_height": 2,
+      "compressed_proof_bytes": 50536,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 53264,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24155.560445,
+        23689.324982,
+        23653.637118
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.2586820000000003,
+        3.1655759999999997,
+        3.518782
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r10_p20_c3_MinSizeSome3": {
+      "build_ms": 9687.129912,
+      "cap_height": 3,
+      "compressed_proof_bytes": 50984,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 52368,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24150.982645,
+        23708.811638,
+        23990.69471
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.170416,
+        3.562224,
+        3.516588
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r10_p24_c3_MinSizeNone": {
+      "build_ms": 10137.210053,
+      "cap_height": 3,
+      "compressed_proof_bytes": 50024,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 8,
+      "pow_bits": 24,
+      "proof_bytes": 52368,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        25515.90682,
+        25254.454831,
+        24892.591093
+      ],
+      "rate_bits": 10,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.08778,
+        3.201774,
+        3.4270289999999997
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r11_p20_c2_MinSizeNone": {
+      "build_ms": 19169.455245999998,
+      "cap_height": 2,
+      "compressed_proof_bytes": 51880,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 54800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        48037.350052,
+        48058.10269,
+        48092.396739
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.1790009999999995,
+        3.583374,
+        3.678834
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r11_p20_c2_MinSizeSome3": {
+      "build_ms": 20008.502273000002,
+      "cap_height": 2,
+      "compressed_proof_bytes": 50920,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 54800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        49702.328557,
+        48689.027212,
+        50285.874497000004
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.620263,
+        3.986695,
+        3.594465
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r11_p20_c3_MinSizeSome3": {
+      "build_ms": 19850.746565,
+      "cap_height": 3,
+      "compressed_proof_bytes": 52520,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 8,
+      "pow_bits": 20,
+      "proof_bytes": 53904,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        53035.006529,
+        48822.669913,
+        47994.895854
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.561473,
+        3.597661,
+        3.713259
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r11_p24_c3_MinSizeNone": {
+      "build_ms": 19427.264035,
+      "cap_height": 3,
+      "compressed_proof_bytes": 45342,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 7,
+      "pow_bits": 24,
+      "proof_bytes": 48042,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        48250.416549,
+        50800.694556,
+        51563.227254
+      ],
+      "rate_bits": 11,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        2.9099049999999997,
+        3.091908,
+        3.192357
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r12_p20_c2_MinSizeNone": {
+      "build_ms": 41265.871787000004,
+      "cap_height": 2,
+      "compressed_proof_bytes": 47198,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 7,
+      "pow_bits": 20,
+      "proof_bytes": 50090,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        99590.278776,
+        98923.868531,
+        96602.50411299999
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.013542,
+        3.313787,
+        3.4573780000000003
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r12_p20_c2_MinSizeSome3": {
+      "build_ms": 37864.926091,
+      "cap_height": 2,
+      "compressed_proof_bytes": 47774,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 7,
+      "pow_bits": 20,
+      "proof_bytes": 50090,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        97563.138752,
+        96937.964382,
+        97282.871405
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.316401,
+        3.9258,
+        3.4076530000000003
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r12_p20_c3_MinSizeSome3": {
+      "build_ms": 38570.624425,
+      "cap_height": 3,
+      "compressed_proof_bytes": 48414,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 7,
+      "pow_bits": 20,
+      "proof_bytes": 49386,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        97196.893129,
+        98810.749029,
+        93358.373249
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.676951,
+        3.6613610000000003,
+        3.3805620000000003
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r12_p24_c3_MinSizeNone": {
+      "build_ms": 37896.220610000004,
+      "cap_height": 3,
+      "compressed_proof_bytes": 48414,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 7,
+      "pow_bits": 24,
+      "proof_bytes": 49386,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        100902.11478,
+        100062.789924,
+        99790.164187
+      ],
+      "rate_bits": 12,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.335036,
+        3.476866,
+        4.096803
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r7_p20_c2_MinSizeNone": {
+      "build_ms": 1447.59549,
+      "cap_height": 2,
+      "compressed_proof_bytes": 64080,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 69800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2947.362364,
+        3139.633823,
+        2852.471232
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.068598,
+        4.194304000000001,
+        4.042538
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r7_p20_c2_MinSizeSome3": {
+      "build_ms": 1334.177572,
+      "cap_height": 2,
+      "compressed_proof_bytes": 64080,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 69800,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        3121.878652,
+        3528.64077,
+        3167.730276
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.090479,
+        4.106338,
+        4.056986
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r7_p20_c3_MinSizeSome3": {
+      "build_ms": 1382.732046,
+      "cap_height": 3,
+      "compressed_proof_bytes": 63760,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 68136,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        3476.920784,
+        3153.909569,
+        3030.697245
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.954132,
+        3.9607239999999995,
+        3.985612
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r7_p24_c3_MinSizeNone": {
+      "build_ms": 1414.431529,
+      "cap_height": 3,
+      "compressed_proof_bytes": 59078,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 11,
+      "pow_bits": 24,
+      "proof_bytes": 63042,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        3464.627081,
+        3682.807838,
+        4097.630626
+      ],
+      "rate_bits": 7,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.6443679999999996,
+        3.6496079999999997,
+        3.65624
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r8_p20_c2_MinSizeNone": {
+      "build_ms": 2654.3526709999996,
+      "cap_height": 2,
+      "compressed_proof_bytes": 54716,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6102.737296,
+        5924.005238000001,
+        6668.64633
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.643998,
+        3.576741,
+        3.583123
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r8_p20_c2_MinSizeSome3": {
+      "build_ms": 2745.6414680000003,
+      "cap_height": 2,
+      "compressed_proof_bytes": 56252,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 61148,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6079.454356,
+        5871.129723,
+        6156.42772
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.618821,
+        3.6135,
+        3.610755
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r8_p20_c3_MinSizeSome3": {
+      "build_ms": 2893.5663050000003,
+      "cap_height": 3,
+      "compressed_proof_bytes": 57276,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6182.25875,
+        5875.713094,
+        6448.318922
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.813517,
+        4.5270019999999995,
+        3.570389
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r8_p24_c3_MinSizeNone": {
+      "build_ms": 2707.611316,
+      "cap_height": 3,
+      "compressed_proof_bytes": 55548,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 59868,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        7411.480726,
+        10925.457577,
+        6238.941474
+      ],
+      "rate_bits": 8,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.4816510000000003,
+        3.442167,
+        3.494526
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r9_p20_c2_MinSizeNone": {
+      "build_ms": 5290.461379,
+      "cap_height": 2,
+      "compressed_proof_bytes": 52914,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 57398,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        12143.470786,
+        11958.65815,
+        12005.614985999999
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.367166,
+        3.402243,
+        3.433061
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r9_p20_c2_MinSizeSome3": {
+      "build_ms": 5375.88147,
+      "cap_height": 2,
+      "compressed_proof_bytes": 54450,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 57398,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        12432.297128,
+        12123.533942,
+        12674.6657
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.377726,
+        3.419685,
+        3.418733
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r9_p20_c3_MinSizeSome3": {
+      "build_ms": 5254.434047,
+      "cap_height": 3,
+      "compressed_proof_bytes": 54322,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 56310,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        12429.388535,
+        13177.391094,
+        12714.739833
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.279942,
+        3.3814230000000003,
+        3.2954809999999997
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t100_middle_r6_r9_p24_c3_MinSizeNone": {
+      "build_ms": 5278.926953,
+      "cap_height": 3,
+      "compressed_proof_bytes": 55090,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 24,
+      "proof_bytes": 56310,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        13115.062079,
+        17522.318785,
+        15276.64963
+      ],
+      "rate_bits": 9,
+      "rule": "t100",
+      "security_bits": 100,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.329515,
+        3.444912,
+        3.322442
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r10_p20_c2_MinSizeNone": {
+      "build_ms": 9894.286148,
+      "cap_height": 2,
+      "compressed_proof_bytes": 65003,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 20,
+      "proof_bytes": 68503,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24432.530467,
+        24663.053537,
+        23709.473638
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.9525230000000002,
+        4.418241,
+        4.670907000000001
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r10_p20_c2_MinSizeSome3": {
+      "build_ms": 9881.738533,
+      "cap_height": 2,
+      "compressed_proof_bytes": 66118,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 20,
+      "proof_bytes": 70850,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24195.489671,
+        23453.463125,
+        23847.993983
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.215017,
+        4.187085,
+        4.6399479999999995
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r10_p20_c3_MinSizeSome3": {
+      "build_ms": 9785.39047,
+      "cap_height": 3,
+      "compressed_proof_bytes": 67526,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 20,
+      "proof_bytes": 69378,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        23547.933471,
+        24000.094426,
+        23221.729853
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.13654,
+        4.544799,
+        4.811801
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r10_p24_c3_MinSizeNone": {
+      "build_ms": 10627.937501,
+      "cap_height": 3,
+      "compressed_proof_bytes": 63115,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 11,
+      "pow_bits": 24,
+      "proof_bytes": 67255,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        25374.859818,
+        24512.147532,
+        27035.488247
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.86043,
+        3.904423,
+        4.955672000000001
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r11_p20_c2_MinSizeNone": {
+      "build_ms": 19808.152436,
+      "cap_height": 2,
+      "compressed_proof_bytes": 62012,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 66908,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        49798.953789,
+        49937.361832999995,
+        50220.787334
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.4474730000000005,
+        4.493028,
+        4.377641
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r11_p20_c2_MinSizeSome3": {
+      "build_ms": 20624.449525,
+      "cap_height": 2,
+      "compressed_proof_bytes": 62396,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 66908,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        52120.355143,
+        50512.86399,
+        50096.002071
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.437715,
+        4.323738,
+        4.358071
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r11_p20_c3_MinSizeSome3": {
+      "build_ms": 19441.744274,
+      "cap_height": 3,
+      "compressed_proof_bytes": 63996,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 65628,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        50816.86264399999,
+        51333.432070999996,
+        55653.367164
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.891469,
+        4.342034,
+        4.69534
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r11_p24_c3_MinSizeNone": {
+      "build_ms": 22748.226789,
+      "cap_height": 3,
+      "compressed_proof_bytes": 61884,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 65628,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        51194.383947,
+        52724.661935000004,
+        52664.092726
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.031472,
+        4.245966,
+        5.013522
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r12_p20_c2_MinSizeNone": {
+      "build_ms": 44847.106341,
+      "cap_height": 2,
+      "compressed_proof_bytes": 58674,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 62582,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        103938.93702299999,
+        106017.53508100001,
+        101430.58029499999
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.564399,
+        3.921257,
+        5.2786550000000005
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r12_p20_c2_MinSizeSome3": {
+      "build_ms": 44987.224216,
+      "cap_height": 2,
+      "compressed_proof_bytes": 59826,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 62582,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        103161.859442,
+        103141.805296,
+        99378.170758
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.261178,
+        4.295503,
+        4.157552999999999
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r12_p20_c3_MinSizeSome3": {
+      "build_ms": 38801.230105,
+      "cap_height": 3,
+      "compressed_proof_bytes": 57586,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 61494,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        104768.016307,
+        102167.465757,
+        99457.15678800001
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.120663,
+        4.1096520000000005,
+        4.464401
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r12_p24_c3_MinSizeNone": {
+      "build_ms": 39231.162873,
+      "cap_height": 3,
+      "compressed_proof_bytes": 59890,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 9,
+      "pow_bits": 24,
+      "proof_bytes": 61494,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        108218.61825700001,
+        97805.91269,
+        99243.430979
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.709328,
+        4.062303,
+        4.401673
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r7_p20_c2_MinSizeNone": {
+      "build_ms": 1334.642341,
+      "cap_height": 2,
+      "compressed_proof_bytes": 79208,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 87728,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2743.469228,
+        2927.576454,
+        2769.893794
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.997789,
+        5.652121,
+        5.037704
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r7_p20_c2_MinSizeSome3": {
+      "build_ms": 1319.215942,
+      "cap_height": 2,
+      "compressed_proof_bytes": 82168,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 91456,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2948.600845,
+        3095.50776,
+        2849.565353
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.314966,
+        5.326928,
+        5.390698
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r7_p20_c3_MinSizeSome3": {
+      "build_ms": 1409.592864,
+      "cap_height": 3,
+      "compressed_proof_bytes": 84152,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 89024,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2869.241986,
+        3298.682991,
+        3107.247942
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.161887,
+        5.135637999999999,
+        5.134866
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r7_p24_c3_MinSizeNone": {
+      "build_ms": 1300.02473,
+      "cap_height": 3,
+      "compressed_proof_bytes": 76751,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 15,
+      "pow_bits": 24,
+      "proof_bytes": 80939,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        8873.741866,
+        3101.132607,
+        3221.724189
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.539896,
+        4.658681,
+        4.573449
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r8_p20_c2_MinSizeNone": {
+      "build_ms": 2639.441568,
+      "cap_height": 2,
+      "compressed_proof_bytes": 74070,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 80166,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5745.67281,
+        6028.25842,
+        5708.803491000001
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.627352,
+        4.5767869999999995,
+        4.557491000000001
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r8_p20_c2_MinSizeSome3": {
+      "build_ms": 2442.4366,
+      "cap_height": 2,
+      "compressed_proof_bytes": 75172,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 83060,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6265.444853,
+        5708.4300299999995,
+        6005.847763000001
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.863106,
+        4.858035999999999,
+        6.283881
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r8_p20_c3_MinSizeSome3": {
+      "build_ms": 2498.0310449999997,
+      "cap_height": 3,
+      "compressed_proof_bytes": 77732,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 81012,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5777.890388999999,
+        5622.2027069999995,
+        5942.118747
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.691884,
+        4.863246,
+        4.7086749999999995
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r8_p24_c3_MinSizeNone": {
+      "build_ms": 2570.68032,
+      "cap_height": 3,
+      "compressed_proof_bytes": 70013,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 13,
+      "pow_bits": 24,
+      "proof_bytes": 73537,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        5902.003817,
+        7846.737745,
+        5666.775397
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.252927,
+        4.130395999999999,
+        4.136667999999999
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r9_p20_c2_MinSizeNone": {
+      "build_ms": 4728.834347,
+      "cap_height": 2,
+      "compressed_proof_bytes": 67812,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 71964,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11395.771344,
+        12196.8963,
+        11472.119514999999
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        6.197229999999999,
+        4.305097,
+        4.191923999999999
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r9_p20_c2_MinSizeSome3": {
+      "build_ms": 5003.432986,
+      "cap_height": 2,
+      "compressed_proof_bytes": 68688,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 74408,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        12339.410334,
+        12314.73989,
+        12250.158404
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        7.8648299999999995,
+        5.911963,
+        4.660296000000001
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r9_p20_c3_MinSizeSome3": {
+      "build_ms": 4850.574381,
+      "cap_height": 3,
+      "compressed_proof_bytes": 68944,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 72744,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11525.527863000001,
+        11605.326303,
+        11695.7557
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.250273,
+        4.645918,
+        4.268297
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r3_r9_p24_c3_MinSizeNone": {
+      "build_ms": 4825.101401,
+      "cap_height": 3,
+      "compressed_proof_bytes": 67204,
+      "degree_bits": 12,
+      "gates_before_padding": 3974,
+      "middle": "middle_r3",
+      "num_query_rounds": 12,
+      "pow_bits": 24,
+      "proof_bytes": 70556,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        25054.792484,
+        11743.515401,
+        13184.153341
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.46065,
+        4.1497139999999995,
+        4.123595
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r10_p20_c2_MinSizeNone": {
+      "build_ms": 10669.655417,
+      "cap_height": 2,
+      "compressed_proof_bytes": 63883,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 11,
+      "pow_bits": 20,
+      "proof_bytes": 68503,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        25288.451438,
+        25470.165782,
+        24545.067163
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.711142,
+        4.357927,
+        4.047052
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r10_p20_c2_MinSizeSome3": {
+      "build_ms": 9797.375453,
+      "cap_height": 2,
+      "compressed_proof_bytes": 67078,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 11,
+      "pow_bits": 20,
+      "proof_bytes": 70850,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24125.199098,
+        24084.042567,
+        23555.335928
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.595915,
+        4.637544,
+        4.342638
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r10_p20_c3_MinSizeSome3": {
+      "build_ms": 9687.38714,
+      "cap_height": 3,
+      "compressed_proof_bytes": 66374,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 11,
+      "pow_bits": 20,
+      "proof_bytes": 69378,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        24134.601697000002,
+        23932.371237000003,
+        25081.550503
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.176024,
+        4.616323,
+        4.431315
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r10_p24_c3_MinSizeNone": {
+      "build_ms": 10126.878622,
+      "cap_height": 3,
+      "compressed_proof_bytes": 65355,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 11,
+      "pow_bits": 24,
+      "proof_bytes": 67255,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        24971.380422,
+        25235.086766999997,
+        28668.842334
+      ],
+      "rate_bits": 10,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.855671,
+        3.802421,
+        4.218013
+      ],
+      "wide_rate_bits": 10,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r11_p20_c2_MinSizeNone": {
+      "build_ms": 20005.025451,
+      "cap_height": 2,
+      "compressed_proof_bytes": 62780,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 66908,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        49520.955024,
+        50198.213367000004,
+        48728.787466999995
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.451339,
+        5.276133,
+        4.346711
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r11_p20_c2_MinSizeSome3": {
+      "build_ms": 19790.042966,
+      "cap_height": 2,
+      "compressed_proof_bytes": 61436,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 66908,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        49705.578507,
+        49656.158012,
+        48991.563845000004
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.056482,
+        5.47715,
+        4.422219
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r11_p20_c3_MinSizeSome3": {
+      "build_ms": 20540.815910999998,
+      "cap_height": 3,
+      "compressed_proof_bytes": 63612,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 20,
+      "proof_bytes": 65628,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        48365.897866,
+        48443.577124,
+        49982.514473999996
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        3.9101839999999997,
+        4.332349,
+        4.589152
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r11_p24_c3_MinSizeNone": {
+      "build_ms": 23724.972213,
+      "cap_height": 3,
+      "compressed_proof_bytes": 63612,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 10,
+      "pow_bits": 24,
+      "proof_bytes": 65628,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        52274.972397,
+        51169.138561,
+        56666.998778999994
+      ],
+      "rate_bits": 11,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        3.901996,
+        4.524589,
+        4.336904
+      ],
+      "wide_rate_bits": 11,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r12_p20_c2_MinSizeNone": {
+      "build_ms": 46352.672002,
+      "cap_height": 2,
+      "compressed_proof_bytes": 58098,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 62582,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        107548.653989,
+        108241.75744,
+        100695.090658
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.307575999999999,
+        5.271802,
+        4.110695
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r12_p20_c2_MinSizeSome3": {
+      "build_ms": 43124.928003999994,
+      "cap_height": 2,
+      "compressed_proof_bytes": 58098,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 62582,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        99753.773556,
+        111826.400416,
+        99788.542688
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.643057,
+        12.255258999999999,
+        4.221293
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r12_p20_c3_MinSizeSome3": {
+      "build_ms": 42332.986390000005,
+      "cap_height": 3,
+      "compressed_proof_bytes": 58354,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 20,
+      "proof_bytes": 61494,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        100182.33976999999,
+        99555.841744,
+        98427.05827499999
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.080687999999999,
+        4.064267,
+        4.025885
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r12_p24_c3_MinSizeNone": {
+      "build_ms": 43024.905521,
+      "cap_height": 3,
+      "compressed_proof_bytes": 59314,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 9,
+      "pow_bits": 24,
+      "proof_bytes": 61494,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        103964.327142,
+        103684.83736199999,
+        101773.427267
+      ],
+      "rate_bits": 12,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        5.12753,
+        4.478687,
+        4.155008
+      ],
+      "wide_rate_bits": 12,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r7_p20_c2_MinSizeNone": {
+      "build_ms": 1333.3762840000002,
+      "cap_height": 2,
+      "compressed_proof_bytes": 81128,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 87728,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        2676.0198609999998,
+        3007.770551,
+        2911.395076
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.963164,
+        4.959026,
+        5.045008
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r7_p20_c2_MinSizeSome3": {
+      "build_ms": 1279.5395389999999,
+      "cap_height": 2,
+      "compressed_proof_bytes": 82168,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 91456,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        3030.294676,
+        2928.532289,
+        2870.500093
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.269951,
+        5.292574,
+        5.552623
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r7_p20_c3_MinSizeSome3": {
+      "build_ms": 1310.588712,
+      "cap_height": 3,
+      "compressed_proof_bytes": 84344,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 16,
+      "pow_bits": 20,
+      "proof_bytes": 89024,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        3171.157983,
+        3097.242,
+        3119.954429
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.12639,
+        5.140948,
+        5.152169
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r7_p24_c3_MinSizeNone": {
+      "build_ms": 1436.1641869999999,
+      "cap_height": 3,
+      "compressed_proof_bytes": 76111,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 15,
+      "pow_bits": 24,
+      "proof_bytes": 80939,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        5304.456312,
+        3465.270189,
+        10644.305594000001
+      ],
+      "rate_bits": 7,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.62101,
+        4.5914839999999995,
+        4.6158600000000005
+      ],
+      "wide_rate_bits": 7,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r8_p20_c2_MinSizeNone": {
+      "build_ms": 2467.919913,
+      "cap_height": 2,
+      "compressed_proof_bytes": 75190,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 80166,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5784.657966,
+        6096.094934,
+        5444.075004
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.558923,
+        4.548474000000001,
+        4.645136
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r8_p20_c2_MinSizeSome3": {
+      "build_ms": 2530.978057,
+      "cap_height": 2,
+      "compressed_proof_bytes": 75940,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 83060,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        6030.1157109999995,
+        5775.835382,
+        5589.06797
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.903332,
+        4.909353,
+        5.138946
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r8_p20_c3_MinSizeSome3": {
+      "build_ms": 2652.680194,
+      "cap_height": 3,
+      "compressed_proof_bytes": 75428,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 14,
+      "pow_bits": 20,
+      "proof_bytes": 81012,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        5710.7822830000005,
+        5945.499301,
+        5891.413565
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.726178,
+        4.865641,
+        4.73281
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r8_p24_c3_MinSizeNone": {
+      "build_ms": 2494.177778,
+      "cap_height": 3,
+      "compressed_proof_bytes": 70333,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 13,
+      "pow_bits": 24,
+      "proof_bytes": 73537,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        6087.039606,
+        9319.404226999999,
+        6061.487698
+      ],
+      "rate_bits": 8,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.177184,
+        4.125558,
+        4.223411
+      ],
+      "wide_rate_bits": 8,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r9_p20_c2_MinSizeNone": {
+      "build_ms": 4812.656621,
+      "cap_height": 2,
+      "compressed_proof_bytes": 67652,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 71964,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11443.002357,
+        11212.923228,
+        11641.810151
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.154544,
+        4.916908,
+        4.2989049999999995
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r9_p20_c2_MinSizeSome3": {
+      "build_ms": 4786.109449,
+      "cap_height": 2,
+      "compressed_proof_bytes": 69840,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 74408,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11682.511384,
+        11689.817712,
+        11501.496158
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        4.427988,
+        4.454437,
+        4.447484
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r9_p20_c3_MinSizeSome3": {
+      "build_ms": 4835.0573030000005,
+      "cap_height": 3,
+      "compressed_proof_bytes": 69328,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 12,
+      "pow_bits": 20,
+      "proof_bytes": 72744,
+      "proof_of_work_bits": 20,
+      "prove_ms": [
+        11781.895688,
+        11654.256818,
+        11602.874863000001
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(Some(3))",
+      "verify_ms": [
+        5.34274,
+        5.478927,
+        4.271854
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    },
+    "s2_t128_middle_r6_r9_p24_c3_MinSizeNone": {
+      "build_ms": 4776.901929,
+      "cap_height": 3,
+      "compressed_proof_bytes": 67364,
+      "degree_bits": 12,
+      "gates_before_padding": 2513,
+      "middle": "middle_r6",
+      "num_query_rounds": 12,
+      "pow_bits": 24,
+      "proof_bytes": 70556,
+      "proof_of_work_bits": 24,
+      "prove_ms": [
+        12439.280625,
+        13556.070763,
+        11470.896802000001
+      ],
+      "rate_bits": 9,
+      "rule": "t128",
+      "security_bits": 128,
+      "stage": 2,
+      "strategy": "MinSize(None)",
+      "verify_ms": [
+        4.257877000000001,
+        4.388514,
+        4.092537
+      ],
+      "wide_rate_bits": 9,
+      "zero_knowledge": false
+    }
+  },
+  "threads": 16
+}

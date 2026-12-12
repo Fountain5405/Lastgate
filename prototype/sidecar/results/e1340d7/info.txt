@@ -1,0 +1,22 @@
+Final measuring run of stage A (hash sidecar proof), lab job 19.
+
+commit measured: e1340d7 (the tree was sent as an archive, so the script's own git check was skipped)
+command: GIT_COMMIT=e1340d7 prototype/sidecar/jobs/lab.sh
+script exit code: 0; every step's exit code: 0
+
+machine: one desktop machine, AMD Ryzen 5 5600G (6 cores / 12 threads), 14 GB RAM, Linux 6.8
+toolchain: rustc 1.99.1 (2026-10-13)
+governor during the run: performance
+threads used by the prover and verifier: 1 (the build has no parallel feature)
+run: 2026-12-09 18:14:30 to 19:40:22 UTC (1 h 25 min 52 s), in a service with no network,
+  no swap, a 4 GB memory cap and a 5-hour limit; nice 0; no pinning
+idle: the machine was quiet for 5 minutes before the start; a check every 30 s during the run
+  found no other build, node or heavy process
+memory, sampled every 30 s (a shorter peak can be missed): largest single process 1,030 MiB
+  resident, during the search; the three timing runs' own peaks are in time-v-*.txt
+
+files here: test-output.txt, search.json, time-{0,1,2}.json, time-v-{0,1,2}.txt, tamper.json,
+  multistark.json, and one exit-code file per step. They are the files the run wrote, unedited
+  except for one edit: in test-output.txt line 73 an absolute path was
+  shortened to `<job>/prototype/sidecar`. The other 14 files match the lab's checksums.
+  Machine name, user name and paths are removed from this file; the lab's own logs (stdout, stderr, load and memory samples) are not copied here.

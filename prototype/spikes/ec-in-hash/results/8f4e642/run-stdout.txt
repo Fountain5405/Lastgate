@@ -1,0 +1,10 @@
+fixed_mul: gates_before_padding=20269 degree_bits=16 build_ms=3526 prove_ms_mean=3852 verify_ms_mean=7.0 proof_bytes=162628
+fixed_mul_64: gates_before_padding=5269 degree_bits=14 build_ms=647 prove_ms_mean=1163 verify_ms_mean=5.2 proof_bytes=149892
+var_mul: gates_before_padding=129632 degree_bits=18 build_ms=16280 prove_ms_mean=15787 verify_ms_mean=6.7 proof_bytes=183584
+scalar_arith: gates_before_padding=80 degree_bits=14 build_ms=636 prove_ms_mean=1127 verify_ms_mean=4.9 proof_bytes=149588
+commitment: gates_before_padding=25799 degree_bits=16 build_ms=2796 prove_ms_mean=3781 verify_ms_mean=5.5 proof_bytes=162628
+one_input: gates_before_padding=196380 degree_bits=18 build_ms=15807 prove_ms_mean=16089 verify_ms_mean=7.8 proof_bytes=183584
+tx_2in_2out: gates_before_padding=444360 degree_bits=19 build_ms=33953 prove_ms_mean=33708 verify_ms_mean=9.0 proof_bytes=191216
+hash_marker: gates_before_padding=10343 degree_bits=15 build_ms=1197 prove_ms_mean=1841 verify_ms_mean=5.1 proof_bytes=155508
+one_input_hm: gates_before_padding=77077 degree_bits=17 build_ms=6019 prove_ms_mean=7536 verify_ms_mean=6.0 proof_bytes=169156
+tx_2in_2out_hm: gates_before_padding=205759 degree_bits=18 build_ms=14962 prove_ms_mean=15937 verify_ms_mean=6.3 proof_bytes=183984

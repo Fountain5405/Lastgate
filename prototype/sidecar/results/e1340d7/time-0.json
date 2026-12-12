@@ -1,0 +1,56 @@
+{
+  "git_commit": "e1340d7",
+  "list_decoding_null_means": "list_decoding_bits null: the library reported 0 bits for list decoding; it cannot tell no bound from a bound of 0 bits",
+  "meets_target_by_estimator": true,
+  "parallel_feature": false,
+  "plonky3_version": "0.8.0",
+  "proof_bytes": [
+    64212,
+    64468,
+    64980,
+    63444,
+    64340
+  ],
+  "proof_bytes_max": 64980,
+  "proof_bytes_min": 63444,
+  "prove_ms": [
+    2332.732875,
+    2342.742388,
+    2097.1454409999997,
+    2112.4047379999997,
+    2308.602026
+  ],
+  "recomputed_rating": {
+    "conjectured_bits_not_a_security_level": 127.0,
+    "list_decoding_bits": 103.0,
+    "unique_decoding_bits": 35.0
+  },
+  "runs": 5,
+  "settings": {
+    "batch_pow_bits": 0,
+    "commit_pow_bits": 0,
+    "ext": "D5",
+    "log_blowup": 10,
+    "log_final_poly_len": 6,
+    "log_height": 7,
+    "max_log_arity": 5,
+    "num_queries": 17,
+    "ood_pow_bits": 0,
+    "query_pow_bits": 19
+  },
+  "target": {
+    "bits": 100,
+    "rule": "ListDecoding"
+  },
+  "target_index": 0,
+  "threads": 1,
+  "verified_all": true,
+  "verify_ms": [
+    6.455016,
+    6.660663,
+    6.694056000000001,
+    6.740855,
+    6.609267
+  ],
+  "zero_knowledge": "hiding as configured by the library; not independently established"
+}

@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "gbp-cost-fcmp"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+generalized-bulletproofs = { path = "vendor-fcmp/generalized-bulletproofs", features = ["tests"] }
+helioselene = { path = "vendor-fcmp/helioselene" }
+ciphersuite = "=0.4.2"
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+panic = "abort"

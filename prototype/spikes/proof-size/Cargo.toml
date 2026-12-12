@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "proof-size"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+plonky2 = "1.1.0"
+rayon = "1"
+anyhow = "1"
+serde_json = "1"
+hashfam = { path = "../../crates/hashfam", features = ["test-hooks"] }
+record = { path = "../../crates/record", features = ["testkit"] }
+
+[profile.release]
+opt-level = 3

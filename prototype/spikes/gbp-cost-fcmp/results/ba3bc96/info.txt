@@ -1,0 +1,8 @@
+box: 5600G box, AMD Ryzen 5 5600G with Radeon Graphics, 12 threads, 14 GB RAM, 6.8.0-151-generic
+governor during the run: performance (restored to powersave after)
+commit: ba3bc96
+toolchain: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+start: 2026-12-09T13:35:59Z UTC, load average 0.00 0.35 2.56 1/264 579018
+end:   2026-12-09T14:09:37Z UTC, load average 1.00 1.00 1.14 1/265 580224
+run: in a systemd transient service (MemoryMax=10G, no swap, RuntimeMaxSec=18000, no network, no pinning, nice 0); exit code of the service 0
+quiet: the box was quiet for 5 minutes before the start, and a check every 30 s during the run (1-minute load under 1.0 before, under 2.0 during, the job itself being about 1; no python3, shadow, monerod, cargo, rustc, compiler or build process of any user) found no lane, monerod or build.
