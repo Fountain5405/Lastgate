@@ -28,13 +28,13 @@ Every output carries a record that a hash-based proof can check, alongside the c
 | Opening an amount commitment inside FCMP++ | 18 rows per opening | measured |
 | The same verify at 384 bits | MSM is 2.58–2.81× slower at 383 bits (arkworks, same code at both sizes); so 8,192 rows takes about 650–710 ms | ratio measured; times estimated |
 | Our 2-in/2-out design inside FCMP++ | about 4,130 rows, the 8,192-row class | computed from measured and estimated parts |
-| Digit fix (reading FCMP++'s discrete-log digits as an amount) | works in every case tried, including the "−1 digit" cases of the zkSecurity divisor note | lab-tested on upstream code (Ed25519, Helios and Selene claims); see the design's Integrality bullets |
+| Digit fix (reading FCMP++'s discrete-log digits as an amount) | works in every case tried, including the "−1 digit" cases of the zkSecurity divisor note | lab-tested on upstream code at 255 bits: most cases on the Ed25519 claim, the −1 digit cases also on the first Helios and Selene claims; other claims and the 383-bit curves not tested. See the design's Integrality bullets |
 
 The hash proof is far above the owner's 15 kB target. `prototype/spikes/size-model/NOTES.md` argues that about 20–25 kB is the realistic floor for a purpose-built proof at 100-bit proven security (estimated).
 
 ## Needs review, most important first
 
-1. **The design as a whole** (argued): the tie between the two proofs; FCMP++ also checking the amount at spend; the key image as an alarm that never blocks (so nobody can freeze funds); the leaf, encoding, creation and index rules. Three AI reviews are in `docs/reviews/`, and their findings are applied. Also pending: whether tevador's turnstile sketch of 2026-12-13 closes the migration exposure (the design's section 11.1), including whether its 16-member rings can be forged after a curve break.
+1. **The design as a whole** (argued): the tie between the two proofs; FCMP++ also checking the amount at spend; the key image rule, left open on purpose (alarm only, blocking, or blocking until a break; `SPEC.md` section 8; comments welcome); the leaf, encoding, creation and index rules. Three AI reviews are in `docs/reviews/`, and their findings are applied. Also pending: whether tevador's turnstile sketch of 2026-12-13 closes the migration exposure (the design's section 11.1), including whether its 16-member rings can be forged after a curve break.
 2. **Integrality of the divisor digits** (the digit fix depends on it). The zkSecurity note (Hall-Andersen and Aranha, 2026) proves it for its model. Three gaps remain between that model and the code:
    - the −1 case: lab-tested, plus an argument;
    - how the challenge is sampled: open;

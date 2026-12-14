@@ -36,7 +36,7 @@ Source: tevador's Jamtis gist, file `jamtis-pq.md`, revision of 2026-10-08, fetc
 - Jamtis-PQ makes **privacy** post-quantum. It lists post-quantum **soundness** as a non-goal (L151–156). Our second proof is that missing half.
 - **The tie decides the hash.** Each output has one spent marker, nf, and both proofs vouch for it at spend. So FCMP++'s curve proof must evaluate our hash five times per input and once per output, and open each amount commitment inside its circuit. With Keccak that is at least 460,000 gates for a two-input, two-output transaction (counted for the 12-call tie). Today's first FCMP++ circuit for two inputs has 512 rows (computed lower bound, from 38,400 AND gates per Keccak permutation).
 - **The tie is full, with the amount checked at spend [Decided: owner; soundness argued, not yet reviewed].** Outputs carry rec_o only; ok_o is not published. FCMP++ also opens each input's own amount commitment at spend (fix (a)). That closes the review's amount gap (T1). Two inputs and two outputs cost 12 hash calls plus 4 openings. The earlier trim bought nothing once FCMP++ is in the 8,192 class anyway, so it is undone (7.1). Option C was rejected (7.1).
-- **No freezing of another person's output, in every world [Decided].** So the key image is alarm only [Decided for now: alarm only; my suggestion, not yet reviewed]. Nodes record it but never reject on it. Only nf decides whether an output is spent (6.4).
+- **No freezing of another person's output, in every world [Decided].** So the key image is alarm only [Open again: owner, 2026-12-14; left open to invite comment]. Nodes record it but never reject on it. Only nf decides whether an output is spent (6.4). The alternatives, blocking or blocking until a break, give up the no-freeze goal in whole or in part (6.4).
 - **The amount opening needs a digit fix** at no row cost. The lab's tests confirmed it in both shapes. The range proof on the same C_a must bound both sides, because the circuit alone does not. Integrality of the digits is proved only for the paper's model, with three gaps to the code still open (6.4).
 - **One structure keeps both proofs affordable.** Use an arithmetic hash over the 383-bit field F_p that FCMP++'s membership circuit already works in, and move our hash proof to the same field. That is the prime-field hash record from the first draft. D3b stays as built; the next stage would not reuse its binary field or Keccak.
 - **Price.** About 60 to 140 kB for the hash proof is estimated (helper agent, about ±30%; nothing at this field is built). FCMP++ numbers are better known:
@@ -80,7 +80,7 @@ The owner, later on 2026-12-11, after the review of the trimmed tie (the review'
    - This puts FCMP++ in the 8,192-row class anyway, so the trim (publishing ok_o) buys nothing and is undone.
    - Outputs do not publish ok_o.
 2. **No freeze attack is accepted.** The owner: "i don't think i accepted the freeze attack. If so, then i've changed my mind." So "no freezing of another person's output, in every world" is an explicit goal.
-3. **The key image stays as an alarm only** [Decided for now: alarm only; my suggestion, not yet reviewed]. The owner: "alarm only is fine for now".
+3. **The key image stays as an alarm only** [Decided for now: alarm only; my suggestion, not yet reviewed]. The owner: "alarm only is fine for now". (Reopened by the owner on 2026-12-14; see 6.4.)
 4. **The lab ran the amount-shaped digit tests** (approved and done; 6.4).
 
 Earlier the same day the owner allowed the lab to run other people's code for these measurements: the hash designers' round-number scripts and FCMP++'s own code.
@@ -187,6 +187,7 @@ H is the suite's hash (section 5).
   2. **One encoding.** Nodes reject any nf or rec_o that is not a canonical field element below p. The spent set is keyed on the field value. Reason: T2, two byte forms of one marker.
   3. **The creation check covers every non-coinbase 384-bit output**, migration outputs included (6.7). Reason: T5.
   4. **The index is defined once,** as the output's position in the hash tree. Nodes write that number into the curve leaf. If the curve proof took the index as a free witness, a prover could pick a fresh index and get a fresh nf.
+     - The hash proof must fix the index by its path: index = Σ_{k<D} 2^k·bit_k over the D path bits, so it is below 2^D. With an 8-byte index and a tree shallower than 64 levels, bits above the depth would otherwise be free, and each choice would give a fresh nf for the same leaf (found by the spec check, 2026-12-14; D3b's 32-bit index with 32 levels did not have the gap).
      - Both trees use the same lock rule. FCMP++ adds an output to its tree when it unlocks [recalled, per the review].
      - Reason: otherwise a locked coinbase output becomes spendable early once FCMP++ can be forged.
 - **Why the tie (review).** Without it, two things go wrong:
@@ -195,7 +196,8 @@ H is the suite's hash (section 5).
 
   With the tie, the sound proof refuses both, because it vouches that the marker belongs to the output being spent.
 - **Double spends.** Each proof vouches that nf is the marker of the output it spends, and that the amount matches. For markers and for amounts I argue that a break needs both proofs broken in one transaction. This is argued, not yet reviewed for this exact design: the review's own wording, for the trimmed tie, was "both proofs broken, not necessarily at the same time" (section 13).
-- **The key image [Decided for now: alarm only; my suggestion, not yet reviewed].**
+- **The key image [Open again: owner, 2026-12-14. Alarm only is the working choice below; the alternatives are listed after it].**
+  - **The alternatives.** (b) Blocking: reject a repeated key image. A double spend then needs both a hash collision and a curve break, but a curve-breaker can freeze another person's output. (c) Blocking now, with a planned fork to alarm only at the first public sign of a curve break. A freeze then lasts only until the fork, because the victim's nf is still unused; it depends on the break being noticed in time. The owner, 2026-12-14: "i can't decide at this point. Lets leave it open, perhaps it will spark conversation". `SPEC.md` section 8 lists all three.
   - **The rule.** Every transaction still carries FCMP++'s key image, proven as today. FCMP++ is unchanged. Nodes record key images but never reject a transaction because its key image was seen before. Only nf decides whether an output is spent.
   - **Why not blocking.** A blocking key image allows a freeze:
     - Someone who has broken the curve copies a victim's key image into their own transaction, with a forged FCMP++ proof. Their transaction spends their own coin on the hash side.
@@ -582,7 +584,8 @@ Transaction-wide data (Z_e, the D_e keys) also grows with the 384-bit curves. No
 4. **Owner decisions still open:**
    1. The prime-field hash record as the direction, which also means a new prime-field prover for the next stage;
    2. which hash families are acceptable (section 8);
-   3. the #167 route (section 9): whether migrating old outputs once is acceptable, which breaks the 2026-12-08 note's no-conversion goal, or whether our hash must stay provable for good.
+   3. the #167 route (section 9): whether migrating old outputs once is acceptable, which breaks the 2026-12-08 note's no-conversion goal, or whether our hash must stay provable for good;
+   4. the key image rule (6.4): alarm only, blocking, or blocking until a break. Left open on purpose, to invite comment (owner, 2026-12-14).
 5. **Then a build stage,** with its own design: a prime-field hash proof, the key and record derivations, and the extended statement, with stand-ins for CSIDH, the address encodings and the FCMP++ side. The address format is not frozen until the shape, the hash and the signing route are decided.
    - It covers the ordinary spend first. The migration and coinbase statements of 6.7 come after [My call].
    - The tie's curve side is a plain reference check in the build, not an FCMP++ circuit [My call].
