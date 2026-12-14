@@ -118,6 +118,8 @@ The trace is built for one permutation over F_p with the real constants (beta = 
   - 86 calls: 81,209 B;
   - degree 3 (130 per call): 119,504 B.
 
+Update: the degree-7 size accounting that the 78,329 B figure rests on was later measured in the D1 prover on D1's field: bytes matched the model (`NOTES.md` section 9.11). The soundness of degree-7 rows stays argued, not reviewed.
+
 ## What this does NOT verify
 
 - **The degree-7 row form's soundness inside D1.** That covers tau' = (d + 1)·ell + 2·L(d) + 6, the sum-check degree and the product split of levers.py item 1. It is a protocol change argued in levers.py, and it needs its own write-up. The 78,329 B figure is only as good as that argument. The size model itself is used here, not re-derived.
