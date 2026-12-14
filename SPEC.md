@@ -121,8 +121,9 @@ A_6^j is 48 bytes in the address payload, after Z_5^j, and the address checksum 
 
 ## 8a. Privacy against a curve break
 
-- **Scope [Decided as scope; written down at the owner's request, 2026-12-14].** Lastgate is a soundness design. It protects supply (no inflation, no double spend) and ownership (no theft) against a break of the curves. Privacy against a curve-breaker is not one of its goals.
+- **Scope [Decided as scope; written down at the owner's request, 2026-12-14].** Lastgate is a soundness design. It protects supply (no inflation, no double spend) and ownership (no theft) against a break of the curves. Everyday privacy (against anyone who has not broken the curves) is unchanged: FCMP++ still hides which coin is spent, commitments hide amounts, and stealth addresses hide recipients. Privacy against a curve-breaker is only partly covered, as below.
 - **What Lastgate adds.**
+  - Spend privacy becomes post-quantum once the curve proof retires at the post-quantum hop: hiding which coin was spent then rests on the zero-knowledge hash proof and the unlinkable nf alone (argued). Before that, the key image is the known leak (next points).
   - The hash proof is designed to be zero-knowledge (argued; D1's zero knowledge is not yet tested).
   - Its own records (rec_o) and the nullifier nf are hash-based. nf cannot be linked to an output without a secret (argued).
   - Key image option (d) in section 8, if adopted, stops a curve-breaker from matching key images to outputs. It is unreviewed and the key-image rule is open [O].
@@ -131,7 +132,9 @@ A_6^j is 48 bytes in the address payload, after Z_5^j, and the address checksum 
   - Key images, unless option (d) is adopted.
   - The exposure is retroactive: data recorded now can be decrypted after a break.
   - Pedersen commitments themselves stay perfectly hiding (argued).
-- **What would fix it [O].** Post-quantum key exchange in addresses and outputs (KEM-based, for example ML-KEM), at the cost of larger addresses and outputs. That belongs to the address design (Jamtis-PQ) or the later post-quantum hop, not to Lastgate.
+  - Not checked: whether FCMP++'s re-randomised membership proof itself leaks anything to a curve-breaker [O].
+- **What would fix it [O].** Post-quantum key exchange in addresses and outputs (KEM-based, for example ML-KEM), at the cost of larger addresses and outputs (for ML-KEM-768, about 1.2 kB of public key in each address and about 1.1 kB of ciphertext per output; standard parameter sizes). That belongs to the address design (Jamtis-PQ) or the later post-quantum hop, not to Lastgate.
+- **In short.** Three pieces: (1) Lastgate, for supply and ownership, plus spend privacy that becomes post-quantum when the curve proof retires; (2) the key-image rule, where option (d) would close the spend-linking leak before then; (3) post-quantum key exchange in addresses, for recipient and amount privacy, which is separate work.
 - An inflation-only second proof would save only about 1 to 1.5% (computed; prototype/spikes/count-383/INFLATION-ONLY.md), so ownership protection costs almost nothing on top of supply protection.
 
 ## 9. Transaction validity
