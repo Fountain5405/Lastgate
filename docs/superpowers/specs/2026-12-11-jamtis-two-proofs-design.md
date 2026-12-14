@@ -39,11 +39,11 @@ Source: tevador's Jamtis gist, file `jamtis-pq.md`, revision of 2026-10-08, fetc
 - **No freezing of another person's output, in every world [Decided].** So the key image is alarm only [Open again: owner, 2026-12-14; left open to invite comment]. Nodes record it but never reject on it. Only nf decides whether an output is spent (6.4). The alternatives, blocking or blocking until a break, give up the no-freeze goal in whole or in part (6.4).
 - **The amount opening needs a digit fix** at no row cost. The lab's tests confirmed it in both shapes. The range proof on the same C_a must bound both sides, because the circuit alone does not. Integrality of the digits is proved only for the paper's model, with three gaps to the code still open (6.4).
 - **One structure keeps both proofs affordable.** Use an arithmetic hash over the 383-bit field F_p that FCMP++'s membership circuit already works in, and move our hash proof to the same field. That is the prime-field hash record from the first draft. D3b stays as built; the next stage would not reuse its binary field or Keccak.
-- **Price.** About 60 to 140 kB for the hash proof is estimated (helper agent, about ±30%; nothing at this field is built). FCMP++ numbers are better known:
+- **Price.** The hash proof for suite 1 (Poseidon x^7 over F_p, 128 bits, 80 hash calls) is 167,780 B at N = 65,536 and 260,757 B at N = 4,096 (computed; `prototype/spikes/count-383/NOTES.md`; nothing at this field is built). Superseded: about 60 to 140 kB, earlier helper estimate, derivation not recorded. FCMP++ numbers are better known:
   - The first circuit grows from 512 rows to about 4,130 (computed: 506 baseline (measured) + 3,552 for 12 Poseidon x^7 calls (estimated) + 72 for four openings (measured)). That is the 8,192 class, with about 4,000 rows spare (computed).
   - Verify goes from 42 ms (measured, 512 rows) to about 252 ms (measured for the 8,192 class). Both are on today's 255-bit curves. At 384 bits expect about 650–710 ms for the 8,192 class (estimated from a measured 383/255 MSM ratio of 2.58–2.81, section 11).
-  - The hash proof is about 60–140 kB, depending on the hash and parameters (estimated).
-  - That is far over the owner's 15 kB target and around the 100 kB exploration limit.
+  - The hash proof for option 1 is about 168 kB at best (N = 65,536, 80 calls; computed, `prototype/spikes/count-383/NOTES.md`). Superseded: about 60–140 kB, earlier helper estimate, derivation not recorded.
+  - That is far over the owner's 15 kB target, and as computed option 1 exceeds the 100 kB exploration limit at every N tried.
 - **No hash is cheap everywhere.** By cost, the shortlist ranks almost opposite to its published record (section 8):
   - Griffin and Anemoi are the cheapest, but published attacks already reach full-round instances.
   - The original Poseidon is the most analysed arithmetic hash.
@@ -197,7 +197,7 @@ H is the suite's hash (section 5).
   With the tie, the sound proof refuses both, because it vouches that the marker belongs to the output being spent.
 - **Double spends.** Each proof vouches that nf is the marker of the output it spends, and that the amount matches. For markers and for amounts I argue that a break needs both proofs broken in one transaction. This is argued, not yet reviewed for this exact design: the review's own wording, for the trimmed tie, was "both proofs broken, not necessarily at the same time" (section 13).
 - **The key image [Open again: owner, 2026-12-14. Alarm only is the working choice below; the alternatives are listed after it].**
-  - **The alternatives.** (b) Blocking: reject a repeated key image. A double spend then needs both a hash collision and a curve break, but a curve-breaker can freeze another person's output. (c) Blocking now, with a planned fork to alarm only at the first public sign of a curve break. A freeze then lasts only until the fork, because the victim's nf is still unused; it depends on the break being noticed in time. The owner, 2026-12-14: "i can't decide at this point. Lets leave it open, perhaps it will spark conversation". `SPEC.md` section 8 lists all three.
+  - **The alternatives.** (b) Blocking: reject a repeated key image. A double spend then needs both a hash collision and a curve break, but a curve-breaker can freeze another person's output. (c) Blocking now, with a planned fork to alarm only at the first public sign of a curve break. A freeze then lasts only until the fork, because the victim's nf is still unused; it depends on the break being noticed in time. The owner, 2026-12-14: "i can't decide at this point. Lets leave it open, perhaps it will spark conversation". (d) Blocking, with a key image salted from both sides: KI = x·(G_1 + t·G_2) with t = H(KI_TAG; k_a, rec_o, index), where k_a is the input commitment's blinding factor that FCMP++ already opens at spend. A double spend then needs a hash collision and a curve break, because the collision cannot change k_a. A curve-breaker cannot predict another person's key image without k_a, so freezing needs a race, except by the output's own sender, who knows k_a. Added at the owner's request, 2026-12-14; my reading, not reviewed. A first version salted with b^j; that fails, because a collision at the A_6^j layer can change b^j. `SPEC.md` section 8 lists all four.
   - **The rule.** Every transaction still carries FCMP++'s key image, proven as today. FCMP++ is unchanged. Nodes record key images but never reject a transaction because its key image was seen before. Only nf decides whether an output is spent.
   - **Why not blocking.** A blocking key image allows a freeze:
     - Someone who has broken the curve copies a victim's key image into their own transaction, with a forged FCMP++ proof. Their transaction spends their own coin on the hash side.
@@ -287,10 +287,10 @@ Wallet rules [My call, from the review]: rebuild ok_o and the record from s_sr^c
 
 - **Hash record, Keccak suite (the Keccak hash record).** Each input hashes P, mk, A, A_6^j, ok, rec, 32 tree levels and nf: 39 Keccak-f[1600] permutations, against D3b's 37. A two-input, two-output transaction needs 80 permutations instead of 76 (computed). Every message fits in one Keccak block. Proof size: about 73.6 kB (estimated by the helper agent from D3b's measured 72,101-byte mean and a slope of about 404 bytes per permutation, computed from the D3b spec's size table).
   A second helper-agent count gives 73.0–73.5 kB, about 29 s to prove and about 1.33 s to verify (estimated).
-- **Hash record, F_p suite (the prime-field hash record).** The same calls. Two helper-agent counts give 80–86 permutations, depending on the hash's width, plus about 600–1,500 other witness elements. The proof is about 60–140 kB (estimated). Where it falls depends mostly on the round numbers, which are now computed (section 8); the proof size is not recomputed.
+- **Hash record, F_p suite (the prime-field hash record).** The same calls. Two helper-agent counts give 80–86 permutations, depending on the hash's width, plus about 600–1,500 other witness elements. The proof for suite 1 is 167,780 B at N = 65,536 and 260,757 B at N = 4,096 (computed; `prototype/spikes/count-383/NOTES.md`). Superseded: about 60–140 kB, earlier helper estimate, derivation not recorded. The round numbers are computed (section 8); the proof size is computed for Poseidon only.
 - **Commitment record.** Each input also re-derives k_a, opens C_a = k_a G + a H on Helios-383 and computes leaf = H(LEAF, ok || C_a). Each output re-derives its k_a and checks its opening.
   - That is four openings for two inputs and two outputs. Each costs about 1,339 multiplications in F_p, 5,356 in all (computed by the helper agent for fixed-base windowed multiplication [Unverified]).
-  - The proof is at least about 90 kB, and likely over 100 kB (estimated, helper agent).
+  - The proof is at least about 90 kB, and likely over 100 kB (estimated, helper agent). Uncomputed: the helper's unrecorded method gave option 1 about half its computed size, so read this as likely low by a similar factor (argued); see section 8.
 
 ## 7. The record's shape, with the tie [My call: the prime-field hash record, subject to the spike]
 
@@ -337,8 +337,8 @@ With the tie, the three shapes cost as follows for a two-input, two-output trans
 | | Record | Hash proof's field and hash | Hashes in FCMP++ | FCMP++ first circuit, rows (512 today) | FCMP++ verify (42 ms today, measured, 512 rows) | Hash proof |
 |---|---|---|---|---|---|---|
 | Keccak hash record | Keccak record | binary, Keccak (as D3b) | 12 Keccak calls, at least 460,000 gates | 524,288 or more | about 50–75 s | about 73.6 kB |
-| prime-field hash record | arithmetic-hash record | F_p, arithmetic hash | 12 calls plus 4 openings of C_a (2 at creation, 2 at spend; 18 rows each, measured) | about 4,130 (computed): 506 baseline (measured) + 3,552 for 12 calls (estimated, Poseidon x^7 round numbers) + 72 for the openings (measured); 8,192 class, about 4,000 rows spare (computed) | about 252 ms on today's 255-bit curves (measured for the class); roughly 2.5–3× more at 384 bits (estimated) | about 60–140 kB |
-| commitment record | C_a plus ok_o | F_p, arithmetic hash | 12 calls (computed: 5 per input, 1 per output; leaf = H(LEAF, ok_o \|\| C_a)); no openings, since FCMP++ handles C_a natively | about as the prime-field hash record | about as the prime-field hash record | at least about 90 kB, likely over 100 kB |
+| prime-field hash record | arithmetic-hash record | F_p, arithmetic hash | 12 calls plus 4 openings of C_a (2 at creation, 2 at spend; 18 rows each, measured) | about 4,130 (computed): 506 baseline (measured) + 3,552 for 12 calls (estimated, Poseidon x^7 round numbers) + 72 for the openings (measured); 8,192 class, about 4,000 rows spare (computed) | about 252 ms on today's 255-bit curves (measured for the class); roughly 2.5–3× more at 384 bits (estimated) | suite 1 (Poseidon t = 4, x^7 over p), 128 bits, 80 hash calls: 260,757 B at N = 4,096 and 167,780 B at N = 65,536 (computed; 175,124 B at 86 calls and N = 65,536); superseded: about 60–140 kB, earlier helper estimate, derivation not recorded. See `prototype/spikes/count-383/NOTES.md` |
+| commitment record | C_a plus ok_o | F_p, arithmetic hash | 12 calls (computed: 5 per input, 1 per output; leaf = H(LEAF, ok_o \|\| C_a)); no openings, since FCMP++ handles C_a natively | about as the prime-field hash record | about as the prime-field hash record | at least about 90 kB, likely over 100 kB (Uncomputed: the helper's unrecorded method gave option 1 about half its computed size, so read this as likely low by a similar factor (argued); see section 8.) |
 
 The Keccak hash record and the commitment record rows were counted for the 12-call tie, which is the tie again. They are out either way.
 
@@ -359,8 +359,8 @@ Code: monero-oxide fcmp++ at 676a83a1cdcc574241025cca099c560e2899b498, rustc 1.9
 **What the prime-field hash record means for the work.**
 
 - The next stage needs a hash proof over a 383-bit prime field. D3b's statement, protocol structure and test approach carry over. Its arithmetic, parameter search and measurements do not.
-- Each element is 48 bytes, against D1's 4-byte KoalaBear elements. This is why the size estimates are two to three times D1's.
-- Neither 383-bit field suits provers that need large power-of-two domains: p − 1 = 4 × odd, and q ≡ 3 mod 4 (computed here). SmallWood-style provers, which this project already uses, do not need such domains [My reading; to confirm in the spike]. The next stage's prover is D1's SmallWood-style protocol re-parameterised over F_p, with challenges in F_p itself [My call].
+- Each element is 48 bytes, against D1's 4-byte KoalaBear elements. This is mostly why the computed sizes are about 5.0 times D1's at N = 65,536 (167,780 B against D1's 33,387 B) and 5.75 times at N = 4,096 (260,757 B against 45,320 B), computed (`prototype/spikes/count-383/NOTES.md`). The statement also grew, 19,110 rows against D1's 14,158. The opened-entries term s'·n·48 dominates, and s' is set by a field-independent counting bound. Superseded: "two to three times D1's", earlier helper estimate, derivation not recorded.
+- Neither 383-bit field suits provers that need large power-of-two domains: p − 1 = 4 × odd, and q ≡ 3 mod 4 (computed here). SmallWood-style provers, which this project already uses, do not need such domains [Argued: prototype/spikes/count-383/DOMAIN.md]. The next stage's prover is D1's SmallWood-style protocol re-parameterised over F_p, with challenges in F_p itself [My call].
 - The owner's D3 choices (approach A, the hybrid combining route; challenges in GF(2^256); Keccak) stand for D3b. The prime-field hash record reopens them for the next stage.
 
 ## 8. The hash [Open: which hash families the owner accepts]
@@ -383,11 +383,13 @@ The shortlist, for the prime-field hash record structure (sizes and gates estima
 
 | Option | Gates in FCMP++ (tie, 12 calls) | Rows (512 today) | Hash proof | Published record |
 |---|---|---|---|---|
-| 1. Original Poseidon over F_p, x^7 | about 3,550 (computed) | 8,192, with about 4,000 rows spare (4,130 computed) | about 85 kB (N = 65,536) / 131 kB (N = 4,096) | 2019; the most deployed and most analysed arithmetic hash; reduced-round attacks and weak-matrix results, no full-round break known to the helper agent |
+| 1. Original Poseidon over F_p, x^7 | about 3,550 (computed) | 8,192, with about 4,000 rows spare (4,130 computed) | 168 kB (N = 65,536) / 261 kB (N = 4,096) at 80 calls (computed; `prototype/spikes/count-383/NOTES.md`); superseded: about 85 / 131 kB, earlier helper estimate, derivation not recorded | 2019; the most deployed and most analysed arithmetic hash; reduced-round attacks and weak-matrix results, no full-round break known to the helper agent |
 | 2. Rescue-Prime over F_p | 3,600–4,300 | 8,192 | about 88 / 139 kB | 2020; a different family with no partial rounds; reduced-round results only, less analysed; slow to evaluate outside a proof |
 | 3. Griffin or Anemoi over F_p | 1,200–1,800 | 2,048 or 4,096 | about 63–66 / 93–100 kB | 2022; the youngest; published attacks reach some full-round instances (checked below) |
 | 4. Poseidon and Rescue-Prime side by side | 8,500–11,000 | 16,384 | about 130 / 229 kB | collisions need both broken; but hiding is not preserved (if either half leaks its input, the pair does), which matters for ok_o and nf; 96-byte digests |
 | 5. Keccak (reference) | at least 460,000 | 524,288 or more | about 73.6 kB (binary field) | NIST standard since 2015; the strongest record |
+
+Options 2–4 and the commitment record use the helper's unrecorded method, which gave option 1 about half its computed size. Read them as likely low by a similar factor (argued), and do not compare them with option 1 or with the 100 kB limit until they are computed (follow-up: size Rescue-Prime and Anemoi in the counting model).
 
 The gate figures are for 12 calls. For options 2 to 5 they are the helper agent's 10-call figures scaled by 12/10 (computed from them, so still estimates). The four openings of C_a add 72 rows (measured).
 
@@ -547,7 +549,7 @@ The 2026-12-08 note's premise is that the 384-bit hop is the last turnstile a cu
 - **Protection against theft after a break.** M3 has none. Our hash-side key keeps a curve-breaker from spending (6.1).
 - **Nothing for holders to do.** Outputs stay where they are, in the anonymity set; nobody needs a migration transaction.
 
-The price is the second proof on every transaction, about 60–140 kB today (estimated). The project's case has to make this comparison openly.
+The price is the second proof on every transaction, 167,780 B at best today for suite 1 (N = 65,536, 80 calls; computed, `prototype/spikes/count-383/NOTES.md`); superseded: about 60–140 kB, earlier helper estimate, derivation not recorded. The project's case has to make this comparison openly.
 
 ## 12. Sizes
 
@@ -559,7 +561,7 @@ The price is the second proof on every transaction, about 60–140 kB today (est
 | Per coinbase output, hash record | — | a further +32 B (ok_o; rho_o is a constant; computed) | a further +48 B (ok_o; computed) |
 | Per input | FCMP++ key image | +32 B for nf | +48 B for nf, and the key image stays as an alarm: about 48 B more (estimated) |
 | FCMP++ proof | — | — | about +288 B for the 4,096 class: three more doublings at 48-byte points (helper agent, from its row estimate). Not redone for the 8,192 class |
-| Second proof | — | 72,101 B for D3b's stand-in statement (measured: mean of 5 lab proofs; the known-answer test's single proof is 72,037 B) | about 60–140 kB (estimated, helper agent) |
+| Second proof | — | 72,101 B for D3b's stand-in statement (measured: mean of 5 lab proofs; the known-answer test's single proof is 72,037 B) | 167,780 B at N = 65,536 and 260,757 B at N = 4,096 for suite 1 at 128 bits, 80 hash calls (computed; 175,124 B at 86 calls and N = 65,536; superseded: about 60–140 kB, earlier helper estimate, derivation not recorded). See `prototype/spikes/count-383/NOTES.md` |
 | Node state | — | a hash tree, about 64 B per output | about 96 B per output (computed: about two 48-byte nodes per leaf) |
 
 Transaction-wide data (Z_e, the D_e keys) also grows with the 384-bit curves. Not computed.
@@ -570,22 +572,23 @@ Transaction-wide data (Z_e, the D_e keys) also grows with the 384-bit curves. No
 2. **A review of this design** before the counting spike: the tie with the spend-time amount check, the four rules, the alarm-only key image, and the turnstile questions of 11.1 (whether M3 closes C4, and whether M1's 16-member rings can be forged after a break). This is a Mythos checkpoint; the owner is told first.
 3. **The counting spike's plan: count, don't build.**
    - Round numbers: done for Poseidon, Rescue-Prime and Anemoi (section 8). Griffin has no script.
-   - The hash proof's size at 383 bits, from D1's size formula with 48-byte elements and no extension field.
-   - The tie's FCMP++ side: the 12 hash calls and 4 openings are counted (about 4,130 rows, section 7). Not yet counted: the wider leaf.
-   - A computed size for the prime-field hash record. The Keccak hash record and the commitment record are ruled out on the tie, so their estimates stand.
-   - A check in D1's protocol spec that its prover needs no large power-of-two domain over F_p, and its size formula for the item above.
-   - Route 2 in the F_p setting: a paper count for a signature built on the chosen hash. D3b's Keccak prover is not timed further.
+   - The hash proof's size at 383 bits, from D1's size formula with 48-byte elements and no extension field. Done for Poseidon (computed; `prototype/spikes/count-383/NOTES.md`).
+   - The tie's FCMP++ side: the 12 hash calls and 4 openings are counted (about 4,130 rows, section 7). The wider leaf (rec_o as a 7th leaf scalar) was measured on FCMP++ at 2 inputs, 8 layers: no extra multiplications (C1 506, padded 512; C2 256), proof size 7,872 bytes in both builds, verify median 42.572 ms baseline and 42.179 ms widened, so no measurable cost at 8 layers (all measured). At layers 1 and 2 the C1 class doubles though proofs shrink, and verify times were measured on today's 255-bit curves. This holds for a layout with a free committed slot and a linear entry; another layout was not measured.
+   - A computed size for the prime-field hash record. The Keccak hash record and the commitment record are ruled out on the tie, so their estimates are unreliable and not comparable with the computed option 1. Done for Poseidon (computed; same NOTES.md).
+   - A check in D1's protocol spec that its prover needs no large power-of-two domain over F_p, and its size formula for the item above. Done (argued; computed for the formula; `prototype/spikes/count-383/DOMAIN.md` and NOTES.md).
+   - Route 2 in the F_p setting: a paper count for a signature built on the chosen hash. D3b's Keccak prover is not timed further. Done (estimated): about 0.9 MB at best for suite 1 (w = 4, h = 10, N = 65,536; NOTES.md).
    - **Decision rule [My call]:**
      - The 100 kB limit applies to the second proof.
      - Among the options whose hash the owner accepts, choose by the second proof's size, then FCMP++'s verification time, then proving time and memory.
      - Security is 128 bits as D3b defines it; 192 bits is counted for information.
      - Any N is allowed. Proving cost is reported, not capped, since the owner expects devices to grow.
-     - By today's estimates the limit keeps options 1 and 2 only at large N, keeps option 3, and rules out option 4.
+     - Computed: option 1 exceeds the 100 kB limit at every N tried (best 168 kB at N = 65,536, 80 calls; prototype/spikes/count-383/NOTES.md). Options 2–4 are not yet computed; their earlier estimates are unreliable (see the caveat under the section 8 table). Superseded: the earlier estimate that the limit keeps options 1 and 2 at large N and keeps option 3.
+     - Outcome as computed by the spike (128 bits, Poseidon only; `prototype/spikes/count-383/NOTES.md`): option 1 (Poseidon over F_p, x^7) stays under 100 kB at no N tried. Its best is 167,780 B at 80 calls and 175,124 B at 86 (N = 65,536), and 130,774 B at N = 2^22 in a scratch run (computed). Options 2, 3, 4 and 5 are not sized in the spike, so their estimates are unreliable and not comparable with the computed option 1, and the rule is not applied to them. Options 2–4 and the commitment record use the helper's unrecorded method, which gave option 1 about half its computed size; read them as likely low by a similar factor (argued), and do not compare them with option 1 or the 100 kB limit until computed (follow-up: size Rescue-Prime and Anemoi in the counting model). The wide-leaf tie-breaker is measured: no measurable cost in rows, proof size or verify time at 8 layers (at layers 1–2 the C1 class doubles, though proofs shrink; verify times on today's 255-bit curves) (`prototype/spikes/count-383/NOTES.md`, section 6). The verify-time tie-breaker among the options is not measured.
 4. **Owner decisions still open:**
    1. The prime-field hash record as the direction, which also means a new prime-field prover for the next stage;
    2. which hash families are acceptable (section 8);
    3. the #167 route (section 9): whether migrating old outputs once is acceptable, which breaks the 2026-12-08 note's no-conversion goal, or whether our hash must stay provable for good;
-   4. the key image rule (6.4): alarm only, blocking, or blocking until a break. Left open on purpose, to invite comment (owner, 2026-12-14).
+   4. the key image rule (6.4): alarm only, blocking, blocking until a break, or blocking with a key image salted from both sides (d). Left open on purpose, to invite comment (owner, 2026-12-14). Option (d) goes to the review of item 2.
 5. **Then a build stage,** with its own design: a prime-field hash proof, the key and record derivations, and the extended statement, with stand-ins for CSIDH, the address encodings and the FCMP++ side. The address format is not frozen until the shape, the hash and the signing route are decided.
    - It covers the ordinary spend first. The migration and coinbase statements of 6.7 come after [My call].
    - The tie's curve side is a plain reference check in the build, not an FCMP++ circuit [My call].
