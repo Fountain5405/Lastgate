@@ -110,10 +110,10 @@ def best(lam, N, f, st, s_max=512):
     return size(lam, N, top["s"], f, st)
 
 
-def bits(lam, N, r, f, st):
+def bits(lam, N, r, f, st, d: int = 3):
     s, sp = r["s"], r["sp"]
     k = f.eta * log2(f.p)
     return dict(decs=r["eta_decs"] * log2(f.p) - log2(comb(N, s + sp + 1)),
                 opening=log2(comb(N, sp)) - log2(comb(2 * s + sp - 1, sp)),
-                zero_check=k - log2(_ell(st)), sumcheck_round=k - 2,
+                zero_check=k - log2(_ell(st)), sumcheck_round=k - log2(d + 1),
                 linearization=k - log2(2 * st.mmult), lcs_gamma=k)

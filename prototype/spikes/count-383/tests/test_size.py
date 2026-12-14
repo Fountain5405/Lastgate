@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from count383.size import D1_STMT, KOALA, P383, Field, Stmt, best, size
+from count383.size import D1_STMT, KOALA, P383, Field, Stmt, best, bits, size
 
 # D1 spec section 5.5 "Predicted sizes" table (lines 1182-1191):
 # (lam, N) -> (s, s', eta_decs, n, bytes expected, bytes worst).
@@ -53,6 +53,14 @@ class TestSize(unittest.TestCase):
         free = size(128, 65536, 512, Field(P383, 1, 48, None), D1_STMT)
         self.assertIsNone(capped)
         self.assertIsNotNone(free)
+
+    def test_bits_sumcheck_round_degree_aware(self):
+        f = Field(P383, 1, 48, None)
+        r = best(128, 4096, f, D1_STMT)
+        b3, b7 = bits(128, 4096, r, f, D1_STMT), bits(128, 4096, r, f, D1_STMT, d=7)
+        self.assertEqual(bits(128, 4096, r, f, D1_STMT, d=3), b3)
+        self.assertAlmostEqual(b3["sumcheck_round"], 383 - 2)
+        self.assertAlmostEqual(b3["sumcheck_round"] - b7["sumcheck_round"], 1)
 
     def test_best_s_max(self):
         # Widening s past 512 equals the s <= 512 answer when the optimum is below 512,
