@@ -16,7 +16,7 @@ Breaking one of them, for example by a quantum computer or a broken curve, is no
 
 ## In plain words
 
-**The problem.** Monero protects your coins with mathematics that a large enough quantum computer could break. If that happens, someone could create coins out of thin air or spend coins that aren't theirs. The usual fix is to switch to new mathematics and make every old coin pass through a "turnstile": a one-time gate where coins are moved into the new system and counted. Turnstiles cost privacy, because coins passing through them can reveal amounts. They also usually need caps or deadlines, and anyone who misses the deadline can lose their coins.
+**The problem.** Monero protects your coins with elliptic-curve mathematics, and that mathematics can fail in more than one way. A large enough quantum computer could break it. So could a new mathematical attack that runs on ordinary computers, and that risk is not hypothetical: Monero is already planning to move from its 256-bit curves to 384-bit ones because of a reported attack that would weaken today's curves (Monero Research Lab issue #170; tevador's proposed curves aim for about 128-bit security "even under the rumored attack"). If a curve breaks, by either route, someone could create coins out of thin air or spend coins that aren't theirs. The usual fix is to switch to new mathematics and make every old coin pass through a "turnstile": a one-time gate where coins are moved into the new system and counted. Turnstiles cost privacy, because coins passing through them can reveal amounts. They also usually need caps or deadlines, and anyone who misses the deadline can lose their coins.
 
 **The idea.** Lastgate gives each coin two independent locks from the day it is created. To spend it, you must open both:
 - the lock Monero is already building, based on elliptic curves;
@@ -24,7 +24,7 @@ Breaking one of them, for example by a quantum computer or a broken curve, is no
 
 Both locks must also agree on one "spent" stamp per coin, so nobody can spend the same coin twice by opening each lock separately.
 
-**Why it helps.** If the curve lock is ever broken, the hash lock still stops forgery and theft, and the reverse is also true. Monero can then retire or replace the broken lock without moving anyone's coins, and without a gate, a deadline or a loss of privacy. That is the name: the planned switch to 384-bit curves would be the last gate.
+**Why it helps.** If the curve lock is ever broken, whether by a quantum computer or by new mathematics, the hash lock still stops forgery and theft, and the reverse is also true. Monero can then retire or replace the broken lock without moving anyone's coins, and without a gate, a deadline or a loss of privacy. That is the name: the planned switch to 384-bit curves would be the last gate.
 
 **The catch.** The second lock makes each transaction much larger: about 60–140 kB today (estimated), against a goal of about 15 kB. The design also rests on the hash staying strong. If the hash itself were ever broken after the curve lock is retired, a new gate would be needed. `STATUS.md` and section 11.2 of the design note go into this.
 
