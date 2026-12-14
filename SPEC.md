@@ -119,6 +119,21 @@ A_6^j is 48 bytes in the address payload, after Z_5^j, and the address checksum 
     - **Cost (estimated).** Per input in FCMP++: one more hash call, about 300 rows, and one scalar multiplication for t·G_2. The tie stays in the 8,192-row class.
 - Under every choice, key images stop being recorded when the curve proof retires.
 
+## 8a. Privacy against a curve break
+
+- **Scope [Decided as scope; written down at the owner's request, 2026-12-14].** Lastgate is a soundness design. It protects supply (no inflation, no double spend) and ownership (no theft) against a break of the curves. Privacy against a curve-breaker is not one of its goals.
+- **What Lastgate adds.**
+  - The hash proof is designed to be zero-knowledge (argued; D1's zero knowledge is not yet tested).
+  - Its own records (rec_o) and the nullifier nf are hash-based. nf cannot be linked to an output without a secret (argued).
+  - Key image option (d) in section 8, if adopted, stops a curve-breaker from matching key images to outputs. It is unreviewed and the key-image rule is open [O].
+- **What stays exposed to a curve-breaker.**
+  - Stealth-address unlinkability, and the encrypted amount and recipient data, which rest on elliptic-curve key exchange.
+  - Key images, unless option (d) is adopted.
+  - The exposure is retroactive: data recorded now can be decrypted after a break.
+  - Pedersen commitments themselves stay perfectly hiding (argued).
+- **What would fix it [O].** Post-quantum key exchange in addresses and outputs (KEM-based, for example ML-KEM), at the cost of larger addresses and outputs. That belongs to the address design (Jamtis-PQ) or the later post-quantum hop, not to Lastgate.
+- An inflation-only second proof would save only about 1 to 1.5% (computed; prototype/spikes/count-383/INFLATION-ONLY.md), so ownership protection costs almost nothing on top of supply protection.
+
 ## 9. Transaction validity
 
 A transaction under suite 1 is valid only if all of the following hold.

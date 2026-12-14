@@ -570,6 +570,8 @@ Transaction-wide data (Z_e, the D_e keys) also grows with the 384-bit curves. No
 
 1. **Write the integrality lemma** closing the three open gaps between the zkSecurity model and the code (6.4), after the Mythos reset.
 2. **A review of this design** before the counting spike: the tie with the spend-time amount check, the four rules, the alarm-only key image, and the turnstile questions of 11.1 (whether M3 closes C4, and whether M1's 16-member rings can be forged after a break). This is a Mythos checkpoint; the owner is told first.
+   - MK may be redundant: `prototype/spikes/count-383/INFLATION-ONLY.md` argues that the MK call could be dropped even in the full design (saving 2 calls); confirm or refute. [Added at the owner's request, 2026-12-14]
+   - The inflation-only call split (`INFLATION-ONLY.md`): check the argument that only PK can go. [Added at the owner's request, 2026-12-14]
 3. **The counting spike's plan: count, don't build.**
    - Round numbers: done for Poseidon, Rescue-Prime and Anemoi (section 8). Griffin has no script.
    - The hash proof's size at 383 bits, from D1's size formula with 48-byte elements and no extension field. Done for Poseidon, Rescue-Prime and Anemoi, with the size levers (computed; the levers argued; `prototype/spikes/count-383/NOTES.md` sections 3 and 9).
@@ -603,6 +605,16 @@ Transaction-wide data (Z_e, the D_e keys) also grows with the 384-bit curves. No
 - Inconsistencies inside Jamtis-PQ, for example a sixth address key Z_6^j named once at L500 and nowhere else. They are listed in the digest, to report to the author if the owner wants.
 - Fees and transaction weight for the larger proofs.
 - FCMP++'s internals: the lab ran its code for the row and verify figures (sections 6.4, 7), but nobody here has audited it. The digit claim rests on the review's reading of the code.
+
+### 14.1 Privacy against a curve break [Decided as scope; written down at the owner's request, 2026-12-14]
+
+SPEC.md section 8a has the full text. In short:
+
+- Lastgate protects supply and ownership against a curve break. Privacy against a curve-breaker is not a goal.
+- It adds: a hash proof designed to be zero-knowledge (argued; D1's zero knowledge is not yet tested); hash-based records (rec_o) and nullifier nf, with nf unlinkable to an output without a secret; and, if key image option (d) is adopted, no key-image-to-output matching (unreviewed; the key-image rule is open).
+- Still exposed: stealth-address unlinkability and the encrypted amount and recipient data (elliptic-curve key exchange); key images, unless option (d); and all of it retroactively. Pedersen commitments stay perfectly hiding.
+- The fix is post-quantum key exchange in addresses and outputs (KEM-based, for example ML-KEM), at the cost of larger addresses and outputs. That belongs to Jamtis-PQ or the later post-quantum hop.
+- An inflation-only second proof would save only about 1 to 1.5% (computed; `prototype/spikes/count-383/INFLATION-ONLY.md`).
 
 ## Sources
 
