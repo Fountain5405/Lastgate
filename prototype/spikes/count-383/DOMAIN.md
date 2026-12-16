@@ -33,16 +33,45 @@ The key separation: **N being a power of two is about the Merkle tree and the sa
 
 - p = 2^383 − 187: the 2-adicity of p − 1 is 2 (computed earlier; note §7.2). q: the 2-adicity of q − 1 is 1.
 - So F_p has no subgroup of order 2^h for h ≥ 3, and no radix-2 FFT of useful size.
-- The lab's factoring job (count383-factor; results to be added when it reports) will report the smooth part of p − 1, p + 1, q − 1 and q + 1. Interim, relayed from the lab: p − 1, q − 1 and q + 1 are fully factored; p + 1 has a 363-bit cofactor left. The sizes of the small factors decide whether a mixed-radix domain is worth having.
+- A lab job factored p − 1, p + 1, q − 1 and q + 1; the results are in "Factorisations (measured)" below. The sizes of the small factors decide whether a mixed-radix domain is worth having; they do not (see "What it means for option B").
+
+### Factorisations (measured)
+
+Tools: GMP-ECM 7.0.5 and PARI/GP 2.15.4, run on a lab machine. Trial division to 10^7, then ECM. Large factors are given by size; their full decimal values are in the appendix at the end of this file. P*n* means an n-bit prime, C*n* an n-bit composite.
+
+| Number | Factorisation | Status |
+|---|---|---|
+| p − 1 | 2^2 · 3 · 5 · 10211 · 575131529129 · 1631235845567066729 · P265 | fully factored |
+| p + 1 | 2 · 7 · 109 · 1051 · C363 | C363 not factored |
+| q − 1 | 2 · 53 · 21391 · 683489 · 65314602877 · P307 | fully factored |
+| q + 1 | 2^4 · 3 · 17 · 101 · 44244443708583031 · 501242067601033631 · P253 | fully factored |
+
+- The middle factors have 40 and 61 bits (p − 1), 36 bits (q − 1), and 56 and 59 bits (q + 1) (measured).
+- All listed prime factors are probable primes (PARI `ispseudoprime`, a BPSW test), not proven primes. For each number the product of the factors (prime powers in full, and for p + 1 the cofactor) was re-checked against the input, by the lab and again by the coordinator in Python integer arithmetic.
+- C363 is composite (BPSW returned 0). ECM found no factor in it at B1 = 11e3 to 11e6 (the full standard curve counts: 86, 214, 430, 910, 2,351 and 4,482 curves at B1 = 11e3, 5e4, 25e4, 1e6, 3e6 and 11e6) nor in about 3,300 of the 7,553 curves at B1 = 43e6. The run stopped there at its 24-hour cap; the stop time is inferred from the log, not recorded.
 
 ## 3. Options
 
 | Option | Dom | Om, Om' | Cap on 2s + s' for Task 5 | Prover cost of evaluating on Dom | Label |
 |---|---|---|---|---|---|
 | **A. Arbitrary points** | N distinct elements; best Dom = {0, …, N−1} | any s + s' further distinct elements, for example N, …, N+s+s'−1 | **None**, and s not capped at 512 (only 2s + s' − 1 < N and s ≤ N − s' remain, which the size model keeps) | evaluate each polynomial of degree d on 0..N−1 by forward differences: an O(d²) setup, then N·d additions and no multiplications. Horner, O(N·d) multiplications, is the simple fallback. A subproduct tree does not help at D1's degrees (d ≈ 87, far below N): without roots of unity it is about 2–3× worse than Horner (estimated by the reviewer) | argued |
-| **B. Mixed radix** | a multiplicative subgroup of smooth order dividing p − 1 or q − 1, padded or chosen ≥ N | outside it, as in A | **None**, s not capped | close to an FFT if the smooth part is large enough; depends on the lab's factors | argued; pending lab |
+| **B. Mixed radix** | a multiplicative subgroup of smooth order dividing p − 1 or q − 1, padded or chosen ≥ N | outside it, as in A | **None**, s not capped | close to an FFT only if the smooth part has small radices and a useful size; the lab's factors show it does not (see "What it means for option B") | argued; computed |
 | **C. Extension field** | a 2-adic subgroup of F_{p^k} | as D1 | 1024 or the coset size | **impractical (k ≥ 256)**: for even k, v2(p^k − 1) = 2 + v2(k) (checked by script for k = 2, 4, 256, 1024), so a subgroup of order N = 2^h needs k a multiple of 2^(h−2): 256 at N = 1,024, 1,024 at N = 4,096 | argued; computed |
 | **D1 cap kept (comparison only)** | — | — | 1024 | — | for the table, to show what the cap costs |
+
+### What it means for option B (computed / argued)
+
+Smooth subgroup orders from the factorisations (computed, Python integer arithmetic; each order is a product of the small factors above):
+
+| Number | Group | Smooth order | Radices | Comment |
+|---|---|---|---|---|
+| p − 1 | multiplicative, over F_p | 612,660 = 2^2 · 3 · 5 · 10211 | 2, 2, 3, 5, 10211 | 10,211 is a prime radix, so a fast transform must handle a size-10,211 step (Rader or Bluestein-type cost). Without it the smooth part is 60 = 2^2 · 3 · 5 |
+| q − 1 | multiplicative, over F_q | 106 = 2 · 53 | 2, 53 | useless |
+| q + 1 | circle group, over F_q | 82,416 = 2^4 · 3 · 17 · 101 | 2, 2, 2, 2, 3, 17, 101 | comparison only, like the other q rows |
+| p + 1 | circle group, over F_p | 1,603,826 = 2 · 7 · 109 · 1051 | 7, 109, 1051 (and 2) | all radices awkward |
+
+- **Verdict (argued): option B is weak over F_p.** There is no subgroup of useful size with small radices: p − 1 gives 60 without a prime-radix step of 10,211, and p + 1 gives radices 7, 109 and 1,051. The plan stays **option A** (arbitrary evaluation points; forward differences for the prover).
+- Proof sizes do not change: D1's soundness needs no subgroup (section 1). Only the prover-speed options are affected.
 
 - **Option C is impractical (k ≥ 256)** (above). Task 5 does not size it.
 - **Option A is always available.** Its only cost is prover time. A proxy from spec 9, for D1's 31-bit statement at its capped optimum s (not the 383-bit statement at the free optimum, where d = s + s' − 1 may be larger): at N = 4,096 the committed polynomials need about 7 million field multiplications by FFT and about 100 million by Horner; at N = 65,536 about 1.4 billion by Horner (spec 9, estimated). At about 37 ns per 383-bit multiplication (measured, note §11), Horner would be about 3.7 s at N = 4,096 and about 52 s at N = 65,536 (computed). Forward differences replace those multiplications by additions after a small setup, so they should do better (argued, not measured).
@@ -57,5 +86,14 @@ The key separation: **N being a power of two is about the Merkle tree and the sa
 ## 5. Not settled here
 
 - Prover time at 383 bits for option A or B is not measured. It belongs to the build stage.
-- Whether the lab's factors give a usable mixed-radix domain (option B).
+- Option B is judged weak over F_p from the factorisations (argued); no mixed-radix transform was built or timed.
 - Review status: one AI task review (Opus, correct with fixes, applied); the SmallWood paper not re-read; no independent human review.
+
+## Appendix: full decimal values of the large factors (measured)
+
+Copied exactly from the lab's report. P*n* is an n-bit probable prime (PARI `ispseudoprime`); C363 is composite.
+
+- p − 1, P265 = 34275585315876169535825731013955432020686980960977076060073381689104960386232837
+- q − 1, P307 = 194629903015625546971737692610552428548723205207106032874727847809214217163120607712498933449
+- q + 1, P253 = 10778803506619868508050491020307765449839962887119899888565535143085611218039
+- p + 1, C363 = 12283753411029151295801115613583896820814645500966266498968184018791852037408425418784290270542102335542205947
