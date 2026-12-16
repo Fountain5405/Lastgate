@@ -30,10 +30,11 @@ pub(crate) fn canonical_plain(ps: &ParamSet) -> Result<(), ParamError> {
     }
 }
 
-/// `ps` is `ParamSet::tx` of its own (phi, N, s) (1.4); gates on the mode, never on the field width.
+/// `ps` is `ParamSet::tx` of its own (phi, N, s) (1.4) with phi in {3, 4}, the shapes measured end to end (final review M1);
+/// gates on the mode, never on the field width.
 pub(crate) fn canonical_tx(ps: &ParamSet) -> Result<(), ParamError> {
     match ParamSet::tx(ps.shape.phi, ps.n_leaves, ps.s) {
-        Ok(c) if ps.proto == Proto::Tx && c == *ps => Ok(()),
+        Ok(c) if matches!(ps.shape.phi, 3 | 4) && ps.proto == Proto::Tx && c == *ps => Ok(()),
         _ => Err(ParamError::NotCanonical),
     }
 }

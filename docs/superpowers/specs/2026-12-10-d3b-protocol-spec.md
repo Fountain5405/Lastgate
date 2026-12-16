@@ -121,7 +121,9 @@ D3a 1.4's table holds with these changes:
 - 1 <= s <= 1024;
 - R1 yields an s', and s <= N - s' and N + s + s' <= 2^16.
 
-It then uses exactly the s' of R1, the eta_decs of R2 and the lengths of 1.2. The `verify_with_forced_parameters_TEST_ONLY` entry point is as D3a 1.4.
+It then uses exactly the s' of R1, the eta_decs of R2 and the lengths of 1.2.
+
+**Transaction proofs are accepted only for phi in {3, 4}** (the shapes measured end to end); other phi are unmeasured and rejected with `Params(NotCanonical)` (owner decision 2026-12-16, final review M1). This restricts `verify_tx`, `prove_tx` and `inspect_tx`; the parameter constructor and D3a's plain Keccak verifier still accept every phi listed above. The `verify_with_forced_parameters_TEST_ONLY` entry point is as D3a 1.4.
 
 ### 1.5 Evaluation points and the characteristic-2 restatements
 

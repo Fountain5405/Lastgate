@@ -203,3 +203,21 @@ fn d3a_shapes_unchanged() {
         }
     }
 }
+
+#[test]
+fn tx_gate_accepts_only_phi_3_and_4() {
+    use smallwood_keccak::error::Reject;
+    use smallwood_keccak::tx_ref::kat_tx;
+    use smallwood_keccak::verify_tx;
+    let (public, _) = kat_tx();
+    let junk = [0u8; 64];
+    for phi in PHIS {
+        let ps = ParamSet::best_tx(phi, 512).unwrap();
+        let r = verify_tx(&ps, &public, &junk);
+        if matches!(phi, 3 | 4) {
+            assert!(!matches!(r, Err(Reject::Params(_))), "phi {phi}: {r:?}");
+        } else {
+            assert_eq!(r, Err(Reject::Params(ParamError::NotCanonical)), "phi {phi}");
+        }
+    }
+}
