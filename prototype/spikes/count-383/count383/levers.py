@@ -145,15 +145,16 @@ def taup_for(ell, d):
 
 # ---------------------------------------------------------------- size, extended
 
-def size_x(lam, N, s, f, st, deg=3, grind=0, worst=True, cap=None):
+def size_x(lam, N, s, f, st, deg=3, grind=0, worst=True, cap=None, digest=None, tape=None):
     """size() of size.py with constraint degree `deg` (tau' and st.mmult) and `grind` bits
     taken off rule R1 only (plus the 8-byte nonce when grind > 0). R2, D, T stay at lam.
-    Exact integers in R1 and R2."""
+    Exact integers in R1 and R2. `digest` and `tape` (bytes) override D = lam // 4 and
+    T = ceil(lam / 8); see TARGETS."""
     if st.mmult != mmult_for(deg):
         raise ValueError("st.mmult must be mmult_for(deg)")
     if not 0 <= grind < lam:
         raise ValueError("grind out of range")
-    D, T, w = lam // 4, ceil(lam / 8), f.word_bytes
+    D, T, w = digest or lam // 4, tape or ceil(lam / 8), f.word_bytes
     taup = taup_for(_ell(st), deg)
     n = ceil((st.omega + taup * f.eta) / s)
 
@@ -179,7 +180,7 @@ def size_x(lam, N, s, f, st, deg=3, grind=0, worst=True, cap=None):
                 amt=(amt_expected(N, sp), amt_worst(h, sp) if worst else None))
 
 
-def best_x(lam, N, f, st, s_max=None, deg=3, grind=0):
+def best_x(lam, N, f, st, s_max=None, deg=3, grind=0, digest=None, tape=None):
     """best() of size.py over s = 1..s_max (default N // 2, the "free" option), extended.
 
     Early stop (exact): every size at s is at least
@@ -187,18 +188,19 @@ def best_x(lam, N, f, st, s_max=None, deg=3, grind=0):
     which increases with s; once LB(s) exceeds the best found, no larger s can win.
     """
     s_max = N // 2 if s_max is None else s_max
-    D, T, w = lam // 4, ceil(lam / 8), f.word_bytes
+    D, T, w = digest or lam // 4, tape or ceil(lam / 8), f.word_bytes
     taup = taup_for(_ell(st), deg)
     top = None
     for s in range(1, s_max + 1):
         if top is not None and 2 * D + w * f.eta * (taup + 2 * s + 1) + w * s + T > top["expected"]:
             break
-        r = size_x(lam, N, s, f, st, deg, grind, worst=False, cap=top and top["expected"])
+        r = size_x(lam, N, s, f, st, deg, grind, worst=False, cap=top and top["expected"],
+                   digest=digest, tape=tape)
         if r and (top is None or r["expected"] < top["expected"]):
             top = r
     if top is None:
         raise ValueError(f"no feasible s in 1..{s_max} at lam={lam}, N={N}")
-    return size_x(lam, N, top["s"], f, st, deg, grind)
+    return size_x(lam, N, top["s"], f, st, deg, grind, digest=digest, tape=tape)
 
 
 # ---------------------------------------------------------------- statements
@@ -248,13 +250,36 @@ def hash_combos(lam, families=("poseidon", "rescue-prime", "anemoi")):
     return seen
 
 
-def run(fam, fld, t, alpha, N, calls, lam=128, deg=3, grind=0):
-    st = stmt_x(fam, t, alpha, calls, lam, deg)
-    r = best_x(lam, N, field_for(fld), st, deg=deg, grind=grind)
+def run(fam, fld, t, alpha, N, calls, lam=128, deg=3, grind=0, shape=SHAPE_383, digest=None,
+        tape=None, round_lam=None):
+    """round_lam: the security level whose round numbers the hash uses (default lam)."""
+    rl = round_lam or lam
+    st = stmt_x(fam, t, alpha, calls, rl, deg, shape)
+    r = best_x(lam, N, field_for(fld), st, deg=deg, grind=grind, digest=digest, tape=tape)
     return dict(family=fam, field=fld, t=t, alpha=alpha, N=N, calls=calls, lam=lam, deg=deg,
-                grind=grind, per_call=per_call(fam, t, alpha, lam, deg), rows=st.rows,
+                grind=grind, per_call=per_call(fam, t, alpha, rl, deg), rows=st.rows,
                 omega=st.omega, s=r["s"], sp=r["sp"], eta_decs=r["eta_decs"], n=r["n"],
                 taup=r["taup"], bytes_expected=r["expected"], bytes_worst=r["worst"])
+
+
+# ---------------------------------------------------------------- targets
+
+# name -> (lam: soundness bits for R1 and R2, digest bytes, tape bytes, round_lam: the security
+# level of the permutation's round numbers). Parameter sets of
+# QUANTUM.md, next to NOTES.md (computed there; the choice of each is argued):
+# "common" keeps today's rounds (8, 46); "strict" uses the designers' M = 256 rounds (8, 95).
+TARGETS = {
+    "classical-128": (128, 32, 16, 128),
+    "classical-192": (192, 48, 24, 192),
+    "quantum-128-common": (256, 32, 32, 128),
+    "quantum-128-strict": (256, 48, 32, 256),
+}
+
+
+def run_target(target, fam, fld, t, alpha, N, calls, deg=3, shape=SHAPE_383):
+    """run() at a named TARGETS entry."""
+    lam, D, T, rl = TARGETS[target]
+    return run(fam, fld, t, alpha, N, calls, lam, deg, shape=shape, digest=D, tape=T, round_lam=rl)
 
 
 # ---------------------------------------------------------------- tables

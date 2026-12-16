@@ -186,7 +186,7 @@ D3b's definition is "every per-round error term at most 2^-128, with the same de
 - Rows 2, 3, 5, 6 are about 2^-380 (computed), 250 bits of margin.
 - Row 4 is exactly 0 (argued).
 - No grinding is used (g = 0), so no row is a work-factor claim.
-- eps_H and eps_zk (spec 6.2) do not depend on d: D = 32 bytes and T = 16 bytes are unchanged (argued). The quantum rule-of-thumb rating of spec 6.5 stays min(128/2, 256/3) = 64 bits (computed by hand).
+- eps_H and eps_zk (spec 6.2) do not depend on d: D = 32 bytes and T = 16 bytes are unchanged (argued). The quantum rule-of-thumb rating of spec 6.5 stays min(128/2, 256/3) = 64 bits for these 128-bit classical parameters (computed by hand). That is history: the stated quantum target and its parameters are in `NOTES.md` section 10.
 
 **Does any term now bind that did not before?** No (argued). The binding terms are rows 1 and 7, as at d = 3. Row 3 loses one bit (381.0 to 380.0) and row 5 loses 0.74 bits (380.42 to 379.68); row 2 gains 0.2 bits because ell falls from 15 to 13. The largest degree-dependent term (row 5) is about 2^251 times smaller than the binding ones. Within eps_ip the sum-check term (d + 1)/|K| would overtake the zero-check term only if d + 1 > ell, that is d >= 13 here.
 

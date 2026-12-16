@@ -102,7 +102,7 @@ Reproduce (from this directory, python3; prints 130774.2391880458 for the expect
 
 Only x^7 has 192-bit round numbers, so only p and q with x^7 appear; over p and over q the sizes agree. Best is 254,037 bytes (t = 3, N = 65,536, 80 calls); suite 1 is 266,901.
 
-These rows are the nearer figure for a comparison with designs sized against a quantum attacker. The 128-bit rows of section 3 rate about 64 bits against a quantum attacker under D1's rule of thumb (D1 spec 6.5: min(128/2, 256/3)); these 192-bit rows, with 48-byte digests, rate about 96 bits (computed: min(192/2, 384/3)). Neither is a 128-bit quantum rating. The target is an open owner decision.
+These rows are the nearer figure for a comparison with designs sized against a quantum attacker. The 128-bit rows of section 3 rate about 64 bits against a quantum attacker under D1's rule of thumb (D1 spec 6.5: min(128/2, 256/3)); these 192-bit rows, with 48-byte digests, rate about 96 bits (computed: min(192/2, 384/3)). Neither is a 128-bit quantum rating. The stated target is 128 bits in the quantum model (owner, 2026-12-16; section 10), so these rows are history and context, not the target.
 
 ## 5. Route 2 (paper count, estimated)
 
@@ -368,3 +368,65 @@ The 200-proof run at d = 7, N = 4,096: 35,152.8 B (34,464..35,584) measured agai
 The d = 7, N = 65,536 prove time is spread: IQR 27.7 ms (482.5..510.2), in three groups (6 runs at 480.3 to 483.1 ms, 8 at 506.7 to 512.3 ms, 1 at 543.4 ms). The cause is unexplained. It is not tied to proof size: equal proof sizes appear at different times, and the largest proof (27,492 B) took 482.4 ms. The other three cells have prove IQRs of 0.1 to 2.7 ms.
 
 **Conclusion.** The degree-7 size accounting is measured to match the model on D1's field. The accounting is field-independent, so it carries to the 383-bit figures (argued from the item count, not rebuilt at 383 bits). The soundness argument (`DEGREE7.md`): independent AI review (2026-12-16): sound at 128 bits per round as stated; soundness argued and reviewed, not proven by a human.
+
+
+## 10. Planned design sizes (2026-12-16)
+
+All figures **computed** by `count383/` (`python3 -m count383.arity` prints the table below; `levers.TARGETS` and `levers.run_target` hold the four targets). The choice of each target's parameters is **argued** (`QUANTUM.md`, sections 1 and 2); none of it has had a human review.
+
+**The planned design:** a 3-ary hash tree of 21 levels, MK dropped, 56 calls, sized with the arity model of `ARITY.md` (the index bound is the tree size, the selector rows are included). Poseidon t = 4, x^7, over p = 2^383 - 187, no grinding, expected bytes. The old baseline is binary with MK, 80 calls. The two intermediates are binary without MK (78 calls) and 3-ary with MK (58 calls).
+
+**Targets** (`levers.TARGETS`; the first two are the model's existing 128 and 192 rows):
+
+| target | soundness lambda (R1, R2) | digest | tape | Poseidon (R_F, R_P) |
+|---|---|---|---|---|
+| classical-128 | 128 | 32 B | 16 B | (8, 46) |
+| classical-192 | 192 | 48 B | 24 B | (8, 70) |
+| **quantum-128-common** (the stated target; owner, 2026-12-16: "go with the common one, show strict beside it") | 256 | 32 B | 32 B | (8, 46) |
+| quantum-128-strict (the strict reading, shown beside it) | 256 | 48 B | 32 B | (8, 95) |
+
+| target | N | degree | planned: 3-ary, no MK, 56 | binary, MK, 80 (old baseline) | binary, no MK, 78 | 3-ary, MK, 58 |
+|---|---|---|---|---|---|---|
+| classical-128 | 65,536 | 3 | 137,936 | 167,780 | 165,332 | 141,008 |
+| classical-128 | 65,536 | 7 | 81,209 | 95,600 | 94,544 | 82,649 |
+| classical-128 | 4,096 | 3 | 210,357 | 260,757 | 256,917 | 214,485 |
+| classical-128 | 4,096 | 7 | 114,956 | 137,132 | 135,548 | 116,780 |
+| classical-192 | 65,536 | 3 | 218,229 | 266,901 | 262,773 | 222,837 |
+| classical-192 | 65,536 | 7 | 127,093 | 149,997 | 148,461 | 129,954 |
+| classical-192 | 4,096 | 3 | 353,605 | 439,878 | 433,254 | 360,390 |
+| classical-192 | 4,096 | 7 | 188,704 | 225,298 | 222,274 | 192,082 |
+| quantum-128-common | 65,536 | 3 | 227,891 | 280,006 | 276,550 | 231,923 |
+| quantum-128-common | 65,536 | 7 | 134,251 | 157,291 | 154,911 | 136,651 |
+| quantum-128-common | 4,096 | 3 | 371,633 | 467,873 | 459,521 | 379,985 |
+| quantum-128-common | 4,096 | 7 | 201,584 | 242,957 | 239,549 | 205,040 |
+| quantum-128-strict | 65,536 | 3 | 306,944 | 377,792 | 372,608 | 313,424 |
+| quantum-128-strict | 65,536 | 7 | 174,191 | 207,276 | 205,260 | 177,359 |
+| quantum-128-strict | 4,096 | 3 | 520,441 | 659,356 | 648,988 | 533,305 |
+| quantum-128-strict | 4,096 | 7 | 269,881 | 329,204 | 325,172 | 273,625 |
+
+**Headline** (planned design, N = 65,536):
+
+| target | degree 3 (D1 as specified) | degree 7 (with degree-7 rows; reviewed sound, AI; not human) |
+|---|---|---|
+| classical-128 | 137,936 B | 81,209 B |
+| **quantum-128-common (stated target)** | **227,891 B** | **134,251 B** |
+| quantum-128-strict | 306,944 B | 174,191 B |
+
+At N = 4,096 the same three rows are 210,357 / 371,633 / 520,441 B at degree 3 and 114,956 / 201,584 / 269,881 B at degree 7. Against classical-128, the common target is 1.65 times larger at both degrees (N = 65,536); strict is a further 1.35 times (degree 3) and 1.30 times (degree 7) above common (computed).
+
+**Anemoi x^7 over p, one comparison line** (planned design, 3-ary, no MK, 56 calls, degree 3 / degree 7; Anemoi at the 128-bit round numbers in both rows; strict is not sized for Anemoi because the model has no round counts at that level):
+
+| target | N = 65,536 | N = 4,096 |
+|---|---|---|
+| classical-128 | 99,824 / 67,145 B | 147,116 / 95,950 B |
+| quantum-128-common | 167,391 / 112,004 B | 261,968 / 167,305 B |
+
+**What the code change is** (computed; tested): `size_x`, `best_x` and `run` take `digest` and `tape` (bytes; default `lam // 4` and `ceil(lam / 8)`, so every earlier figure is unchanged) and `run` takes `round_lam` (the security level of the round numbers; default `lam`). `("poseidon", 4, 7, 256)` is added to `ROUNDS` as (8, 95). The binary 80-call figures of `QUANTUM.md` are reproduced exactly: common 280,006 / 157,291 B, strict 377,792 / 207,276 B (N = 65,536, degree 3 / degree 7; tests in `tests/test_levers.py`). `QUANTUM.md`'s 56-call quantum figures used binary per-level rows; with the 3-ary rows they are 0.1 to 0.7 % higher (common 227,027 to 227,891 B and 133,579 to 134,251 B; strict 306,512 to 306,944 B and 172,943 to 174,191 B).
+
+**Caveats** (from `QUANTUM.md`, which has the argument, the parameter sets and the full tables):
+
+- **The QROM Fiat-Shamir bound is not checked to apply to D1.** The rating min(lambda_snd / 2, kappa / 3) is the CMS19 bound for a BCS-compiled IOP, recalled from memory. D1 hashes inside the protocol and is not a textbook IOP, and D1 spec 6.5 already says this has not been checked. If it does not apply, no figure here, and no figure at any lambda, is a proven quantum bound (argued).
+- **The Poseidon round choice is the largest swing.** Rounds for M = 128 (8, 46) or M = 256 (8, 95) move the size by +32 % at degree 3 and +28 % at degree 7 (`QUANTUM.md`, 80 calls, digests of 48 B in both; computed). Which M is needed is argued, not shown: no quadratic speed-up of a whole Groebner-basis computation is known, and common practice keeps the 128-bit instance.
+- **The strict view leaves statement digests 0.3 bit short.** One in-circuit digest is one 383-bit element, which gives 127.7 bits against the BHT collision attack, 153 bits without qRAM and 191.5 bits classically (computed from the generic bounds). Reaching a full 128 under the strict view needs 2-element digests, which change the statement shape and the sponge rate. They are not sized here.
+- **The selector rows are now included.** `QUANTUM.md`'s 56-call figures left out the 3-ary tree's selector rows; the planned-design figures above include them (ARITY.md section 2).
+- Also unchanged from the note: the figures are a model, not a measured proof, and D1 at 383 bits is not implemented; zero knowledge in the QROM is not covered (T = 32 bytes handles only the Grover search on the tapes).

@@ -3,6 +3,7 @@ from count383.size import P383, Q383, Field, best
 from count383.stmt import ROUNDS, stmt_for
 
 SHAPE_383 = dict(n_in=2, n_out=2, depth=32, digest_width=1)
+SHAPE_383_3ARY = dict(n_in=2, n_out=2, depth=21, digest_width=1, arity=3)  # ARITY.md
 # Domain options (DOMAIN.md section 4): (q_domain_cap, s_max as a function of N).
 OPTIONS = {"free": (None, lambda N: N // 2), "cap1024": (1024, lambda N: 512)}
 FIELDS = {"p": P383, "q": Q383}

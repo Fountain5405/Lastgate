@@ -2,7 +2,7 @@ import math
 import random
 import unittest
 
-from count383.levers import (FLYSTEL_ROWS, NONCE_BYTES, SBOX_ROWS, addition_chain_length, best_x,
+from count383.levers import (FLYSTEL_ROWS, NONCE_BYTES, SBOX_ROWS, TARGETS, run, run_target, addition_chain_length, best_x,
                              field_for, grinding_table, mmult_for, per_call, size_x, stmt_x,
                              taup_for)
 from count383.report import SHAPE_383
@@ -208,6 +208,30 @@ class TestGrinding(unittest.TestCase):
                 # R2 stays at lambda, exact.
                 c = math.comb(65536, s + sp + 1) << 128
                 self.assertTrue(P383 ** ed >= c > P383 ** (ed - 1))
+
+
+class TestTargets(unittest.TestCase):
+    def test_target_names(self):
+        self.assertEqual(set(TARGETS), {"classical-128", "classical-192", "quantum-128-common",
+                                        "quantum-128-strict"})
+
+    def test_defaults_unchanged(self):
+        # digest, tape and round_lam left unset, or set to their defaults, change nothing.
+        a = run("poseidon", "p", 4, 7, 65536, 80)
+        b = run("poseidon", "p", 4, 7, 65536, 80, 128, digest=32, tape=16, round_lam=128)
+        self.assertEqual(a, b)
+        self.assertEqual(round(a["bytes_expected"]), 167780)
+        self.assertEqual(run_target("classical-128", "poseidon", "p", 4, 7, 65536, 80), a)
+        c = run_target("classical-192", "poseidon", "p", 4, 7, 65536, 80)
+        self.assertEqual(round(c["bytes_expected"]), 266901)
+
+    def test_quantum_80_call_figures(self):
+        # QUANTUM.md section 0: binary, 80 calls, N = 65,536 (computed there).
+        exp = {("quantum-128-common", 3): 280006, ("quantum-128-common", 7): 157291,
+               ("quantum-128-strict", 3): 377792, ("quantum-128-strict", 7): 207276}
+        for (target, d), v in exp.items():
+            r = run_target(target, "poseidon", "p", 4, 7, 65536, 80, d)
+            self.assertEqual(round(r["bytes_expected"]), v, (target, d))
 
 
 if __name__ == "__main__":

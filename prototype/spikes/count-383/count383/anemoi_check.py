@@ -488,7 +488,7 @@ def layout_report(A, deg, state):
 
 def statement_calls(n_in=2, n_out=2, depth=32):
     """The hash uses of the 80-call statement (design note 6.1-6.4, 6.8): (name, message
-    elements excluding the tag). Per input: P, mk, A, A_6, ok, rec, depth tree nodes, nf; per
+    elements excluding the tag). Per input: P, mk, A, A_4, ok, rec, depth tree nodes, nf; per
     output: rec. le64(a) and le64(index) are one element each at 383 bits."""
     per_in = [("P", 1), ("mk", 1), ("A", 2), ("A6", 2), ("ok", 2), ("rec", 3)]
     per_in += [("node", 2)] * depth + [("nf", 3)]
