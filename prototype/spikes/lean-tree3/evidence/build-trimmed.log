@@ -1,0 +1,52 @@
+warning: LastgateTree3/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Proofs.lean:107:38: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: LastgateTree3/Proofs.lean:151:26: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: LastgateTree3/Proofs.lean:161:52: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean:155:30: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+--- last 200 lines ---
+⚠ [18447/18453] Built LastgateTree3.Statements (8.1s)
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean:155:30: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18448/18453] Ran LastgateTree3.Statements:irArts
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18449/18453] Built LastgateTree3.Proofs (8.5s)
+warning: LastgateTree3/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Proofs.lean:107:38: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: LastgateTree3/Proofs.lean:151:26: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: LastgateTree3/Proofs.lean:161:52: exponent 383 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [18450/18453] Ran LastgateTree3.Proofs:irArts
+warning: LastgateTree3/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18451/18453] Built LastgateTree3.Check (7.1s)
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: LastgateTree3/Check.lean:39:0: 'chk_LevelSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:40:0: 'chk_LevelComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:41:0: 'chk_IndexBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:42:0: 'chk_IndexInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:43:0: 'chk_Numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:44:0: 'chk_PathSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:45:0: 'chk_PathComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:46:0: 'chk_Headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:47:0: 'chk_SanityIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LastgateTree3/Check.lean:48:0: 'chk_SanityPlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18452/18453] Ran LastgateTree3.Check:irArts
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LastgateTree3/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18453 jobs).

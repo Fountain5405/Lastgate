@@ -68,16 +68,18 @@ So the 3-ary layout needs **+2 rows and +3 cells per level at dw = 1**. The coun
 
 ## 4. Soundness (argued; the toy checks are tests)
 
-- **No invalid trit.** R1 forces q = t(t − 1). R2 then gives t(t − 1)(t − 2) = 0, and over a field that holds only for t in {0, 1, 2} (p > 3). Tested:
+Bullets marked [Lean] are checked in Lean; statement not yet read by a human (`../lean-tree3/RESULTS.md`). The rest stays argued.
+
+- **No invalid trit.** [Lean: LevelSound] R1 forces q = t(t − 1). R2 then gives t(t − 1)(t − 2) = 0, and over a field that holds only for t in {0, 1, 2} (p > 3). Tested:
   - t = 3, p − 1, (p + 1)/2 and 20 random t are rejected over p;
   - an exhaustive search of F_101² finds that only (t, q) in {(0, 0), (1, 0), (2, 2)} satisfy R1 and R2.
 - **No position ambiguity.**
-  - For a valid t, e0 and e2 take the values (1, 0), (0, 0), (0, 1). R3 and R4 then fix d0 and d2 uniquely, because each is the e of a product row. That puts the slots at exactly (cur, a, b), (a, cur, b) and (a, b, cur): cur sits at slot t and nowhere else.
-  - The index map {0, 1, 2}^21 → F_p is injective, because 3^21 < p makes base-3 digits unique.
+  - [Lean: LevelSound, PathSound] For a valid t, e0 and e2 take the values (1, 0), (0, 0), (0, 1). R3 and R4 then fix d0 and d2 uniquely, because each is the e of a product row. That puts the slots at exactly (cur, a, b), (a, cur, b) and (a, b, cur): cur sits at slot t and nowhere else.
+  - [Lean: IndexInjective, Headline] The index map {0, 1, 2}^21 → F_p is injective, because 3^21 < p makes base-3 digits unique.
   - So each witness gives one slot per level, one leaf position, and one index. That index is the one nf binds.
   - Tested: honest witnesses for t = 0, 1, 2 at degree 3 and 7 over p; an exhaustive search over F_101 showing cur at slot t and d0 unique; injectivity of 3^4 digits in F_101 and the aliasing that would follow at 3^5 > 101.
 - **No out-of-range index.**
-  - Default bound: every trit vector names a slot of the committed 3^21-slot tree, so no index lies outside the tree. A slot past the current leaf count holds the empty-leaf constant. Proving membership there needs rec equal to that constant, which is a preimage of the record hash. This is the same argument the binary tree relies on for its own unused slots.
+  - [Lean, the bound index < 3^21 only: IndexBound; the empty-leaf argument stays argued] Default bound: every trit vector names a slot of the committed 3^21-slot tree, so no index lies outside the tree. A slot past the current leaf count holds the empty-leaf constant. Proving membership there needs rec equal to that constant, which is a preimage of the record hash. This is the same argument the binary tree relies on for its own unused slots.
   - With `range_bits = r`: both sides of the linear constraint are integers below p (2^r − 1 and 3^21 − 1), so the field equation is an integer equation and index < 2^r.
   - Tested in a toy (3 trits, 4 bits, F_101): exactly the indices 0 to 15 have a bit vector, and indices 16 to 26 have none.
 - **Note for the design text** (not edited here): the design note's rule 4 says index = Σ 2^k·bit_k "so it is below 2^D". For a 3-ary tree this reads index = Σ 3^k·t_k, below 3^21.
