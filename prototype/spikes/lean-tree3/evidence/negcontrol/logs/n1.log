@@ -1,0 +1,17 @@
+$ lake build NegControl
+Build completed successfully (5 jobs).
+[exit 0]
+$ lake build NegControlOk
+✔ [3/5] Built NegControlOk (2.6s)
+Build completed successfully (5 jobs).
+[exit 0]
+$ lake env leanchecker NegControl
+leanchecker found a problem in NegControl
+uncaught exception: while replaying declaration 'NegControl.badFalse':
+(kernel) declaration type mismatch, 'NegControl.badFalse' has type
+  True
+but it is expected to have type
+  False
+[exit 1]
+$ lake env leanchecker NegControlOk
+[exit 0]

@@ -1,0 +1,2 @@
+NegControlN2/NegControlN2a.lean:3:8: warning: declaration uses `sorry`
+'chk_Numbers' depends on axioms: [propext, sorryAx]

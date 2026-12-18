@@ -1,0 +1,4 @@
+$ lake env leanchecker LastgateTree3.Proofs
+[exit 0]
+$ lake env leanchecker --fresh LastgateTree3.Check
+[exit 0]

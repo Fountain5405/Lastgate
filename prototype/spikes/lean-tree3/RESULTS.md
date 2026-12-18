@@ -32,7 +32,7 @@ An AI model wrote the proofs in the lab on the owner's machine (Opus 5.5, as rel
 | 1 | The frozen files are unchanged: the two statement files, and the three pin files from Gate A on | pass | **Verified here:** the returned copies of `Statements.lean` and `Check.lean` hash to the frozen values; the pinned lakefile differs from the template only in `rev`; the manifest points to the official Mathlib repository at the pin; all 14 entries of the lab's SHA256SUMS verify. Relayed: the hashes match before and after the build, and the Mathlib checkout is clean at the pin. |
 | 2 | Scan of `Proofs.lean`: imports, namespace, forbidden words | pass | **Verified here:** the imports are `Mathlib` and `LastgateTree3.Statements` only; 21 theorems, in one `namespace Lastgate.Tree3.Proofs` block; none of the 27 forbidden words; no `set_option`; no `#eval`. |
 | 3 | Build and axiom report | pass | **Verified here:** the axiom script rerun on `evidence/check.out` gives total = 10 and good = 10, with no `sorry` or `error`. The build log has no error line and ends "Build completed successfully (18453 jobs)". Relayed: `lake build` and `lake env lean LastgateTree3/Check.lean` exited 0. |
-| 4 | Kernel replay | pass | Relayed, from `evidence/lean4checker.log`. `lake env leanchecker --fresh LastgateTree3.Check` and `lake env leanchecker LastgateTree3.Proofs` both exited 0. leanchecker prints nothing on success, so the evidence is the exit codes alone, and no negative control (a tampered build that the replay must reject) was run. `--fresh` replays every constant, Mathlib's included, into a fresh environment. The lab coordinator reported about an hour on one thread and about 7 GB. |
+| 4 | Kernel replay | pass | Relayed, from `evidence/lean4checker.log`. `lake env leanchecker --fresh LastgateTree3.Check` and `lake env leanchecker LastgateTree3.Proofs` both exited 0. leanchecker prints nothing on success, so the evidence is the exit codes alone. A negative control was run on 2026-12-18 (below): the same `leanchecker` exits 1 on a module that holds a false theorem. `--fresh` replays every constant, Mathlib's included, into a fresh environment. The lab coordinator reported about an hour on one thread and about 7 GB. |
 
 **The 27 forbidden words in check 2**, as the lab request lists them, each searched case-sensitively as a whole word and as a substring: `axiom`, `sorry`, `admit`, `native_decide`, `ofReduceBool`, `implemented_by`, `extern`, `unsafe`, `macro`, `macro_rules`, `syntax`, `elab`, `elab_rules`, `notation`, `infix`, `infixl`, `infixr`, `prefix`, `postfix`, `initialize`, `builtin_initialize`, `run_cmd`, `run_elab`, `run_meta`, `export`, `debug`, `set_option`.
 
@@ -40,6 +40,13 @@ An AI model wrote the proofs in the lab on the owner's machine (Opus 5.5, as rel
 - The standalone lean4checker is deprecated. Its README says it has shipped with every Lean toolchain as `leanchecker` since v4.28.0 (checked on the project page).
 - It does not build on 4.37.0; see `evidence/REPORT.md`.
 - The replay used the `leanchecker` shipped in the pinned toolchain.
+
+**Negative controls, run on 2026-12-18.** Relayed from the lab's report and logs in `evidence/negcontrol/`; the report was read in full by AI and by no human. Each of the four checks was given bad input and rejected it. Nothing in the pilot was changed: the copies of its frozen files hashed to the recorded values before and after the controls (relayed).
+- **Check 4, kernel replay.** A module added a theorem of type `False`, with the proof term `True.intro`, under `set_option debug.skipKernelTC true`, the option that skips the kernel's check. It built (exit 0). `leanchecker` on that module exited 1 and named the declaration, with "declaration type mismatch". A companion module built the same way with a well-typed theorem passed, so the option alone does not trip the replay. Without the option the bad module does not build. The control modules are a separate small package on the same pinned toolchain (`evidence/negcontrol/controls/n1/`), because the pilot's frozen lakefile cannot take a new module. The pilot's own two replays were rerun afterwards and exited 0.
+- **Check 3, axiom script.** A proof of `chk_Numbers` by `sorry`, and one from a new axiom. The script exits 1 on each. It also exits 1 when the bad line is put into the pilot's own `check.out`, so that the 10-line count still holds.
+- **Check 2, word scan.** `-- native_decide` added as a comment line is flagged, exit 1. The scan script is a retyping of the pilot's commands as a loop over the 27 words; the lab's report says 28, and its script has 27 (counted here).
+- **Check 1, frozen files.** One byte changed in a comment of `Statements.lean`: the sha256 check fails.
+- **Limits.** One route for a bad declaration was tried, the skip option; other routes were not. That the axiom report alone would miss such a declaration is the lab's inference and was not tested. `Proofs.lean` cannot use the skip option without failing check 2, which forbids `set_option` and `debug`.
 
 ## The ten claims and their axioms (from `evidence/check.out`)
 
@@ -113,6 +120,7 @@ test "$total" -eq 10 && test "$good" -eq 10 && ! grep -qiE "sorry|error" check.o
 - `lab-SHA256SUMS`, which covers the lab's own copies;
 - `lean4checker.log`, with one home-directory path replaced by `<home>`;
 - `build-trimmed.log`: every warning or error line, then the last 200 lines, with home paths replaced.
+- `negcontrol/`: the lab's report, control files, scripts, logs and `SHA256SUMS` for the negative controls of 2026-12-18, as they came. Three lines of that `SHA256SUMS` name the lab's copies of the pilot's three Lean files, which were not returned; their hashes equal the ones in the table above (checked here). The report's first line, "Owner-only", predates the owner's decision of 2026-12-18 to publish it.
 
 The lab keeps the full logs.
 

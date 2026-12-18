@@ -1,0 +1,40 @@
+$ lake build NegControl
+info: NegControlPkg: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✖ [3/5] Building NegControl (1.8s)
+trace: .> LEAN_PATH=<work>/nc/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.37.0/bin/lean <work>/nc/NegControl.lean -o <work>/nc/.lake/build/lib/lean/NegControl.olean -i <work>/nc/.lake/build/lib/lean/NegControl.ilean -c <work>/nc/.lake/build/ir/NegControl.c --setup <work>/nc/.lake/build/ir/NegControl.setup.json --json
+error: NegControl.lean:11:32: Application type mismatch: The argument
+  Declaration.thmDecl
+has type
+  TheoremVal → Declaration
+but is expected to have type
+  Declaration
+in the application
+  @addDecl Declaration.thmDecl
+error: NegControl.lean:12:2: unexpected token '{'; expected command
+Some required targets logged failures:
+- NegControl
+error: build failed
+[exit 1]
+$ lake build NegControlOk
+✖ [3/5] Building NegControlOk (1.6s)
+trace: .> LEAN_PATH=<work>/nc/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.37.0/bin/lean <work>/nc/NegControlOk.lean -o <work>/nc/.lake/build/lib/lean/NegControlOk.olean -i <work>/nc/.lake/build/lib/lean/NegControlOk.ilean -c <work>/nc/.lake/build/ir/NegControlOk.c --setup <work>/nc/.lake/build/ir/NegControlOk.setup.json --json
+error: NegControlOk.lean:10:32: Application type mismatch: The argument
+  Declaration.thmDecl
+has type
+  TheoremVal → Declaration
+but is expected to have type
+  Declaration
+in the application
+  @addDecl Declaration.thmDecl
+error: NegControlOk.lean:11:2: unexpected token '{'; expected command
+Some required targets logged failures:
+- NegControlOk
+error: build failed
+[exit 1]
+$ lake env leanchecker NegControl
+uncaught exception: Could not find any oleans for: NegControl
+[exit 1]
+$ lake env leanchecker NegControlOk
+uncaught exception: Could not find any oleans for: NegControlOk
+[exit 1]

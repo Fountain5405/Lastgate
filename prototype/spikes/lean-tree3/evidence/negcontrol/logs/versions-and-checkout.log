@@ -1,0 +1,5 @@
+$ lake env lean --version
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+$ lake env lean LastgateTree3/Check.lean > check.out.negcontrol-rerun
+[exit 0]
+identical to pilot check.out

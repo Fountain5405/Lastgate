@@ -1,0 +1,10 @@
+$ sha256sum LastgateTree3/Statements.lean LastgateTree3/Check.lean LastgateTree3/Proofs.lean lakefile.toml lean-toolchain lake-manifest.json
+b958ebae538efa5cccce07fe60b1f7a9bae36d5c57e2acae67747a12d72f8d31  LastgateTree3/Statements.lean
+9cd7924e924671430f7fc73a1c454cc14eb25b1ba4e09f4e204c98dfa3eab5cf  LastgateTree3/Check.lean
+ef1f77fd7c75711e84d846429296b4410874cb91414b84b18c3fa52ed65cde1d  LastgateTree3/Proofs.lean
+b18add92c0fb1cecee05d377b3b6fb38e014bdfb9ada5631c8d881f1b5c8c48e  lakefile.toml
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+620a0746744a1c51c697949d82056d7ed7d033d8353f5d1d488ea229f7a33005  lake-manifest.json
+$ git status --porcelain (mathlib)
+$ git rev-parse HEAD
+b19a33db3379b26e9dd8e640ee93c4f0548fca0a

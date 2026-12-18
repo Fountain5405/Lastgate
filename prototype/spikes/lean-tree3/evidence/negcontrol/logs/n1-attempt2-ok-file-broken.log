@@ -1,0 +1,23 @@
+$ lake build NegControl
+✔ [3/5] Built NegControl (2.1s)
+Build completed successfully (5 jobs).
+[exit 0]
+$ lake build NegControlOk
+✖ [3/5] Building NegControlOk (1.5s)
+trace: .> LEAN_PATH=<work>/nc/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.37.0/bin/lean <work>/nc/NegControlOk.lean -o <work>/nc/.lake/build/lib/lean/NegControlOk.olean -i <work>/nc/.lake/build/lib/lean/NegControlOk.ilean -c <work>/nc/.lake/build/ir/NegControlOk.c --setup <work>/nc/.lake/build/ir/NegControlOk.setup.json --json
+error: NegControlOk.lean:8:0: unterminated comment
+Some required targets logged failures:
+- NegControlOk
+error: build failed
+[exit 1]
+$ lake env leanchecker NegControl
+leanchecker found a problem in NegControl
+uncaught exception: while replaying declaration 'NegControl.badFalse':
+(kernel) declaration type mismatch, 'NegControl.badFalse' has type
+  True
+but it is expected to have type
+  False
+[exit 1]
+$ lake env leanchecker NegControlOk
+uncaught exception: Could not find any oleans for: NegControlOk
+[exit 1]

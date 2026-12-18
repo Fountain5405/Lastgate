@@ -1,0 +1,7 @@
+name = "NegControlPkg"
+
+[[lean_lib]]
+name = "NegControl"
+
+[[lean_lib]]
+name = "NegControlOk"

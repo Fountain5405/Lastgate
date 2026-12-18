@@ -1,0 +1,13 @@
+$ diff NegControl.lean NegControlNoSkip.lean
+10d9
+< set_option debug.skipKernelTC true in
+12c11
+<     { name := `NegControl.badFalse, levelParams := [],
+---
+>     { name := `NegControlNoSkip.badFalse, levelParams := [],
+$ lake env lean NegControlNoSkip.lean
+NegControlNoSkip.lean:10:0: error: (kernel) declaration type mismatch, 'NegControlNoSkip.badFalse' has type
+  True
+but it is expected to have type
+  False
+[exit 1]

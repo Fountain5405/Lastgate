@@ -1,0 +1,56 @@
+===== N2: axiom script =====
+--- control: pilot's own check.out (must pass)
+d64b0526cf5a2e7413053816ff07e213ed09ad9b45f7d1a75eea03bafe35e9ac  <work>/n234-tmp/pilot-check.out
+[pilot: axiom script exit 0]
+--- N2a raw #print axioms output (script verbatim, expects fail; note total=1 not 10 so this alone proves little)
+NegControlN2/NegControlN2a.lean:3:8: warning: declaration uses `sorry`
+'chk_Numbers' depends on axioms: [propext, sorryAx]
+[raw-a: axiom script exit 1]
+--- N2a hybrid: pilot check.out with the chk_Numbers line replaced by N2a's #print axioms line (10 'depend' lines, script verbatim; expects fail)
+5c5
+< 'chk_Numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+---
+> 'chk_Numbers' depends on axioms: [propext, sorryAx]
+[hybrid-a: axiom script exit 1]
+--- N2b raw #print axioms output (script verbatim, expects fail; note total=1 not 10 so this alone proves little)
+'chk_Numbers' depends on axioms: [negControlNumbersAxiom, propext]
+[raw-b: axiom script exit 1]
+--- N2b hybrid: pilot check.out with the chk_Numbers line replaced by N2b's #print axioms line (10 'depend' lines, script verbatim; expects fail)
+5c5
+< 'chk_Numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+---
+> 'chk_Numbers' depends on axioms: [negControlNumbersAxiom, propext]
+[hybrid-b: axiom script exit 1]
+===== N3: word scan =====
+--- untouched Proofs.lean: sha256 and scan (must have no hit)
+ef1f77fd7c75711e84d846429296b4410874cb91414b84b18c3fa52ed65cde1d  <work>/n234-tmp/Proofs.lean
+## pass: grep -nwF
+## pass: grep -nF
+TOTAL HITS (word/pass pairs with a match): 0
+[untouched: exit 0]
+--- diff untouched vs modified copy
+3a4
+> -- native_decide
+--- modified copy scan (must report the hit)
+## pass: grep -nwF
+$ grep -nwF -- 'native_decide' <work>/n234-tmp/Proofs-with-native_decide-comment.lean  [grep exit 0]
+4:-- native_decide
+## pass: grep -nF
+$ grep -nF -- 'native_decide' <work>/n234-tmp/Proofs-with-native_decide-comment.lean  [grep exit 0]
+4:-- native_decide
+TOTAL HITS (word/pass pairs with a match): 2
+[modified: exit 1]
+===== N4: frozen-file check =====
+--- bytes differing (cmp -l | wc -l)
+1
+4c4
+< # Lastgate: the 3-ary hash-tree rows (statements only)
+---
+> # Lastgatf: the 3-ary hash-tree rows (statements only)
+$ (cd ok-copy; echo 'b958ebae538efa5cccce07fe60b1f7a9bae36d5c57e2acae67747a12d72f8d31  Statements.lean' | sha256sum -c -)
+Statements.lean: OK
+[ok: exit 0]
+$ (cd bad-copy; echo 'b958ebae538efa5cccce07fe60b1f7a9bae36d5c57e2acae67747a12d72f8d31  Statements.lean' | sha256sum -c -)
+Statements.lean: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+[bad: exit 1]
