@@ -1,0 +1,8 @@
+
+running 1 test
+test tests::digit_obs2_cases ... 4 C1 branch blinds and 3 C2 branch blinds took 3017ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3022ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3000ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3000ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3001ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3000ms to calculate

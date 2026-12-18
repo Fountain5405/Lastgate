@@ -1,0 +1,100 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)
+FCMP_ROWS P mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+VERIFY_TIME c1_padded=512 c2_padded=256 runs=15 median_ms=42.188 min_ms=42.087 max_ms=42.598 all_ms=[42.598445, 42.282058, 42.213079, 42.187219999999996, 42.205594, 42.188112, 42.190977, 42.187691, 42.199854, 42.111207, 42.104864, 42.107198, 42.113541, 42.086619999999996, 42.118421000000005]
+FCMP_ROWS P mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=1024 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=23
+VERIFY_TIME c1_padded=1024 c2_padded=256 runs=15 median_ms=55.642 min_ms=55.601 max_ms=55.841 all_ms=[55.841163, 55.663487999999994, 55.631668000000005, 55.6384, 55.659521000000005, 55.625507, 55.656223999999995, 55.656795, 55.659059, 55.656004, 55.642208, 55.619966, 55.601211, 55.613805, 55.623213]
+FCMP_ROWS P mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=2048 c2_muls=256 c1_padded=2048 c2_padded=256 c1_vcs=12 c2_vcs=23
+VERIFY_TIME c1_padded=2048 c2_padded=256 runs=15 median_ms=83.445 min_ms=83.415 max_ms=84.222 all_ms=[84.22192100000001, 83.629405, 83.49809699999999, 83.46002499999999, 83.433987, 83.430009, 83.434327, 83.442312, 83.416713, 83.44529800000001, 83.456179, 83.491424, 83.467409, 83.437282, 83.41497000000001]
+FCMP_ROWS P mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=4096 c2_muls=256 c1_padded=4096 c2_padded=256 c1_vcs=10 c2_vcs=23
+VERIFY_TIME c1_padded=4096 c2_padded=256 runs=15 median_ms=139.412 min_ms=139.240 max_ms=140.538 all_ms=[140.53755700000002, 139.66727600000002, 139.453945, 139.439878, 139.400304, 139.457802, 139.239681, 139.369576, 139.309913, 139.43438799999998, 139.411825, 139.438205, 139.36745100000002, 139.39821999999998, 139.357724]
+FCMP_ROWS P mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+FCMP_ROWS V mode=3 inputs=2 layers=8 c1_muls=8192 c2_muls=256 c1_padded=8192 c2_padded=256 c1_vcs=9 c2_vcs=23
+VERIFY_TIME c1_padded=8192 c2_padded=256 runs=15 median_ms=251.700 min_ms=251.379 max_ms=253.398 all_ms=[252.985568, 251.49185000000003, 251.586097, 251.69975100000002, 253.398367, 253.030021, 252.09677000000002, 251.76614600000002, 251.76027499999998, 251.648975, 251.424581, 251.390707, 251.756187, 251.37925500000003, 251.62037999999998]

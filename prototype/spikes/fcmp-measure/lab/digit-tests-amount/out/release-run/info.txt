@@ -1,0 +1,15 @@
+start 2026-12-11T20:59:21Z tag=rel1 debug_assertions=profile-default(off)
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+cargo 1.99.1 (5f94df478 2026-08-27)
+load: 0.00 0.00 0.00 1/542 1515209
+memory cap: systemd-run --user --scope -p MemoryMax=6G
+sweep start 2026-12-11T20:59:30Z
+sweep end 2026-12-11T21:08:32Z load: 15.80 16.86 9.26 11/562 1519727
+cases start 2026-12-11T21:08:32Z
+cases end 2026-12-11T21:23:20Z load: 2.00 2.83 4.96 2/554 1524130

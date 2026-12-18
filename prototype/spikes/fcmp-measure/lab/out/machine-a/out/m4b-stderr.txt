@@ -1,0 +1,3 @@
+   Compiling helioselene v0.1.0 (<home>/work/musings/fcmpm/work/monero-oxide/crypto/helioselene)
+    Finished `bench` profile [optimized] target(s) in 0.32s
+     Running benches/mulchain.rs (target/release/deps/mulchain-e9b198281dbd828f)

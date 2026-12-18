@@ -1,0 +1,106 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (<home>/musings-jobs/fcmp-digit-tests-obs2/target/rel1/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)
+OBS2_PARAM NUM_BITS=253 fix (amount shape): d_i=0 for i>=65
+OBS2_PARAM circuit_field=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed (the brief's q; called p in the two earlier reports)
+OBS2_PARAM group_order=0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed (Ed25519's prime order; the brief's p; called q in the two earlier reports)
+OBS2_PARAM minus_one=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec (the circuit-field element -1)
+OBS2_CASE name=c1_scalar_literal_j0 shape=scalar P="-2^0 G" digits_source="set by hand" divisor="the constant 1 (x coefficient 0, constant term 1), handed to the library's tape" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffec
+OBS2_DIGITS name=c1_scalar_literal_j0 nonzero_index:hex=[0:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_literal_j0 digits=library fractional=false fix_k=None v_pub=none
+OBS2_PANIC location=crypto/fcmps/src/tape.rs:178:7 message="assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })"
+DIGIT_RESULT name=c1_scalar_literal_j0 built=no (prover panicked: assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })) verify=not run (no proof) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_slots_j0 shape=scalar P="-2^0 G" digits_source="set by hand" divisor="every divisor slot 0 except the constant term 0x1; the circuit reads x + 0x1" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffec
+OBS2_DIGITS name=c1_scalar_slots_j0 nonzero_index:hex=[0:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_slots_j0 digits=library fractional=false fix_k=None v_pub=none
+DIGIT_TEST P v=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec
+DIGIT_TEST P committed_digits_hex_d0_first=[7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_RESULT name=c1_scalar_slots_j0 built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_literal_j1 shape=scalar P="-2^1 G" digits_source="set by hand" divisor="the constant 1 (x coefficient 0, constant term 1), handed to the library's tape" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeb v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffeb
+OBS2_DIGITS name=c1_scalar_literal_j1 nonzero_index:hex=[1:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_literal_j1 digits=library fractional=false fix_k=None v_pub=none
+OBS2_PANIC location=crypto/fcmps/src/tape.rs:178:7 message="assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })"
+DIGIT_RESULT name=c1_scalar_literal_j1 built=no (prover panicked: assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })) verify=not run (no proof) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_slots_j1 shape=scalar P="-2^1 G" digits_source="set by hand" divisor="every divisor slot 0 except the constant term 0x1; the circuit reads x + 0x1" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeb v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffeb
+OBS2_DIGITS name=c1_scalar_slots_j1 nonzero_index:hex=[1:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_slots_j1 digits=library fractional=false fix_k=None v_pub=none
+DIGIT_TEST P v=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeb
+DIGIT_TEST P committed_digits_hex_d0_first=[0,7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_RESULT name=c1_scalar_slots_j1 built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_literal_j63 shape=scalar P="-2^63 G" digits_source="set by hand" divisor="the constant 1 (x coefficient 0, constant term 1), handed to the library's tape" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffed v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffe7fffffffffffffed
+OBS2_DIGITS name=c1_scalar_literal_j63 nonzero_index:hex=[63:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_literal_j63 digits=library fractional=false fix_k=None v_pub=none
+OBS2_PANIC location=crypto/fcmps/src/tape.rs:178:7 message="assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })"
+DIGIT_RESULT name=c1_scalar_literal_j63 built=no (prover panicked: assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })) verify=not run (no proof) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_slots_j63 shape=scalar P="-2^63 G" digits_source="set by hand" divisor="every divisor slot 0 except the constant term 0x1; the circuit reads x + 0x1" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffed v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffe7fffffffffffffed
+OBS2_DIGITS name=c1_scalar_slots_j63 nonzero_index:hex=[63:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_slots_j63 digits=library fractional=false fix_k=None v_pub=none
+DIGIT_TEST P v=0x7fffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffed
+DIGIT_TEST P committed_digits_hex_d0_first=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_RESULT name=c1_scalar_slots_j63 built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_literal_j64 shape=scalar P="-2^64 G" digits_source="set by hand" divisor="the constant 1 (x coefficient 0, constant term 1), handed to the library's tape" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffed v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffdffffffffffffffed
+OBS2_DIGITS name=c1_scalar_literal_j64 nonzero_index:hex=[64:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_literal_j64 digits=library fractional=false fix_k=None v_pub=none
+OBS2_PANIC location=crypto/fcmps/src/tape.rs:178:7 message="assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })"
+DIGIT_RESULT name=c1_scalar_literal_j64 built=no (prover panicked: assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })) verify=not run (no proof) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_slots_j64 shape=scalar P="-2^64 G" digits_source="set by hand" divisor="every divisor slot 0 except the constant term 0x1; the circuit reads x + 0x1" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffed v_minus_2^64=0x7ffffffffffffffffffffffffffffffffffffffffffffffdffffffffffffffed
+OBS2_DIGITS name=c1_scalar_slots_j64 nonzero_index:hex=[64:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_slots_j64 digits=library fractional=false fix_k=None v_pub=none
+DIGIT_TEST P v=0x7ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffed
+DIGIT_TEST P committed_digits_hex_d0_first=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_RESULT name=c1_scalar_slots_j64 built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_literal_j100 shape=scalar P="-2^100 G" digits_source="set by hand" divisor="the constant 1 (x coefficient 0, constant term 1), handed to the library's tape" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffed v_minus_2^64=0x7fffffffffffffffffffffffffffffffffffffeffffffffeffffffffffffffed
+OBS2_DIGITS name=c1_scalar_literal_j100 nonzero_index:hex=[100:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_literal_j100 digits=library fractional=false fix_k=None v_pub=none
+OBS2_PANIC location=crypto/fcmps/src/tape.rs:178:7 message="assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })"
+DIGIT_RESULT name=c1_scalar_literal_j100 built=no (prover panicked: assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })) verify=not run (no proof) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_slots_j100 shape=scalar P="-2^100 G" digits_source="set by hand" divisor="every divisor slot 0 except the constant term 0x1; the circuit reads x + 0x1" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x7fffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffed v_minus_2^64=0x7fffffffffffffffffffffffffffffffffffffeffffffffeffffffffffffffed
+OBS2_DIGITS name=c1_scalar_slots_j100 nonzero_index:hex=[100:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_slots_j100 digits=library fractional=false fix_k=None v_pub=none
+DIGIT_TEST P v=0x7fffffffffffffffffffffffffffffffffffffefffffffffffffffffffffffed
+DIGIT_TEST P committed_digits_hex_d0_first=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=1 layers=8 c1_muls=272 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=20
+DIGIT_RESULT name=c1_scalar_slots_j100 built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_literal_j252 shape=scalar P="-2^252 G" digits_source="set by hand" divisor="the constant 1 (x coefficient 0, constant term 1), handed to the library's tape" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x6fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed v_minus_2^64=0x6ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffed
+OBS2_DIGITS name=c1_scalar_literal_j252 nonzero_index:hex=[252:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_literal_j252 digits=library fractional=false fix_k=None v_pub=none
+OBS2_PANIC location=crypto/fcmps/src/tape.rs:178:7 message="assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })"
+DIGIT_RESULT name=c1_scalar_literal_j252 built=no (prover panicked: assertion `left == right` failed |   left: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000000), phantom: PhantomData<dalek_ff_group::field::FieldModulus> }) |  right: FieldElement(Residue { montgomery_form: Uint(0x0000000000000000000000000000000000000000000000000000000000000026), phantom: PhantomData<dalek_ff_group::field::FieldModulus> })) verify=not run (no proof) expected=accept as_expected=NO
+OBS2_CASE name=c1_scalar_slots_j252 shape=scalar P="-2^252 G" digits_source="set by hand" divisor="every divisor slot 0 except the constant term 0x1; the circuit reads x + 0x1" fix=none brief_expects="accept" nonzero_digit_count=1 digits_equal_to_minus_one=1 v=0x6fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed v_minus_2^64=0x6ffffffffffffffffffffffffffffffffffffffffffffffeffffffffffffffed
+OBS2_DIGITS name=c1_scalar_slots_j252 nonzero_index:hex=[252:7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec]
+DIGIT_CASE begin name=c1_scalar_slots_j252 digits=library fractional=false fix_k=None v_pub=none
+error: test failed, to rerun pass `-p full-chain-membership-proofs --lib`
+
+Caused by:
+  process didn't exit successfully: `<home>/musings-jobs/fcmp-digit-tests-obs2/target/rel1/release/deps/full_chain_membership_proofs-bffcaffedc3568ad 'tests::digit_obs2_cases' --exact --ignored --nocapture --test-threads=1` (signal: 15, SIGTERM: termination signal)

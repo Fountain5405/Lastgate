@@ -1,0 +1,28 @@
+mp3_scalar_m2_j0_zero                m=2 j=  0 fix=no  e_j=0 -1 digits=1 nonzero= 75 at>=65: 41 ACCEPTED  yes                                                   as_expected=yes
+mp3_scalar_m1_j100_zero              m=1 j=100 fix=no  e_j=0 -1 digits=1 nonzero= 75 at>=65: 42 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m1_j0_zero                m=1 j=  0 NOT BUILT  no such digit vector: m p is odd, so e_0 is odd in every digit vector with value m p
+mp1_amount_m1_j0_pos                 m=1 j=  0 fix=no  e_j=1 -1 digits=0 nonzero= 73 at>=65: 41 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m1_j64_zero               m=1 j= 64 fix=no  e_j=0 -1 digits=1 nonzero= 75 at>=65: 41 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m1_j64_pos                m=1 j= 64 fix=no  e_j=2 -1 digits=0 nonzero= 75 at>=65: 41 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m1_j100_zero              m=1 j=100 fix=no  e_j=0 -1 digits=1 nonzero= 75 at>=65: 42 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m1_j100_pos               m=1 j=100 fix=no  e_j=1 -1 digits=0 nonzero= 73 at>=65: 40 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m2_j0_zero                m=2 j=  0 fix=no  e_j=0 -1 digits=1 nonzero= 75 at>=65: 41 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m2_j0_pos                 m=2 j=  0 fix=no  e_j=2 -1 digits=0 nonzero= 75 at>=65: 42 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m2_j64_zero               m=2 j= 64 fix=no  e_j=0 -1 digits=1 nonzero= 75 at>=65: 41 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m2_j64_pos                m=2 j= 64 fix=no  e_j=2 -1 digits=0 nonzero= 76 at>=65: 42 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m2_j100_zero              m=2 j=100 fix=no  e_j=0 -1 digits=1 nonzero= 75 at>=65: 42 ACCEPTED  yes                                                   as_expected=yes
+mp1_amount_m2_j100_pos               m=2 j=100 fix=no  e_j=1 -1 digits=0 nonzero= 73 at>=65: 40 ACCEPTED  yes                                                   as_expected=yes
+mpx_amount_m1_j64_zero_digit_kept    m=1 j= 64 fix=no  e_j=0 -1 digits=0 nonzero= 74 at>=65: 41 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m1_j0_zero            m=1 j=  0 NOT BUILT  no such digit vector: m p is odd, so e_0 is odd in every digit vector with value m p
+mp2_amount_fix_m1_j0_pos             m=1 j=  0 fix=yes e_j=1 -1 digits=0 nonzero= 73 at>=65: 41 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m1_j64_zero           m=1 j= 64 fix=yes e_j=0 -1 digits=1 nonzero= 75 at>=65: 41 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m1_j64_pos            m=1 j= 64 fix=yes e_j=2 -1 digits=0 nonzero= 75 at>=65: 41 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m1_j100_zero          m=1 j=100 fix=yes e_j=0 -1 digits=1 nonzero= 75 at>=65: 42 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m1_j100_pos           m=1 j=100 fix=yes e_j=1 -1 digits=0 nonzero= 73 at>=65: 40 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m2_j0_zero            m=2 j=  0 fix=yes e_j=0 -1 digits=1 nonzero= 75 at>=65: 41 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m2_j0_pos             m=2 j=  0 fix=yes e_j=2 -1 digits=0 nonzero= 75 at>=65: 42 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m2_j64_zero           m=2 j= 64 fix=yes e_j=0 -1 digits=1 nonzero= 75 at>=65: 41 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m2_j64_pos            m=2 j= 64 fix=yes e_j=2 -1 digits=0 nonzero= 76 at>=65: 42 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m2_j100_zero          m=2 j=100 fix=yes e_j=0 -1 digits=1 nonzero= 75 at>=65: 42 REJECTED  yes                                                   as_expected=yes
+mp2_amount_fix_m2_j100_pos           m=2 j=100 fix=yes e_j=1 -1 digits=0 nonzero= 73 at>=65: 40 REJECTED  yes                                                   as_expected=yes
+all arithmetic checks passed

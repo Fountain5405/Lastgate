@@ -1,0 +1,51 @@
+{
+  "N": 4096,
+  "a_mt_expected": 162.97055994637657,
+  "a_mt_worst": 182,
+  "d": 7,
+  "ell": 12,
+  "encoding_build_ms": 0.619,
+  "eta": 5,
+  "eta_decs": 22,
+  "expected_bytes": 35135.05791828405,
+  "fixed_len": 29920,
+  "formula_mismatch": 0,
+  "k": 4096,
+  "lambda": 128,
+  "m_mult": 5,
+  "mode": "synth",
+  "n": 169,
+  "omega": 8192,
+  "proofs": [
+    {
+      "a_mt": 158,
+      "bytes": 34976,
+      "proof_len": 34976,
+      "prove_ms": 59.075,
+      "verified": true,
+      "verify_ms": 6.942
+    },
+    {
+      "a_mt": 165,
+      "bytes": 35200,
+      "proof_len": 35200,
+      "prove_ms": 55.521,
+      "verified": true,
+      "verify_ms": 6.957
+    },
+    {
+      "a_mt": 167,
+      "bytes": 35264,
+      "proof_len": 35264,
+      "prove_ms": 55.504,
+      "verified": true,
+      "verify_ms": 6.939
+    }
+  ],
+  "rows": 4096,
+  "s": 52,
+  "s_prime": 25,
+  "seed": 1,
+  "tau_prime": 110,
+  "worst_bytes": 35744
+}

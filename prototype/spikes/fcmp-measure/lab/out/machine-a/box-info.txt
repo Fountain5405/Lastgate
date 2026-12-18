@@ -1,0 +1,11 @@
+box: 5600G box (machine-a), AMD Ryzen 5 5600G with Radeon Graphics, 6 cores / 12 threads, 14 GB RAM, 6.8.0-151-generic
+os: Ubuntu 24.04.5 LTS; kernel 6.8.0-151-generic
+governor during the run: performance (restored to powersave after)
+monero-oxide commit: 676a83a1cdcc574241025cca099c560e2899b498 + fcmps-measure-v2.patch; toolchain: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+start: 2026-12-11T17:03:44Z UTC, load average 0.00 0.00 0.00 1/261 669584
+end:   2026-12-11T17:12:30Z UTC, load average 1.05 0.86 0.47 1/264 671767
+run: machine-a-run.sh in a systemd transient service (MemoryMax=4G, no swap, RuntimeMaxSec=3600, OOMPolicy=continue, no network, no new privileges, nice 0, no pinning); exit code of the service 0; run-exit-code.txt 0; then machine-a-m4b.sh in the same service, m4b-run-exit-code.txt 0
+memory (memory.txt, read every 30 s, so a peak shorter than that can be missed): largest single process RSS 39 MiB (2026-12-11T17:04:14Z); the service's anonymous memory 51 MiB (2026-12-11T17:11:46Z); the service's memory.peak, which also counts the page cache of the build and the results files, 440 MiB (2026-12-11T17:04:14Z)
+time -v: see out/m3-time-v.txt and out/m4-time-v.txt
+systemd OOMPolicy of the service: OOMPolicy=continue
+idle: the box was quiet for 5 minutes before the start (1-minute load under 1.0, no lane, monerod or build of any user). A check every 30 s during the run found no process outside the job's own service that was a lane, monerod, cargo, rustc, compiler or build, or used over 20% of a CPU. The 1-minute load, which includes the job's own build and test threads, is in load.txt.

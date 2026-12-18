@@ -1,0 +1,41 @@
+table: Helios     order probable prime=True k=1..510 hits log=0 python=0 distinct x=255/255
+table: Selene     order probable prime=True k=1..510 hits log=0 python=0 distinct x=255/255
+table: Ed25519 (n order probable prime=True k=1..510 hits log=0 python=0 distinct x=253/253
+builder: c4_identity ScalarDecomposition::new(0)=None
+builder: c4_two_minus_one the library's builder takes digits as u64 and cannot hold the field element -1; the three by-hand divisors are
+sanity_by_hand_honest_scalar       fix=no  -1 digits=0 nonzero= 73 ACCEPTED  yes                                                                           brief=none (ha as_expected=yes
+sanity_by_hand_honest_amount       fix=yes -1 digits=0 nonzero=  4 ACCEPTED  yes                                                                           brief=none (ha as_expected=yes
+c1_scalar_literal_j0               fix=no  -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c1_scalar_slots_j0                 fix=no  -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c1_scalar_literal_j1               fix=no  -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c1_scalar_slots_j1                 fix=no  -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c1_scalar_literal_j63              fix=no  -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c1_scalar_slots_j63                fix=no  -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c1_scalar_literal_j64              fix=no  -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c1_scalar_slots_j64                fix=no  -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c1_scalar_literal_j100             fix=no  -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c1_scalar_slots_j100               fix=no  -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c1_scalar_literal_j252             fix=no  -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c1_scalar_slots_j252               fix=no  -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c1_scalar_slots_zero_j0            fix=no  -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=none (no as_expected=yes
+c2_amount_literal_j0               fix=yes -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c2_amount_slots_j0                 fix=yes -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c2_amount_literal_j1               fix=yes -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c2_amount_slots_j1                 fix=yes -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c2_amount_literal_j63              fix=yes -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c2_amount_slots_j63                fix=yes -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c2_amount_literal_j64              fix=yes -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=accept   as_expected=NO
+c2_amount_slots_j64                fix=yes -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=accept   as_expected=NO
+c2_amount_literal_j65              fix=yes -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=reject   as_expected=yes
+c2_amount_slots_j65                fix=yes -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=reject   as_expected=yes
+c2_amount_literal_j100             fix=yes -1 digits=1 nonzero=  1 NOT BUILT no (prover panicked: assertion `left == righ crypto/fcmps/src/tape.rs:178:7   brief=reject   as_expected=yes
+c2_amount_slots_j100               fix=yes -1 digits=1 nonzero=  1 REJECTED  yes                                                                           brief=reject   as_expected=yes
+c3_control_j0                      fix=no  -1 digits=0 nonzero= 73 ACCEPTED  yes                                                                           brief=accept   as_expected=yes
+c3_control_j63                     fix=no  -1 digits=0 nonzero= 75 ACCEPTED  yes                                                                           brief=accept   as_expected=yes
+c4_identity_by_hand                fix=no  -1 digits=0 nonzero= 74 NOT BUILT no (prover panicked: zero scalar was decompo crypto/fcmps/src/prover/blinds.rs:30:35 brief=none sta as_expected=yes
+c4_plus_table_j0                   fix=no  -1 digits=0 nonzero= 74 ACCEPTED  yes                                                                           brief=none sta as_expected=yes
+c4_plus_table_j100                 fix=no  -1 digits=0 nonzero=  2 ACCEPTED  yes                                                                           brief=none sta as_expected=yes
+c4_two_minus_one_slots             fix=no  -1 digits=2 nonzero=  2 REJECTED  yes                                                                           brief=reject   as_expected=yes
+c4_two_minus_one_vertical          fix=no  -1 digits=2 nonzero=  2 REJECTED  yes                                                                           brief=reject   as_expected=yes
+c4_two_minus_one_honest_divisor    fix=no  -1 digits=2 nonzero=  2 REJECTED  yes                                                                           brief=reject   as_expected=yes
+all arithmetic checks passed

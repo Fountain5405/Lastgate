@@ -1,0 +1,71 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/degree7.rs (target/release/deps/degree7-79963cc9cbde7f8a)
+
+running 4 tests
+test honest_proofs_verify ... honest d=3 seed=1: s=69 s'=27 bytes=47960 verified
+honest d=3 seed=2: s=69 s'=27 bytes=48056 verified
+honest d=3 seed=3: s=69 s'=27 bytes=47896 verified
+honest d=7 seed=1: s=52 s'=25 bytes=35168 verified
+honest d=7 seed=2: s=52 s'=25 bytes=35104 verified
+honest d=7 seed=3: s=52 s'=25 bytes=35040 verified
+ok
+test one_element_per_class_changed ... tamper d=3 1 root byte 0: Err(Length)
+tamper d=3 1 root byte 0: Err(Length)
+tamper d=3 2 h_R byte 32: Err(Length)
+tamper d=3 2 h_R byte 32: Err(Length)
+tamper d=3 3 sum-check values byte 64: Err(Length)
+tamper d=3 3 sum-check values byte 1164: Err(Length)
+tamper d=3 4 claims byte 1184: Err(Length)
+tamper d=3 4 claims byte 1284: Err(Length)
+tamper d=3 5 q' byte 1304: Err(Length)
+tamper d=3 5 q' byte 1344: Err(Length)
+tamper d=3 6 v byte 1364: Err(Length)
+tamper d=3 6 v byte 1364: Err(Length)
+tamper d=3 7 Q byte 1384: Err(Opening)
+tamper d=3 7 Q byte 4664: Err(Length)
+tamper d=3 8 rows at E byte 4684: Err(Opening)
+tamper d=3 8 rows at E byte 32004: Err(Opening)
+tamper d=3 9 Md at E byte 32008: Err(Opening)
+tamper d=3 9 Md at E byte 34812: Err(Opening)
+tamper d=3 10 R at S byte 34816: Err(Opening)
+tamper d=3 10 R at S byte 41988: Err(Opening)
+tamper d=3 11 tapes byte 41992: Err(Opening)
+tamper d=3 11 tapes byte 42408: Err(Opening)
+tamper d=3 12 siblings byte 42424: Err(Opening)
+tamper d=3 12 siblings byte 47928: Err(Opening)
+tamper d=7 1 root byte 0: Err(Length)
+tamper d=7 1 root byte 0: Err(Length)
+tamper d=7 2 h_R byte 32: Err(Length)
+tamper d=7 2 h_R byte 32: Err(Length)
+tamper d=7 3 sum-check values byte 64: Err(Length)
+tamper d=7 3 sum-check values byte 1964: Err(Length)
+tamper d=7 4 claims byte 1984: Err(Length)
+tamper d=7 4 claims byte 2124: Err(Length)
+tamper d=7 5 q' byte 2144: Err(Length)
+tamper d=7 5 q' byte 2224: Err(Length)
+tamper d=7 6 v byte 2244: Err(Length)
+tamper d=7 6 v byte 2244: Err(Length)
+tamper d=7 7 Q byte 2264: Err(Opening)
+tamper d=7 7 Q byte 4824: Err(Length)
+tamper d=7 8 rows at E byte 4844: Err(Opening)
+tamper d=7 8 rows at E byte 22740: Err(Opening)
+tamper d=7 9 Md at E byte 22744: Err(Opening)
+tamper d=7 9 Md at E byte 24940: Err(Opening)
+tamper d=7 10 R at S byte 24944: Err(Opening)
+tamper d=7 10 R at S byte 29516: Err(Opening)
+tamper d=7 11 tapes byte 29520: Err(Opening)
+tamper d=7 11 tapes byte 29904: Err(Opening)
+tamper d=7 12 siblings byte 29920: Err(Opening)
+tamper d=7 12 siblings byte 35136: Err(Opening)
+ok
+test other_degree_verifier_rejects ... cross d=3 proof, d=7 verifier and its parameter set: Err(Length)
+cross d=7 proof, d=3 verifier and its parameter set: Err(Length)
+cross d=3 proof, d=7 verifier with the prover's parameter set: Err(Params)
+cross d=7 proof, d=3 verifier with the prover's parameter set: Err(Params)
+ok
+test wrong_sbox_output ... wrong output d=3: prove_stmt Err(Unsatisfied); unchecked proof Err(Opening)
+wrong output d=7: prove_stmt Err(Unsatisfied); unchecked proof Err(Opening)
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
+

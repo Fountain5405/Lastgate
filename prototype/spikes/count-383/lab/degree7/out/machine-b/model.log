@@ -1,0 +1,10 @@
+| d | N | rows | omega | tau' | m_mult | s meas/model | s' meas/model | eta_decs meas/model | n meas/model | fixed meas | fixed model | proofs | bytes mean (min..max) | model expected | mean - expected | model worst |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 4096 | 12288 | 16384 | 66 | 3 | 69/69 | 27/27 | 26/26 | 243/243 | 42424 | 42424 | 20 | 47952.0 (47512..48216) | 47959.9 | -7.9 | 48632 |
+<!-- call: best_x(128, 4096, Field(KOALA, 5, 4, 1024), Stmt(12288, 16384, mmult_for(3)), 512, deg=3) -> {"s": 69, "sp": 27, "eta_decs": 26, "n": 243, "taup": 66, "fixed": 42424, "expected": 47959.86197221076, "worst": 48632}; measured a_mt mean 172.75, model a_mt expected 173.00, binary a_mt_expected 173.00 -->
+| 3 | 65536 | 12288 | 16384 | 66 | 3 | 53/53 | 14/14 | 29/29 | 316/316 | 30036 | 30036 | 20 | 35087.2 (34644..35444) | 35123.5 | -36.3 | 35476 |
+<!-- call: best_x(128, 65536, Field(KOALA, 5, 4, 1024), Stmt(12288, 16384, mmult_for(3)), 512, deg=3) -> {"s": 53, "sp": 14, "eta_decs": 29, "n": 316, "taup": 66, "fixed": 30036, "expected": 35123.49500163649, "worst": 35476}; measured a_mt mean 157.85, model a_mt expected 158.98, binary a_mt_expected 158.98 -->
+| 7 | 4096 | 4096 | 8192 | 110 | 5 | 52/52 | 25/25 | 22/22 | 169/169 | 29920 | 29920 | 20 | 35224.0 (34880..35456) | 35135.1 | +88.9 | 35744 |
+<!-- call: best_x(128, 4096, Field(KOALA, 5, 4, 1024), Stmt(4096, 8192, mmult_for(7)), 512, deg=7) -> {"s": 52, "sp": 25, "eta_decs": 22, "n": 169, "taup": 110, "fixed": 29920, "expected": 35135.05791828405, "worst": 35744}; measured a_mt mean 165.75, model a_mt expected 162.97, binary a_mt_expected 162.97 -->
+| 7 | 65536 | 4096 | 8192 | 110 | 5 | 47/47 | 14/14 | 27/27 | 186/186 | 22212 | 22212 | 20 | 27295.2 (27012..27556) | 27299.5 | -4.3 | 27652 |
+<!-- call: best_x(128, 65536, Field(KOALA, 5, 4, 1024), Stmt(4096, 8192, mmult_for(7)), 512, deg=7) -> {"s": 47, "sp": 14, "eta_decs": 27, "n": 186, "taup": 110, "fixed": 22212, "expected": 27299.495001636486, "worst": 27652}; measured a_mt mean 158.85, model a_mt expected 158.98, binary a_mt_expected 158.98 -->

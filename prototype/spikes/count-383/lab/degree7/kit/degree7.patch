@@ -1,0 +1,1403 @@
+diff --git a/prototype/smallwood/src/bin/measure.rs b/prototype/smallwood/src/bin/measure.rs
+index 5720e4f..91bdb31 100644
+--- a/prototype/smallwood/src/bin/measure.rs
++++ b/prototype/smallwood/src/bin/measure.rs
+@@ -4,10 +4,11 @@ use rand::rngs::StdRng;
+ use serde_json::{Value, json};
+ use sidecar::testgen::random_tx;
+ use smallwood::encoding::encoding;
+-use smallwood::{ELL, Lambda, M_LCS, OMEGA, Params, TAU_PRIME, inspect, prove, verify};
++use smallwood::field::rand_f;
++use smallwood::{ELL, Lambda, M_LCS, OMEGA, Params, TAU_PRIME, chain, inspect, inspect_stmt, prove, prove_stmt, synth, verify, verify_stmt};
+ use std::time::Instant;
+ 
+-const USAGE: &str = "usage:\n  measure size --lambda <128|100> --log-n <10..16> [--s <s>] --proofs <k> [--seed <u64>]\n  measure sweep --lambda <128|100> --log-n <10..16> [--seed <u64>]\n  measure info";
++const USAGE: &str = "usage:\n  measure size --lambda <128|100> --log-n <10..16> [--s <s>] --proofs <k> [--seed <u64>]\n  measure sweep --lambda <128|100> --log-n <10..16> [--seed <u64>]\n  measure info\n  measure synth --lambda <128|100> --log-n <10..16> --d <3|7> [--k <k>] [--s <s>] --proofs <p> [--seed <u64>]";
+ 
+ fn fail(msg: &str) -> ! {
+     eprintln!("{msg}\n{USAGE}");
+@@ -128,6 +129,61 @@ fn sweep(args: &[String]) -> (Value, bool) {
+     (json!({"mode": "sweep", "seed": seed, "encoding_build_ms": encoding_build_ms, "records": recs}), good)
+ }
+ 
++/// The synthetic statement (k S-boxes x^7, `synth`) at row degree d: fresh random inputs per proof.
++fn synth_mode(args: &[String]) -> (Value, bool) {
++    let (lambda, n_leaves) = (lambda_of(args), log_n_of(args));
++    let d: usize = num(args, "--d", None);
++    if d != 3 && d != 7 {
++        fail("--d must be 3 or 7");
++    }
++    let k: usize = num(args, "--k", Some(4096));
++    let count: usize = num(args, "--proofs", None);
++    let seed: u64 = num(args, "--seed", Some(1));
++    let t = Instant::now();
++    let enc = synth::encoding(d, k);
++    let encoding_build_ms = ms(t.elapsed());
++    let st = synth::stmt(d, k, &enc);
++    let (omega, tau) = (st.omega, st.tau_prime());
++    let p = match opt(args, "--s") {
++        Some(_) => Params::new_for(lambda, n_leaves, num(args, "--s", None), omega, tau)
++            .unwrap_or_else(|e| fail(&format!("bad --s: {e:?}"))),
++        None => Params::best_for(lambda, n_leaves, omega, tau),
++    };
++    let mut rng = StdRng::seed_from_u64(seed);
++    let (mut proofs, mut all_ok, mut mismatches) = (Vec::new(), true, 0);
++    for _ in 0..count {
++        let xs: Vec<_> = (0..k).map(|_| rand_f(&mut rng)).collect();
++        let w = synth::witness(d, &xs);
++        let t = Instant::now();
++        let proof = prove_stmt(&p, &st, &w, &mut rng).unwrap_or_else(|e| fail(&format!("prove failed: {e:?}")));
++        let prove_ms = ms(t.elapsed());
++        let t = Instant::now();
++        let ok = verify_stmt(&p, &st, &proof).is_ok();
++        let verify_ms = ms(t.elapsed());
++        let a_mt = inspect_stmt(&p, &st, &proof).map(|i| i.a_mt);
++        let plen = a_mt.map(|a| p.proof_len(a));
++        all_ok &= ok;
++        mismatches += (plen != Some(proof.len())) as usize;
++        proofs.push(json!({"bytes": proof.len(), "a_mt": a_mt, "proof_len": plen, "prove_ms": prove_ms,
++            "verify_ms": verify_ms, "verified": ok}));
++    }
++    let dl = lambda.digest_len();
++    let mut out = param_fields(&p);
++    let o = out.as_object_mut().unwrap();
++    for (key, v) in [
++        ("mode", json!("synth")), ("d", d.into()), ("k", k.into()), ("rows", (k * synth::per_sbox(d).0).into()),
++        ("ell", st.ell.into()), ("omega", omega.into()), ("tau_prime", tau.into()),
++        ("m_mult", (chain(d).len() + 1).into()), ("seed", seed.into()), ("encoding_build_ms", encoding_build_ms.into()),
++        ("a_mt_expected", p.a_mt_expected().into()), ("a_mt_worst", p.a_mt_worst().into()),
++        ("expected_bytes", (p.fixed_len() as f64 + dl as f64 * p.a_mt_expected()).into()),
++        ("worst_bytes", (p.fixed_len() + dl * p.a_mt_worst()).into()),
++        ("formula_mismatch", mismatches.into()), ("proofs", proofs.into()),
++    ] {
++        o.insert(key.into(), v);
++    }
++    (out, all_ok && mismatches == 0)
++}
++
+ fn info() -> (Value, bool) {
+     let mut rows = Vec::new();
+     for lambda in [Lambda::L128, Lambda::L100] {
+@@ -164,6 +220,7 @@ fn main() {
+         Some("size") => size(&args),
+         Some("sweep") => sweep(&args),
+         Some("info") => info(),
++        Some("synth") => synth_mode(&args),
+         _ => fail("unknown or missing mode"),
+     };
+     println!("{}", serde_json::to_string_pretty(&out).expect("json"));
+diff --git a/prototype/smallwood/src/encoding.rs b/prototype/smallwood/src/encoding.rs
+index 6b5b4c6..f4294fd 100644
+--- a/prototype/smallwood/src/encoding.rs
++++ b/prototype/smallwood/src/encoding.rs
+@@ -1,6 +1,6 @@
+ //! Statement encoding (spec 2.2 to 2.7): witness vector, row matrices, direct constraints.
+ use crate::field::F;
+-use crate::params::OMEGA;
++use crate::params::{ELL, OMEGA, tau_prime_for};
+ use p3_field::{Field, PrimeCharacteristicRing};
+ use p3_koala_bear::{
+     KOALABEAR_POSEIDON2_RC_16_EXTERNAL_FINAL as RCT, KOALABEAR_POSEIDON2_RC_16_EXTERNAL_INITIAL as RCI,
+@@ -264,6 +264,59 @@ pub struct Direct {
+     pub rhs: F,
+ }
+ 
++/// A statement in the row form aS^d + aQ*bQ - e = 0 (spec 2.6; d = 7: DEGREE7.md): 2^ell rows of each
++/// matrix, omega witness words, the direct constraints and the public words bound by INIT.
++pub struct Stmt<'a> {
++    pub d: usize,
++    pub ell: usize,
++    pub omega: usize,
++    pub enc: &'a Encoding,
++    pub direct: Vec<Direct>,
++    pub public_words: Vec<F>,
++    /// D1's markers are equal: the verifier rejects before parsing (spec 4.4).
++    pub equal_markers: bool,
++}
++
++impl Stmt<'static> {
++    /// D1's statement (d = 3).
++    pub fn tx(public: &tx::Public) -> Stmt<'static> {
++        Stmt {
++            d: 3,
++            ell: ELL,
++            omega: OMEGA,
++            enc: encoding(),
++            direct: direct_constraints(public),
++            public_words: public_words(public),
++            equal_markers: public.nf[0] == public.nf[1],
++        }
++    }
++}
++
++impl Stmt<'_> {
++    pub fn tau_prime(&self) -> usize {
++        tau_prime_for(self.d, self.ell)
++    }
++    /// E1 to E4, L1, L2 and the direct constraints (spec 3.8).
++    pub fn m_lcs(&self) -> usize {
++        6 + self.direct.len()
++    }
++    pub fn rows(&self, w: &[F]) -> [Vec<F>; 4] {
++        let e = self.enc;
++        [&e.a_s, &e.a_q, &e.b_q, &e.e_m].map(|m| m.iter().map(|a| a.eval(w)).collect())
++    }
++    /// The first row or direct constraint that w fails.
++    pub fn first_failing(&self, w: &[F]) -> Option<Failing> {
++        let [a_s, a_q, b_q, e] = self.rows(w);
++        if let Some(x) = (0..a_s.len()).find(|&x| a_s[x].exp_u64(self.d as u64) + a_q[x] * b_q[x] != e[x]) {
++            return Some(Failing::Row(x));
++        }
++        self.direct
++            .iter()
++            .position(|d| d.terms.iter().fold(F::ZERO, |a, (i, k)| a + *k * w[*i as usize]) != d.rhs)
++            .map(Failing::Direct)
++    }
++}
++
+ pub fn public_words(public: &tx::Public) -> Vec<F> {
+     public.to_values()
+ }
+diff --git a/prototype/smallwood/src/hash.rs b/prototype/smallwood/src/hash.rs
+index 55ddba4..40f242a 100644
+--- a/prototype/smallwood/src/hash.rs
++++ b/prototype/smallwood/src/hash.rs
+@@ -11,10 +11,23 @@ pub const TAG_FS_INIT: u8 = 0x10;
+ pub const TAG_FS_ABSORB: u8 = 0x11;
+ pub const TAG_FS_CHAL: u8 = 0x12;
+ 
++/// PFX of spec 1.6 (row degree 3), and the bumped prefix of the transcript at row degree 7 (DEGREE7.md 1.2).
++pub const PFX: &[u8] = b"M2P-D1-v1";
++pub const PFX_D7: &[u8] = b"M2P-D1-v1-d7";
++
++pub fn pfx_for(d: usize) -> &'static [u8] {
++    if d == 3 { PFX } else { PFX_D7 }
++}
++
+ /// XOF(tag, data): the SHAKE256 output stream of PFX || tag || parts.
+ pub fn xof(lambda: Lambda, tag: u8, parts: &[&[u8]]) -> impl Read + use<> {
++    xof_pfx(PFX, lambda, tag, parts)
++}
++
++/// `xof` with the given prefix in place of PFX.
++pub fn xof_pfx(pfx: &[u8], lambda: Lambda, tag: u8, parts: &[&[u8]]) -> impl Read + use<> {
+     let mut s = Shake256::default();
+-    s.update(b"M2P-D1-v1");
++    s.update(pfx);
+     s.update(&[lambda.pfx_byte(), tag]);
+     for p in parts {
+         s.update(p);
+@@ -24,7 +37,12 @@ pub fn xof(lambda: Lambda, tag: u8, parts: &[&[u8]]) -> impl Read + use<> {
+ 
+ /// H(tag, data): the first D bytes of the XOF.
+ pub fn h(lambda: Lambda, tag: u8, parts: &[&[u8]]) -> Vec<u8> {
++    h_pfx(PFX, lambda, tag, parts)
++}
++
++/// `h` with the given prefix in place of PFX.
++pub fn h_pfx(pfx: &[u8], lambda: Lambda, tag: u8, parts: &[&[u8]]) -> Vec<u8> {
+     let mut out = vec![0u8; lambda.digest_len()];
+-    xof(lambda, tag, parts).read_exact(&mut out).expect("xof is infinite");
++    xof_pfx(pfx, lambda, tag, parts).read_exact(&mut out).expect("xof is infinite");
+     out
+ }
+diff --git a/prototype/smallwood/src/lib.rs b/prototype/smallwood/src/lib.rs
+index cfa2507..1b56eb5 100644
+--- a/prototype/smallwood/src/lib.rs
++++ b/prototype/smallwood/src/lib.rs
+@@ -11,9 +11,10 @@ pub mod poly;
+ pub mod proof;
+ pub mod prover;
+ pub mod sumcheck;
++pub mod synth;
+ pub mod transcript;
+ pub mod verifier;
+ pub use params::*;
+ pub use proof::Reject;
+-pub use prover::{ProveError, prove};
+-pub use verifier::{ProofInfo, inspect, verify};
++pub use prover::{ProveError, prove, prove_stmt};
++pub use verifier::{ProofInfo, inspect, inspect_stmt, verify, verify_stmt};
+diff --git a/prototype/smallwood/src/params.rs b/prototype/smallwood/src/params.rs
+index 926f62b..130e73f 100644
+--- a/prototype/smallwood/src/params.rs
++++ b/prototype/smallwood/src/params.rs
+@@ -11,6 +11,22 @@ pub const MAX_ETA_DECS: usize = 4096;
+ pub const MAX_VEC_LEN: usize = 1 << 20;
+ const P: u32 = 2_130_706_433; // 2^31 - 2^24 + 1
+ 
++/// The product chain for the row form aS^d + aQ*bQ - e (DEGREE7.md 1.2, 1.3): steps (a, b) with
++/// S^(a+b) = S^a * S^b, in order; the last step is the final check. d = 3: chain 1, 2, 3 (spec 3.7
++/// step 5); d = 7: chain 1, 2, 3, 6, 7. L(d) = number of steps, m_mult = L(d) + 1.
++pub fn chain(d: usize) -> &'static [(usize, usize)] {
++    match d {
++        3 => &[(1, 1), (2, 1)],
++        7 => &[(1, 1), (2, 1), (3, 3), (6, 1)],
++        _ => panic!("constraint degree must be 3 or 7"),
++    }
++}
++
++/// tau' = (d + 1) ell + 2 L(d) + 6 (DEGREE7.md 1.2); 4 ell + 10 at d = 3.
++pub fn tau_prime_for(d: usize, ell: usize) -> usize {
++    (d + 1) * ell + 2 * chain(d).len() + 6
++}
++
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum Lambda {
+     L128,
+@@ -55,6 +71,8 @@ pub struct Params {
+     pub vec_len: usize,
+     /// rows
+     pub n: usize,
++    /// tau' of the statement (spec 1.2); TAU_PRIME for D1's statement
++    pub tau_prime: usize,
+ }
+ 
+ #[derive(Debug, PartialEq, Eq)]
+@@ -133,7 +151,7 @@ fn check_14(n_leaves: usize, s: usize, sp: usize) -> Result<(), ParamError> {
+     Ok(())
+ }
+ 
+-fn make(lambda: Lambda, n_leaves: usize, s: usize, sp: usize, ed: usize, vec_len: usize) -> Params {
++fn make(lambda: Lambda, n_leaves: usize, s: usize, sp: usize, ed: usize, vec_len: usize, tau_prime: usize) -> Params {
+     Params {
+         lambda,
+         log_n: n_leaves.trailing_zeros(),
+@@ -142,6 +160,7 @@ fn make(lambda: Lambda, n_leaves: usize, s: usize, sp: usize, ed: usize, vec_len
+         eta_decs: ed,
+         vec_len,
+         n: vec_len.div_ceil(s),
++        tau_prime,
+     }
+ }
+ 
+@@ -182,6 +201,11 @@ fn worst(h: u32, k: usize, memo: &mut HashMap<(u32, usize), usize>) -> usize {
+ impl Params {
+     /// Real parameter set (spec 1.3, 1.4): s' by R1, eta_decs by R2, vec_len = OMEGA + 66*eta.
+     pub fn new(lambda: Lambda, n_leaves: usize, s: usize) -> Result<Params, ParamError> {
++        Self::new_for(lambda, n_leaves, s, OMEGA, TAU_PRIME)
++    }
++
++    /// `new` for a statement with omega witness words and trace length tau': vec_len = omega + tau'*eta.
++    pub fn new_for(lambda: Lambda, n_leaves: usize, s: usize, omega: usize, tau_prime: usize) -> Result<Params, ParamError> {
+         if !n_leaves.is_power_of_two() {
+             return Err(ParamError::NotPowerOfTwo);
+         }
+@@ -194,15 +218,20 @@ impl Params {
+         let sp = rule_r1(lambda, n_leaves, s).ok_or(ParamError::NoSPrime)?;
+         check_14(n_leaves, s, sp)?;
+         let ed = rule_r2(lambda, n_leaves, s, sp);
+-        Ok(make(lambda, n_leaves, s, sp, ed, OMEGA + TAU_PRIME * lambda.eta()))
++        Ok(make(lambda, n_leaves, s, sp, ed, omega + tau_prime * lambda.eta(), tau_prime))
+     }
+ 
+     /// The s with the smallest expected size, smallest s on a tie (spec 5.4). Panics if
+     /// `n_leaves` is not a valid N.
+     pub fn best(lambda: Lambda, n_leaves: usize) -> Params {
++        Self::best_for(lambda, n_leaves, OMEGA, TAU_PRIME)
++    }
++
++    /// `best` for a statement with omega witness words and trace length tau'.
++    pub fn best_for(lambda: Lambda, n_leaves: usize, omega: usize, tau_prime: usize) -> Params {
+         let mut best: Option<(f64, Params)> = None;
+         for s in 1..=512 {
+-            let Ok(p) = Params::new(lambda, n_leaves, s) else { continue };
++            let Ok(p) = Params::new_for(lambda, n_leaves, s, omega, tau_prime) else { continue };
+             let e = p.fixed_len() as f64 + lambda.digest_len() as f64 * p.a_mt_expected();
+             if best.as_ref().is_none_or(|(b, _)| e < *b) {
+                 best = Some((e, p));
+@@ -245,7 +274,7 @@ impl Params {
+             return Err(ParamError::VecLenTooLarge);
+         }
+         check_14(n_leaves, s, s_prime)?;
+-        Ok(make(lambda, n_leaves, s, s_prime, eta_decs, vec_len))
++        Ok(make(lambda, n_leaves, s, s_prime, eta_decs, vec_len, TAU_PRIME))
+     }
+ 
+     /// Structural validity of a hand-built set: the conditions of `custom`, plus n = ceil(vec_len / s).
+@@ -288,13 +317,13 @@ impl Params {
+         self.n + 2 * self.lambda.eta()
+     }
+ 
+-    /// Items 1 to 11 of spec 5.1, with tau' = TAU_PRIME. Saturates instead of overflowing on a hand-built set.
++    /// Items 1 to 11 of spec 5.1, with the set's tau'. Saturates instead of overflowing on a hand-built set.
+     pub fn fixed_len(&self) -> usize {
+         let (eta, sp, s) = (self.lambda.eta(), self.s_prime, self.s);
+         let (mul, add) = (usize::saturating_mul, usize::saturating_add);
+         [
+             mul(2, self.lambda.digest_len()),
+-            mul(4 * eta, add(add(TAU_PRIME, mul(2, s)), sp)),
++            mul(4 * eta, add(add(self.tau_prime, mul(2, s)), sp)),
+             mul(4, mul(sp, add(add(self.n, 2 * eta), self.eta_decs))),
+             mul(4, mul(s, self.eta_decs)),
+             mul(sp, self.lambda.tape_len()),
+diff --git a/prototype/smallwood/src/proof.rs b/prototype/smallwood/src/proof.rs
+index 39f9386..ddbaa15 100644
+--- a/prototype/smallwood/src/proof.rs
++++ b/prototype/smallwood/src/proof.rs
+@@ -1,7 +1,7 @@
+ //! Proof byte layout (spec 5.1): serializer and checked parser. No lengths are stored in the proof.
+ use crate::field::{Ext, F, de_f, de_k, ser_f, ser_k};
+-use crate::params::{ELL, Params};
+-use crate::sumcheck::TraceMsgs;
++use crate::params::{Params, chain};
++use crate::sumcheck::Msgs;
+ 
+ #[derive(Debug, PartialEq, Eq)]
+ pub enum Reject {
+@@ -16,7 +16,7 @@ pub enum Reject {
+ pub struct Fixed<K: Ext> {
+     pub root: Vec<u8>,
+     pub h_r: Vec<u8>,
+-    pub msgs: TraceMsgs<K>,
++    pub msgs: Msgs<K>,
+     pub q: Vec<K>,
+     /// [j in E][i < n_tot]
+     pub rows_at_e: Vec<Vec<F>>,
+@@ -28,7 +28,7 @@ pub struct Fixed<K: Ext> {
+ }
+ 
+ /// The K elements of items 3 to 6, in order.
+-pub fn trace_elems<K: Ext>(m: &TraceMsgs<K>) -> impl Iterator<Item = &K> {
++pub fn trace_elems<K: Ext>(m: &Msgs<K>) -> impl Iterator<Item = &K> {
+     m.rounds.iter().flatten().chain(&m.claims).chain(&m.q_lin).chain(std::iter::once(&m.v))
+ }
+ 
+@@ -75,8 +75,8 @@ impl<'a> Cur<'a> {
+     }
+ }
+ 
+-/// Parses items 1 to 11 for a validated parameter set; returns the rest (item 12).
+-pub(crate) fn parse_fixed<'a, K: Ext>(params: &Params, b: &'a [u8]) -> Result<(Fixed<K>, &'a [u8]), Reject> {
++/// Parses items 1 to 11 for a validated parameter set, row degree d and ell rounds; returns the rest (item 12).
++pub(crate) fn parse_fixed<'a, K: Ext>(params: &Params, d: usize, ell: usize, b: &'a [u8]) -> Result<(Fixed<K>, &'a [u8]), Reject> {
+     if b.len() < params.fixed_len() {
+         return Err(Reject::Length);
+     }
+@@ -84,14 +84,12 @@ pub(crate) fn parse_fixed<'a, K: Ext>(params: &Params, b: &'a [u8]) -> Result<(F
+     let mut c = Cur(b);
+     let root = c.bytes(l.digest_len())?;
+     let h_r = c.bytes(l.digest_len())?;
+-    let mut rounds = [[K::ZERO; 4]; ELL];
+-    for r in rounds.iter_mut() {
+-        *r = [c.k()?, c.k()?, c.k()?, c.k()?];
+-    }
+-    let claims = [c.k()?, c.k()?, c.k()?, c.k()?, c.k()?, c.k()?];
+-    let q_lin = [c.k()?, c.k()?, c.k()?];
++    let steps = chain(d).len();
++    let rounds = (0..ell).map(|_| c.ks(d + 1)).collect::<Result<_, _>>()?;
++    let claims = c.ks(steps + 4)?;
++    let q_lin = c.ks(steps + 1)?;
+     let v = c.k()?;
+-    let msgs = TraceMsgs { rounds, claims, q_lin, v };
++    let msgs = Msgs { rounds, claims, q_lin, v };
+     let q = c.ks(2 * params.s + params.s_prime)?;
+     let rows_at_e = c.table(params.s_prime, params.n_tot())?;
+     let md_at_e = c.table(params.s_prime, params.eta_decs)?;
+diff --git a/prototype/smallwood/src/prover.rs b/prototype/smallwood/src/prover.rs
+index eeddf83..2d98f1b 100644
+--- a/prototype/smallwood/src/prover.rs
++++ b/prototype/smallwood/src/prover.rs
+@@ -1,10 +1,10 @@
+ //! The prover of spec 3.9.
+-use crate::encoding::{build_w, row_vectors};
++use crate::encoding::{Stmt, build_w};
+ use crate::field::{Ext, F, K4, K5, rand_f};
+ use crate::lcs::{Constraint, LcsProver};
+-use crate::params::{Lambda, M_LCS, OMEGA, Params, TAU_PRIME};
++use crate::params::{Lambda, OMEGA, Params, TAU_PRIME};
+ use crate::proof::{Fixed, ser_ks, serialize};
+-use crate::sumcheck::{TraceMsgs, ip_constraints, ip_prove};
++use crate::sumcheck::{Msgs, ip_constraints_g, ip_prove_d};
+ use crate::transcript::{Transcript, label};
+ use rand::{CryptoRng, Rng};
+ use sidecar::tx;
+@@ -13,6 +13,8 @@ use sidecar::tx;
+ pub enum ProveError {
+     InvalidWitness(tx::Violation),
+     BadParams,
++    /// A row or direct constraint of a non-D1 statement fails.
++    Unsatisfied,
+ }
+ 
+ /// The state after spec 3.9 step 10 (gammas derived, Q not yet computed).
+@@ -25,17 +27,17 @@ pub(crate) struct Stage<K: Ext> {
+     pub(crate) constraints: Vec<Constraint<K>>,
+     pub(crate) root: Vec<u8>,
+     pub(crate) h_r: Vec<u8>,
+-    pub(crate) msgs: TraceMsgs<K>,
++    pub(crate) msgs: Msgs<K>,
+ }
+ 
+ /// Spec 3.9 steps 1 to 10, from the witness vector `w`. Nothing is checked here.
+-fn commit_stage<K: Ext, R: Rng + CryptoRng>(params: &Params, public: &tx::Public, w: &[F], rng: &mut R) -> Stage<K> {
+-    let t: Vec<K> = (0..TAU_PRIME)
++fn commit_stage<K: Ext, R: Rng + CryptoRng>(params: &Params, stmt: &Stmt, w: &[F], rng: &mut R) -> Stage<K> {
++    let t: Vec<K> = (0..stmt.tau_prime())
+         .map(|_| K::from_coords(&(0..K::ETA).map(|_| rand_f(rng)).collect::<Vec<F>>()))
+         .collect();
+     let mut u = w.to_vec();
+     t.iter().for_each(|x| u.extend_from_slice(x.coords()));
+-    let mut tr = Transcript::init(params, public);
++    let mut tr = Transcript::init_stmt(params, stmt);
+     let mut lcs = LcsProver::<K>::commit(params, &u, rng);
+     let root = lcs.decs().root().to_vec();
+     tr.absorb(label::ROOT, &root);
+@@ -44,11 +46,11 @@ fn commit_stage<K: Ext, R: Rng + CryptoRng>(params: &Params, public: &tx::Public
+     let h_r = lcs.decs().h_r(&gamma);
+     tr.absorb(label::HR, &h_r);
+     let mut replay = tr.clone();
+-    let msgs = ip_prove::<K>(&mut tr, &row_vectors(w), &t);
+-    let constraints = ip_constraints(&mut replay, &msgs, public);
++    let msgs = ip_prove_d::<K>(&mut tr, stmt.d, &stmt.rows(w), &t);
++    let constraints = ip_constraints_g(&mut replay, &msgs, stmt);
+     debug_assert!(tr == replay, "prover and verifier transcripts differ");
+     let mut st = tr.chal(label::LCS_GAMMA);
+-    let gammas: Vec<K> = (0..M_LCS).map(|_| st.k()).collect();
++    let gammas: Vec<K> = (0..stmt.m_lcs()).map(|_| st.k()).collect();
+     Stage { params: params.clone(), lcs, tr, gammas, constraints, root, h_r, msgs }
+ }
+ 
+@@ -74,16 +76,16 @@ pub(crate) fn finish_stage<K: Ext>(c: &Stage<K>, q_coeffs: &[K]) -> (Vec<u8>, Ve
+     (serialize(&fixed, &o.decs.siblings), e)
+ }
+ 
+-fn prove_k<K: Ext, R: Rng + CryptoRng>(params: &Params, public: &tx::Public, w: &[F], rng: &mut R) -> Vec<u8> {
+-    let c = commit_stage::<K, R>(params, public, w, rng);
++fn prove_k<K: Ext, R: Rng + CryptoRng>(params: &Params, stmt: &Stmt, w: &[F], rng: &mut R) -> Vec<u8> {
++    let c = commit_stage::<K, R>(params, stmt, w, rng);
+     let q = c.lcs.q(&c.gammas, &c.constraints);
+     finish_stage(&c, &q).0
+ }
+ 
+-fn prove_w<R: Rng + CryptoRng>(params: &Params, public: &tx::Public, w: &[F], rng: &mut R) -> Vec<u8> {
++fn prove_w<R: Rng + CryptoRng>(params: &Params, stmt: &Stmt, w: &[F], rng: &mut R) -> Vec<u8> {
+     match params.lambda {
+-        Lambda::L128 => prove_k::<K5, R>(params, public, w, rng),
+-        Lambda::L100 => prove_k::<K4, R>(params, public, w, rng),
++        Lambda::L128 => prove_k::<K5, R>(params, stmt, w, rng),
++        Lambda::L100 => prove_k::<K4, R>(params, stmt, w, rng),
+     }
+ }
+ 
+@@ -94,11 +96,35 @@ pub fn prove<R: Rng + CryptoRng>(
+     witness: &tx::Witness,
+     rng: &mut R,
+ ) -> Result<Vec<u8>, ProveError> {
+-    if params.validate().is_err() || params.vec_len != OMEGA + TAU_PRIME * params.lambda.eta() {
++    if params.validate().is_err()
++        || params.tau_prime != TAU_PRIME
++        || params.vec_len != OMEGA + TAU_PRIME * params.lambda.eta()
++    {
+         return Err(ProveError::BadParams);
+     }
+     tx::check(public, witness).map_err(ProveError::InvalidWitness)?;
+-    Ok(prove_w(params, public, &build_w(public, witness), rng))
++    Ok(prove_w(params, &Stmt::tx(public), &build_w(public, witness), rng))
++}
++
++/// `prove` for any statement, from its witness vector w (omega words); refuses a w that fails a constraint.
++pub fn prove_stmt<R: Rng + CryptoRng>(params: &Params, stmt: &Stmt, w: &[F], rng: &mut R) -> Result<Vec<u8>, ProveError> {
++    if params.validate().is_err()
++        || params.tau_prime != stmt.tau_prime()
++        || params.vec_len != stmt.omega + stmt.tau_prime() * params.lambda.eta()
++        || w.len() != stmt.omega
++    {
++        return Err(ProveError::BadParams);
++    }
++    if stmt.first_failing(w).is_some() {
++        return Err(ProveError::Unsatisfied);
++    }
++    Ok(prove_w(params, stmt, w, rng))
++}
++
++/// `prove_stmt` without the constraint check. Test instrument: it proves false statements.
++#[cfg(feature = "test-instruments")]
++pub fn prove_stmt_unchecked_for_tests<R: Rng + CryptoRng>(params: &Params, stmt: &Stmt, w: &[F], rng: &mut R) -> Vec<u8> {
++    prove_w(params, stmt, w, rng)
+ }
+ 
+ /// The honest procedure on a witness that `tx::check` may reject. Test instrument: it proves false statements.
+@@ -109,13 +135,13 @@ pub fn prove_unchecked_for_tests<R: Rng + CryptoRng>(
+     witness: &tx::Witness,
+     rng: &mut R,
+ ) -> Vec<u8> {
+-    prove_w(params, public, &build_w(public, witness), rng)
++    prove_w(params, &Stmt::tx(public), &build_w(public, witness), rng)
+ }
+ 
+ /// The honest procedure on a given witness vector w (omega words). Test instrument: it proves false statements.
+ #[cfg(feature = "test-instruments")]
+ pub fn prove_w_for_tests<R: Rng + CryptoRng>(params: &Params, public: &tx::Public, w: &[F], rng: &mut R) -> Vec<u8> {
+-    prove_w(params, public, w, rng)
++    prove_w(params, &Stmt::tx(public), w, rng)
+ }
+ 
+ /// Test instrument: a commitment that can be finished more than once.
+@@ -134,7 +160,7 @@ pub fn prove_until_q<K: Ext, R: Rng + CryptoRng>(
+     if !skip_check {
+         tx::check(public, witness).expect("witness fails tx::check");
+     }
+-    Committed(commit_stage(params, public, &build_w(public, witness), rng))
++    Committed(commit_stage(params, &Stmt::tx(public), &build_w(public, witness), rng))
+ }
+ 
+ /// Test instrument: spec 3.9 steps 11 and 12 from a given Q. Returns the proof and E.
+diff --git a/prototype/smallwood/src/sumcheck.rs b/prototype/smallwood/src/sumcheck.rs
+index e1e0b73..7df2fa0 100644
+--- a/prototype/smallwood/src/sumcheck.rs
++++ b/prototype/smallwood/src/sumcheck.rs
+@@ -1,8 +1,9 @@
+-//! Masked sum-check, S-box protocol and linearization (spec 3.6 to 3.8).
+-use crate::encoding::{direct_constraints, encoding};
++//! Masked sum-check, S-box protocol and linearization (spec 3.6 to 3.8), at row degree d = 3 (D1)
++//! or d = 7 (DEGREE7.md 1.2, 1.3).
++use crate::encoding::Stmt;
+ use crate::field::{Ext, F, lagrange_at, ser_k};
+ use crate::lcs::Constraint;
+-use crate::params::{ELL, OMEGA, TAU_PRIME};
++use crate::params::{ELL, TAU_PRIME, chain, tau_prime_for};
+ use crate::poly::interpolate;
+ use crate::transcript::{Transcript, label};
+ use p3_field::PrimeCharacteristicRing;
+@@ -20,28 +21,57 @@ pub struct TraceMsgs<K: Ext> {
+     pub v: K,
+ }
+ 
+-/// Affine form in t: constant + one K coefficient per trace element.
++/// The tau' sent elements at row degree d (DEGREE7.md 1.2): ell rounds of d + 1 values; claims m_S,
++/// m_A, m_B, m_E, the L(d) - 1 chain intermediates, m_pq; m_mult = L(d) + 1 values of q'; v.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct Msgs<K: Ext> {
++    pub rounds: Vec<Vec<K>>,
++    pub claims: Vec<K>,
++    pub q_lin: Vec<K>,
++    pub v: K,
++}
++
++impl<K: Ext> From<&TraceMsgs<K>> for Msgs<K> {
++    fn from(m: &TraceMsgs<K>) -> Self {
++        Msgs { rounds: m.rounds.iter().map(|r| r.to_vec()).collect(), claims: m.claims.to_vec(), q_lin: m.q_lin.to_vec(), v: m.v }
++    }
++}
++
++/// Panics unless the shape is D1's.
++impl<K: Ext> From<Msgs<K>> for TraceMsgs<K> {
++    fn from(m: Msgs<K>) -> Self {
++        let shape = "not D1's shape";
++        TraceMsgs {
++            rounds: std::array::from_fn(|i| m.rounds[i].clone().try_into().expect(shape)),
++            claims: m.claims.try_into().expect(shape),
++            q_lin: m.q_lin.try_into().expect(shape),
++            v: m.v,
++        }
++    }
++}
++
++/// Affine form in t: constant + one K coefficient per trace element (missing entries are zero).
+ #[derive(Clone)]
+ struct Aff<K: Ext> {
+     c: K,
+-    t: [K; TAU_PRIME],
++    t: Vec<K>,
+ }
+ 
+ impl<K: Ext> Aff<K> {
+     fn cst(c: K) -> Self {
+-        Aff { c, t: [K::ZERO; TAU_PRIME] }
++        Aff { c, t: Vec::new() }
+     }
+     /// The element t_k.
+     fn var(k: usize) -> Self {
+-        let mut a = Self::cst(K::ZERO);
+-        a.t[k] = K::ONE;
+-        a
++        let mut t = vec![K::ZERO; k + 1];
++        t[k] = K::ONE;
++        Aff { c: K::ZERO, t }
+     }
+     fn scale(&self, s: K) -> Self {
+-        Aff { c: self.c * s, t: self.t.map(|x| x * s) }
++        Aff { c: self.c * s, t: self.t.iter().map(|&x| x * s).collect() }
+     }
+     /// Coefficients of the constraint on the coordinates of t (spec 3.8).
+-    fn coords(&self) -> Vec<(usize, K)> {
++    fn coords(&self, omega: usize) -> Vec<(usize, K)> {
+         let mut out = Vec::new();
+         for (k, psi) in self.t.iter().enumerate() {
+             for a in 0..K::ETA {
+@@ -49,25 +79,30 @@ impl<K: Ext> Aff<K> {
+                 unit[a] = F::ONE;
+                 let c = *psi * K::from_coords(&unit);
+                 if c != K::ZERO {
+-                    out.push((OMEGA + k * K::ETA + a, c));
++                    out.push((omega + k * K::ETA + a, c));
+                 }
+             }
+         }
+         out
+     }
++    fn zip(self, o: Self, f: impl Fn(K, K) -> K) -> Self {
++        let n = self.t.len().max(o.t.len());
++        let at = |v: &Vec<K>, i: usize| v.get(i).copied().unwrap_or(K::ZERO);
++        Aff { c: f(self.c, o.c), t: (0..n).map(|i| f(at(&self.t, i), at(&o.t, i))).collect() }
++    }
+ }
+ 
+ impl<K: Ext> Add for Aff<K> {
+     type Output = Self;
+     fn add(self, o: Self) -> Self {
+-        Aff { c: self.c + o.c, t: std::array::from_fn(|i| self.t[i] + o.t[i]) }
++        self.zip(o, |a, b| a + b)
+     }
+ }
+ 
+ impl<K: Ext> Sub for Aff<K> {
+     type Output = Self;
+     fn sub(self, o: Self) -> Self {
+-        Aff { c: self.c - o.c, t: std::array::from_fn(|i| self.t[i] - o.t[i]) }
++        self.zip(o, |a, b| a - b)
+     }
+ }
+ 
+@@ -101,53 +136,94 @@ fn horner<K: Ext>(c: &[K], x: K) -> K {
+     c.iter().rev().fold(K::ZERO, |a, &ci| a * x + ci)
+ }
+ 
+-fn derive_gamma<K: Ext>(tr: &Transcript) -> Vec<K> {
++fn derive_gamma<K: Ext>(tr: &Transcript, ell: usize) -> Vec<K> {
+     let mut s = tr.chal(label::ZC);
+-    (0..ELL).map(|_| s.k()).collect()
++    (0..ell).map(|_| s.k()).collect()
++}
++
++fn pow_d<K: Ext>(x: K, d: usize) -> K {
++    let x3 = x * x * x;
++    if d == 3 { x3 } else { x3 * x3 * x }
+ }
+ 
+-/// Prover side of spec 3.9 steps 5 to 9.
++/// prod_{j=1..m} (X - j), lowest degree first.
++fn z_poly(m: usize) -> Vec<F> {
++    let mut z = vec![F::ONE];
++    for j in 1..=m as u32 {
++        let mut n = vec![F::ZERO; z.len() + 1];
++        for (i, &c) in z.iter().enumerate() {
++            n[i + 1] += c;
++            n[i] -= c * F::from_u32(j);
++        }
++        z = n;
++    }
++    z
++}
++
++/// Prover side of spec 3.9 steps 5 to 9 for D1 (d = 3).
+ pub fn ip_prove<K: Ext>(tr: &mut Transcript, rows: &[Vec<F>; 4], t: &[K]) -> TraceMsgs<K> {
+     assert_eq!(t.len(), TAU_PRIME);
+-    let gamma = derive_gamma::<K>(tr);
++    ip_prove_d(tr, 3, rows, t).into()
++}
++
++/// Prover side of spec 3.9 steps 5 to 9 at row degree d; rows: 2^ell values of each matrix.
++pub fn ip_prove_d<K: Ext>(tr: &mut Transcript, d: usize, rows: &[Vec<F>; 4], t: &[K]) -> Msgs<K> {
++    let ell = rows[0].len().trailing_zeros() as usize;
++    let steps = chain(d);
++    let (l, m) = (steps.len(), steps.len() + 1);
++    assert_eq!(t.len(), tau_prime_for(d, ell));
++    let gamma = derive_gamma::<K>(tr, ell);
+     let mut tab: Vec<Vec<K>> = rows.iter().map(|v| v.iter().map(|&x| K::from(x)).collect()).collect();
+     tab.push(eq_table(&gamma));
+-    let xs5: Vec<F> = (0..5).map(F::from_u32).collect();
+-    let (mut rounds, mut r, mut chat) = ([[K::ZERO; 4]; ELL], Vec::new(), K::ZERO);
+-    for i in 0..ELL {
++    let xs: Vec<F> = (0..=d as u32 + 1).map(F::from_u32).collect();
++    let (mut rounds, mut r, mut chat) = (Vec::with_capacity(ell), Vec::new(), K::ZERO);
++    for i in 0..ell {
+         let half = tab[0].len() / 2;
+-        let mut gv = [K::ZERO; 4];
++        let mut gv = vec![K::ZERO; d + 1];
+         for (jx, g) in gv.iter_mut().enumerate() {
+             let x = K::from_u32(jx as u32 + 1);
+             for p in 0..half {
+                 let u: Vec<K> = tab.iter().map(|b| b[2 * p] + x * (b[2 * p + 1] - b[2 * p])).collect();
+-                *g += u[4] * (u[0] * u[0] * u[0] + u[1] * u[2] - u[3]);
++                *g += u[4] * (pow_d(u[0], d) + u[1] * u[2] - u[3]);
+             }
+         }
+-        let m: [K; 4] = std::array::from_fn(|j| gv[j] + t[4 * i + j]);
+-        absorb_ks(tr, label::SC, &m);
+-        rounds[i] = m;
++        let mv: Vec<K> = (0..=d).map(|j| gv[j] + t[(d + 1) * i + j]).collect();
++        absorb_ks(tr, label::SC, &mv);
++        rounds.push(mv);
+         let ri: K = tr.chal(label::SC_R).k();
+         r.push(ri);
+-        let lam = lagrange_at(&xs5, ri);
+-        chat = lam[0] * (chat - gv[0]) + (1..5).fold(K::ZERO, |a, j| a + lam[j] * gv[j - 1]);
++        let lam = lagrange_at(&xs, ri);
++        chat = lam[0] * (chat - gv[0]) + (1..=d + 1).fold(K::ZERO, |a, j| a + lam[j] * gv[j - 1]);
+         for b in tab.iter_mut() {
+             *b = (0..half).map(|p| b[2 * p] + ri * (b[2 * p + 1] - b[2 * p])).collect();
+         }
+     }
+     let [vs, va, vb, ve] = [0, 1, 2, 3].map(|k| tab[k][0]);
+-    let (sq, pq) = (vs * vs, va * vb);
+-    let claims = [vs + t[56], va + t[57], vb + t[58], ve + t[59], sq + t[60], pq + t[61]];
++    // powers of vs along the chain; the last step is the final check
++    let mut pw = vec![K::ZERO; d + 1];
++    pw[1] = vs;
++    for &(a, b) in &steps[..l - 1] {
++        pw[a + b] = pw[a] * pw[b];
++    }
++    let pq = va * vb;
++    let mut vals = vec![vs, va, vb, ve];
++    vals.extend(steps[..l - 1].iter().map(|&(a, b)| pw[a + b]));
++    vals.push(pq);
++    let c0 = (d + 1) * ell;
++    let claims: Vec<K> = vals.iter().enumerate().map(|(k, &x)| x + t[c0 + k]).collect();
+     absorb_ks(tr, label::CLAIMS, &claims);
+     let eps = eq_point(&gamma, &r);
+-    let psi1 = [vs, va, eps * sq];
+-    let psi2 = [vs, vb, vs];
+-    let psi3 = [sq, pq, chat - eps * pq + eps * ve];
+-    let p1 = interpolate(&nodes(4), &[psi1[0], psi1[1], psi1[2], t[65]]);
+-    let p2 = interpolate(&nodes(3), &psi2);
+-    let p3 = interpolate(&nodes(3), &psi3);
+-    // n = p1 * p2 - p3, divided by X^3 - 6X^2 + 11X - 6
+-    let mut n = vec![K::ZERO; 6];
++    let (fa, fb) = steps[l - 1];
++    let mut psi1: Vec<K> = steps[..l - 1].iter().map(|&(a, _)| pw[a]).chain([va, eps * pw[fa]]).collect();
++    let psi2: Vec<K> = steps[..l - 1].iter().map(|&(_, b)| pw[b]).chain([vb, pw[fb]]).collect();
++    let psi3: Vec<K> =
++        steps[..l - 1].iter().map(|&(a, b)| pw[a + b]).chain([pq, chat - eps * pq + eps * ve]).collect();
++    psi1.push(t[t.len() - 1]);
++    let p1 = interpolate(&nodes(m as u32 + 1), &psi1);
++    let p2 = interpolate(&nodes(m as u32), &psi2);
++    let p3 = interpolate(&nodes(m as u32), &psi3);
++    // n = p1 * p2 - p3, divided by prod_{j=1..m} (X - j)
++    let mut n = vec![K::ZERO; 2 * m];
+     for (a, &x) in p1.iter().enumerate() {
+         for (b, &y) in p2.iter().enumerate() {
+             n[a + b] += x * y;
+@@ -156,68 +232,93 @@ pub fn ip_prove<K: Ext>(tr: &mut Transcript, rows: &[Vec<F>; 4], t: &[K]) -> Tra
+     for (a, &x) in p3.iter().enumerate() {
+         n[a] -= x;
+     }
+-    let mut q = [K::ZERO; 3];
+-    for d in (3..6).rev() {
+-        let c = n[d];
+-        q[d - 3] = c;
+-        n[d - 1] += K::from_u32(6) * c;
+-        n[d - 2] -= K::from_u32(11) * c;
+-        n[d - 3] += K::from_u32(6) * c;
++    let z = z_poly(m);
++    let mut q = vec![K::ZERO; m];
++    for dd in (m..2 * m).rev() {
++        let c = n[dd];
++        q[dd - m] = c;
++        for (k, &zk) in z[..m].iter().enumerate() {
++            n[dd - m + k] -= c * zk;
++        }
+     }
+-    let q_lin: [K; 3] = std::array::from_fn(|j| horner(&q, K::from_u32(j as u32 + 1)) + t[62 + j]);
++    let q0 = c0 + claims.len();
++    let q_lin: Vec<K> = (0..m).map(|j| horner(&q, K::from_u32(j as u32 + 1)) + t[q0 + j]).collect();
+     absorb_ks(tr, label::LIN_Q, &q_lin);
+-    let r_lin: K = tr.chal(label::LIN_R).k_not_123();
++    let r_lin: K = tr.chal(label::LIN_R).k_not_upto(m);
+     let v = horner(&p1, r_lin);
+     absorb_ks(tr, label::LIN_V, &[v]);
+-    TraceMsgs { rounds, claims, q_lin, v }
++    Msgs { rounds, claims, q_lin, v }
+ }
+ 
+-/// Verifier side of spec 3.9 steps 3 to 5 (and the prover's own constraint set).
++/// Verifier side of spec 3.9 steps 3 to 5 for D1 (and the prover's own constraint set).
+ pub fn ip_constraints<K: Ext>(tr: &mut Transcript, msgs: &TraceMsgs<K>, public: &Public) -> Vec<Constraint<K>> {
+-    let gamma = derive_gamma::<K>(tr);
+-    let xs5: Vec<F> = (0..5).map(F::from_u32).collect();
++    ip_constraints_g(tr, &msgs.into(), &Stmt::tx(public))
++}
++
++/// Verifier side of spec 3.9 steps 3 to 5 for any statement; `msgs` must have the statement's shape.
++pub fn ip_constraints_g<K: Ext>(tr: &mut Transcript, msgs: &Msgs<K>, stmt: &Stmt) -> Vec<Constraint<K>> {
++    let (d, ell, omega) = (stmt.d, stmt.ell, stmt.omega);
++    let steps = chain(d);
++    let (l, m) = (steps.len(), steps.len() + 1);
++    let gamma = derive_gamma::<K>(tr, ell);
++    let xs: Vec<F> = (0..=d as u32 + 1).map(F::from_u32).collect();
+     let (mut r, mut chat) = (Vec::new(), Aff::cst(K::ZERO));
+-    for (i, m) in msgs.rounds.iter().enumerate() {
+-        absorb_ks(tr, label::SC, m);
++    for (i, mv) in msgs.rounds.iter().enumerate() {
++        absorb_ks(tr, label::SC, mv);
+         let ri: K = tr.chal(label::SC_R).k();
+         r.push(ri);
+         let mut g: Vec<Aff<K>> = vec![Aff::cst(K::ZERO)];
+-        g.extend((0..4).map(|j| Aff::cst(m[j]) - Aff::var(4 * i + j)));
++        g.extend((0..=d).map(|j| Aff::cst(mv[j]) - Aff::var((d + 1) * i + j)));
+         g[0] = chat.clone() - g[1].clone();
+-        let lam = lagrange_at(&xs5, ri);
++        let lam = lagrange_at(&xs, ri);
+         chat = g.iter().zip(&lam).fold(Aff::cst(K::ZERO), |a, (gj, &l)| a + gj.scale(l));
+     }
+     absorb_ks(tr, label::CLAIMS, &msgs.claims);
+     absorb_ks(tr, label::LIN_Q, &msgs.q_lin);
+-    let r_lin: K = tr.chal(label::LIN_R).k_not_123();
++    let r_lin: K = tr.chal(label::LIN_R).k_not_upto(m);
+     absorb_ks(tr, label::LIN_V, &[msgs.v]);
+ 
+     let eps = eq_point(&gamma, &r);
+     let c = &msgs.claims;
+-    let hat = |m: K, k: usize| Aff::cst(m) - Aff::var(k);
+-    let (s, a, b, e, sq, pq) =
+-        (hat(c[0], 56), hat(c[1], 57), hat(c[2], 58), hat(c[3], 59), hat(c[4], 60), hat(c[5], 61));
+-    let psi1 = [s.clone(), a, sq.scale(eps)];
+-    let psi2 = [s.clone(), b, s];
+-    let psi3 = [sq, pq.clone(), chat - pq.scale(eps) + e.scale(eps)];
+-    let lam = lagrange_at(&nodes(4), r_lin);
+-    let lam3 = lagrange_at(&nodes(3), r_lin);
++    let c0 = (d + 1) * ell;
++    let hat = |k: usize| Aff::cst(c[k]) - Aff::var(c0 + k);
++    let (s, a, b, e, pq) = (hat(0), hat(1), hat(2), hat(3), hat(l + 3));
++    let mut pw: Vec<Option<Aff<K>>> = vec![None; d + 1];
++    pw[1] = Some(s);
++    for (k, &(x, y)) in steps[..l - 1].iter().enumerate() {
++        pw[x + y] = Some(hat(4 + k));
++    }
++    let p = |k: usize| pw[k].clone().expect("chain");
++    let (mut psi1, mut psi2, mut psi3) = (Vec::new(), Vec::new(), Vec::new());
++    for &(x, y) in &steps[..l - 1] {
++        psi1.push(p(x));
++        psi2.push(p(y));
++        psi3.push(p(x + y));
++    }
++    let (fx, fy) = steps[l - 1];
++    psi1.extend([a, p(fx).scale(eps)]);
++    psi2.extend([b, p(fy)]);
++    psi3.extend([pq.clone(), chat - pq.scale(eps) + e.scale(eps)]);
++    let lam = lagrange_at(&nodes(m as u32 + 1), r_lin);
++    let lamm = lagrange_at(&nodes(m as u32), r_lin);
+     let lin = |ls: &[K], ps: &[Aff<K>]| ls.iter().zip(ps).fold(Aff::cst(K::ZERO), |a, (&l, p)| a + p.scale(l));
+-    let big1 = lin(&lam, &psi1) + Aff::var(65).scale(lam[3]);
+-    let big2 = lin(&lam3, &psi2);
+-    let big3 = lin(&lam3, &psi3);
+-    let q4: Vec<Aff<K>> = (0..3).map(|j| Aff::cst(msgs.q_lin[j]) - Aff::var(62 + j)).collect();
+-    let big4 = lin(&lam3, &q4);
+-    let z = (1..=3).fold(K::ONE, |a, i| a * (r_lin - K::from_u32(i)));
++    let tau = tau_prime_for(d, ell);
++    let big1 = lin(&lam, &psi1) + Aff::var(tau - 1).scale(lam[m]);
++    let big2 = lin(&lamm, &psi2);
++    let big3 = lin(&lamm, &psi3);
++    let q0 = c0 + l + 4;
++    let qa: Vec<Aff<K>> = (0..m).map(|j| Aff::cst(msgs.q_lin[j]) - Aff::var(q0 + j)).collect();
++    let big4 = lin(&lamm, &qa);
++    let z = (1..=m as u32).fold(K::ONE, |a, i| a * (r_lin - K::from_u32(i)));
+     let l2 = big2.scale(msgs.v) - big3 - big4.scale(z);
+ 
+     // E1..E4
+-    let enc = encoding();
++    let enc = stmt.enc;
+     let eq = eq_table(&r);
+-    let mut out = Vec::with_capacity(58);
+-    let evals = [(&enc.a_s, 56, c[0]), (&enc.a_q, 57, c[1]), (&enc.b_q, 58, c[2]), (&enc.e_m, 59, c[3])];
++    let mut out = Vec::with_capacity(stmt.m_lcs());
++    let evals = [(&enc.a_s, c0, c[0]), (&enc.a_q, c0 + 1, c[1]), (&enc.b_q, c0 + 2, c[2]), (&enc.e_m, c0 + 3, c[3])];
+     for (rows, k, m) in evals {
+-        let mut alpha = vec![K::ZERO; OMEGA];
++        let mut alpha = vec![K::ZERO; omega];
+         let mut kappa = K::ZERO;
+         for (x, row) in rows.iter().enumerate() {
+             kappa += eq[x] * K::from(row.c);
+@@ -227,13 +328,13 @@ pub fn ip_constraints<K: Ext>(tr: &mut Transcript, msgs: &TraceMsgs<K>, public:
+         }
+         let mut coeffs: Vec<(usize, K)> =
+             alpha.into_iter().enumerate().filter(|(_, x)| *x != K::ZERO).collect();
+-        coeffs.extend(Aff::var(k).coords());
++        coeffs.extend(Aff::var(k).coords(omega));
+         out.push(Constraint { coeffs, rhs: m - kappa });
+     }
+     for (form, rhs) in [(big1, msgs.v), (l2, K::ZERO)] {
+-        out.push(Constraint { coeffs: form.coords(), rhs: rhs - form.c });
++        out.push(Constraint { coeffs: form.coords(omega), rhs: rhs - form.c });
+     }
+-    for d in direct_constraints(public) {
++    for d in &stmt.direct {
+         let coeffs = d.terms.iter().map(|&(i, c)| (i as usize, K::from(c))).collect();
+         out.push(Constraint { coeffs, rhs: K::from(d.rhs) });
+     }
+diff --git a/prototype/smallwood/src/synth.rs b/prototype/smallwood/src/synth.rs
+new file mode 100644
+index 0000000..b1a8032
+--- /dev/null
++++ b/prototype/smallwood/src/synth.rs
+@@ -0,0 +1,59 @@
++//! Synthetic statement for the degree-7 job: k independent S-boxes y = x^7 over KoalaBear, no public
++//! words and no direct constraints. d = 3: rows c = x^3, s = c*c, y = s*x per S-box, witness (x, c, s, y).
++//! d = 7: one row y = x^7 per S-box, witness (x, y).
++use crate::encoding::{Affine, Encoding, Stmt};
++use crate::field::F;
++use p3_field::PrimeCharacteristicRing;
++
++fn var(i: usize) -> Affine {
++    Affine { terms: vec![(i as u32, F::ONE)], c: F::ZERO }
++}
++
++/// (rows, witness words) per S-box.
++pub fn per_sbox(d: usize) -> (usize, usize) {
++    match d {
++        3 => (3, 4),
++        7 => (1, 2),
++        _ => panic!("constraint degree must be 3 or 7"),
++    }
++}
++
++/// The rows, padded with zero rows to a power of two.
++pub fn encoding(d: usize, k: usize) -> Encoding {
++    let n = (k * per_sbox(d).0).next_power_of_two();
++    let z = vec![Affine::default(); n];
++    let (mut a_s, mut a_q, mut b_q, mut e_m) = (z.clone(), z.clone(), z.clone(), z);
++    for i in 0..k {
++        if d == 3 {
++            let (x, c, s, y) = (4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3);
++            (a_s[3 * i], e_m[3 * i]) = (var(x), var(c));
++            (a_q[3 * i + 1], b_q[3 * i + 1], e_m[3 * i + 1]) = (var(c), var(c), var(s));
++            (a_q[3 * i + 2], b_q[3 * i + 2], e_m[3 * i + 2]) = (var(s), var(x), var(y));
++        } else {
++            (a_s[i], e_m[i]) = (var(2 * i), var(2 * i + 1));
++        }
++    }
++    Encoding { a_s, a_q, b_q, e_m, direct: vec![] }
++}
++
++pub fn stmt(d: usize, k: usize, enc: &Encoding) -> Stmt<'_> {
++    Stmt {
++        d,
++        ell: enc.a_s.len().trailing_zeros() as usize,
++        omega: k * per_sbox(d).1,
++        enc,
++        direct: vec![],
++        public_words: vec![],
++        equal_markers: false,
++    }
++}
++
++/// The witness for inputs xs.
++pub fn witness(d: usize, xs: &[F]) -> Vec<F> {
++    xs.iter()
++        .flat_map(|&x| {
++            let c = x * x * x;
++            if d == 3 { vec![x, c, c * c, c * c * x] } else { vec![x, c * c * x] }
++        })
++        .collect()
++}
+diff --git a/prototype/smallwood/src/transcript.rs b/prototype/smallwood/src/transcript.rs
+index 821576a..b6994fe 100644
+--- a/prototype/smallwood/src/transcript.rs
++++ b/prototype/smallwood/src/transcript.rs
+@@ -1,6 +1,7 @@
+ //! Fiat-Shamir transcript (spec 4).
+ use crate::field::{Ext, F, ser_f};
+-use crate::hash::{TAG_FS_ABSORB, TAG_FS_CHAL, TAG_FS_INIT, h, xof};
++use crate::encoding::Stmt;
++use crate::hash::{PFX, TAG_FS_ABSORB, TAG_FS_CHAL, TAG_FS_INIT, h_pfx, pfx_for, xof_pfx};
+ use crate::params::{ELL, Lambda, M_LCS, OMEGA, Params, TAU_PRIME};
+ use p3_field::{PrimeCharacteristicRing, PrimeField32};
+ use std::collections::BTreeSet;
+@@ -43,6 +44,8 @@ pub fn record_challenges<T>(f: impl FnOnce() -> T) -> (T, Vec<(u8, Vec<u8>)>) {
+ #[derive(Clone, PartialEq, Eq)]
+ pub struct Transcript {
+     lambda: Lambda,
++    /// PFX of spec 1.6, bumped at row degree 7
++    pfx: &'static [u8],
+     ts: Vec<u8>,
+ }
+ 
+@@ -59,6 +62,12 @@ impl Transcript {
+         )
+     }
+ 
++    /// Spec 4.1 for any statement; the prefix is bumped at row degree 7 (DEGREE7.md 1.2).
++    pub fn init_stmt(params: &Params, stmt: &Stmt) -> Transcript {
++        let counts = [stmt.omega, stmt.ell, stmt.tau_prime(), stmt.m_lcs()].map(|x| x as u32);
++        Self::init_raw_pfx(pfx_for(stmt.d), params, &stmt.public_words, counts)
++    }
++
+     pub fn init_raw(
+         params: &Params,
+         public_words: &[F],
+@@ -67,6 +76,11 @@ impl Transcript {
+         tau_prime: u32,
+         m_lcs: u32,
+     ) -> Transcript {
++        Self::init_raw_pfx(PFX, params, public_words, [omega, ell, tau_prime, m_lcs])
++    }
++
++    fn init_raw_pfx(pfx: &'static [u8], params: &Params, public_words: &[F], c: [u32; 4]) -> Transcript {
++        let [omega, ell, tau_prime, m_lcs] = c;
+         let l = params.lambda;
+         let words = [
+             l.bits(),
+@@ -81,11 +95,11 @@ impl Transcript {
+             params.n as u32,
+             m_lcs,
+         ];
+-        Self::init_words(l, &words, public_words)
++        Self::init_words(pfx, l, &words, public_words)
+     }
+ 
+     /// The eleven INIT parameters of spec 4.1, in order, then the public words.
+-    fn init_words(l: Lambda, words: &[u32; 11], public_words: &[F]) -> Transcript {
++    fn init_words(pfx: &'static [u8], l: Lambda, words: &[u32; 11], public_words: &[F]) -> Transcript {
+         let mut d = Vec::new();
+         for v in words {
+             d.extend_from_slice(&v.to_le_bytes());
+@@ -93,18 +107,18 @@ impl Transcript {
+         for w in public_words {
+             ser_f(*w, &mut d);
+         }
+-        Transcript { lambda: l, ts: h(l, TAG_FS_INIT, &[&d]) }
++        Transcript { lambda: l, pfx, ts: h_pfx(pfx, l, TAG_FS_INIT, &[&d]) }
+     }
+ 
+     /// Test instrument: INIT from the eleven parameter words directly, to change them one at a time.
+     #[cfg(feature = "test-instruments")]
+     pub fn init_words_for_tests(l: Lambda, words: &[u32; 11], public_words: &[F]) -> Transcript {
+-        Self::init_words(l, words, public_words)
++        Self::init_words(PFX, l, words, public_words)
+     }
+ 
+     pub fn absorb(&mut self, label: u8, data: &[u8]) {
+         let len = (data.len() as u32).to_le_bytes();
+-        self.ts = h(self.lambda, TAG_FS_ABSORB, &[&self.ts, &[label], &len, data]);
++        self.ts = h_pfx(self.pfx, self.lambda, TAG_FS_ABSORB, &[&self.ts, &[label], &len, data]);
+     }
+ 
+     /// Does not change the state.
+@@ -113,11 +127,11 @@ impl Transcript {
+         LOG.with(|l| {
+             if let Some(v) = l.borrow_mut().as_mut() {
+                 let mut b = vec![0u8; 32];
+-                xof(self.lambda, TAG_FS_CHAL, &[&self.ts, &[label]]).read_exact(&mut b).expect("xof");
++                xof_pfx(self.pfx, self.lambda, TAG_FS_CHAL, &[&self.ts, &[label]]).read_exact(&mut b).expect("xof");
+                 v.push((label, b));
+             }
+         });
+-        Stream { r: Box::new(xof(self.lambda, TAG_FS_CHAL, &[&self.ts, &[label]])) }
++        Stream { r: Box::new(xof_pfx(self.pfx, self.lambda, TAG_FS_CHAL, &[&self.ts, &[label]])) }
+     }
+ }
+ 
+@@ -163,6 +177,16 @@ impl Stream {
+         }
+     }
+ 
++    /// r_lin at m_mult = m (DEGREE7.md 1.2): draw until the value is not the embedded 1..m.
++    pub fn k_not_upto<K: Ext>(&mut self, m: usize) -> K {
++        loop {
++            let x = self.k::<K>();
++            if !(1..=m as u32).any(|i| x == K::from_u32(i)) {
++                return x;
++            }
++        }
++    }
++
+     /// The set E, sorted: j = word AND (n_leaves - 1), until `count` distinct.
+     pub fn leaf_set(&mut self, n_leaves: usize, count: usize) -> Vec<usize> {
+         assert!(n_leaves.is_power_of_two() && count <= n_leaves);
+diff --git a/prototype/smallwood/src/verifier.rs b/prototype/smallwood/src/verifier.rs
+index 46795de..04ecd87 100644
+--- a/prototype/smallwood/src/verifier.rs
++++ b/prototype/smallwood/src/verifier.rs
+@@ -3,10 +3,11 @@ use crate::field::{Ext, F, K4, K5};
+ use crate::lcs::{LcsOpening, lcs_verify};
+ use crate::decs::DecsOpening;
+ use crate::merkle::path_len;
+-use crate::params::{Lambda, M_LCS, OMEGA, Params, TAU_PRIME};
++use crate::encoding::Stmt;
++use crate::params::{Lambda, OMEGA, Params, TAU_PRIME};
+ use crate::proof::{Fixed, ser_ks, parse_fixed};
+ pub use crate::proof::Reject;
+-use crate::sumcheck::ip_constraints;
++use crate::sumcheck::ip_constraints_g;
+ use crate::transcript::{Transcript, label};
+ use crate::lcs::Constraint;
+ use sidecar::tx;
+@@ -27,33 +28,34 @@ struct Replay<'a, K: Ext> {
+ }
+ 
+ /// Steps 0 to 7 up to E and a_MT(E); the proof length is not yet compared.
+-fn replay<'a, K: Ext>(params: &Params, public: &tx::Public, proof: &'a [u8]) -> Result<Replay<'a, K>, Reject> {
++fn replay<'a, K: Ext>(params: &Params, stmt: &Stmt, proof: &'a [u8]) -> Result<Replay<'a, K>, Reject> {
+     if params.validate().is_err()
+-        || params.vec_len != OMEGA + TAU_PRIME * params.lambda.eta()
++        || params.tau_prime != stmt.tau_prime()
++        || params.vec_len != stmt.omega + stmt.tau_prime() * params.lambda.eta()
+         || K::ETA != params.lambda.eta()
+     {
+         return Err(Reject::Params);
+     }
+-    if public.nf[0] == public.nf[1] {
++    if stmt.equal_markers {
+         return Err(Reject::EqualMarkers);
+     }
+-    let (fixed, rest) = parse_fixed::<K>(params, proof)?;
+-    let mut tr = Transcript::init(params, public);
++    let (fixed, rest) = parse_fixed::<K>(params, stmt.d, stmt.ell, proof)?;
++    let mut tr = Transcript::init_stmt(params, stmt);
+     tr.absorb(label::ROOT, &fixed.root);
+     let mut st = tr.chal(label::GAMMA);
+     let decs_gamma: Vec<F> = (0..params.eta_decs * params.n_tot()).map(|_| st.f()).collect();
+     tr.absorb(label::HR, &fixed.h_r);
+-    let constraints = ip_constraints(&mut tr, &fixed.msgs, public);
++    let constraints = ip_constraints_g(&mut tr, &fixed.msgs, stmt);
+     let mut st = tr.chal(label::LCS_GAMMA);
+-    let gammas: Vec<K> = (0..M_LCS).map(|_| st.k()).collect();
++    let gammas: Vec<K> = (0..stmt.m_lcs()).map(|_| st.k()).collect();
+     tr.absorb(label::LCS_Q, &ser_ks(&fixed.q));
+     let e = tr.chal(label::OPEN).leaf_set(params.n_leaves(), params.s_prime);
+     let a_mt = path_len(params.log_n, &e);
+     Ok(Replay { fixed, rest, decs_gamma, gammas, constraints, e, a_mt })
+ }
+ 
+-fn verify_k<K: Ext>(params: &Params, public: &tx::Public, proof: &[u8]) -> Result<(), Reject> {
+-    let r = replay::<K>(params, public, proof)?;
++fn verify_k<K: Ext>(params: &Params, stmt: &Stmt, proof: &[u8]) -> Result<(), Reject> {
++    let r = replay::<K>(params, stmt, proof)?;
+     if proof.len() != params.proof_len(r.a_mt) {
+         return Err(Reject::Length);
+     }
+@@ -69,24 +71,29 @@ fn verify_k<K: Ext>(params: &Params, public: &tx::Public, proof: &[u8]) -> Resul
+     if ok { Ok(()) } else { Err(Reject::Opening) }
+ }
+ 
+-fn verify_any(params: &Params, public: &tx::Public, proof: &[u8]) -> Result<(), Reject> {
++fn verify_any(params: &Params, stmt: &Stmt, proof: &[u8]) -> Result<(), Reject> {
+     match params.lambda {
+-        Lambda::L128 => verify_k::<K5>(params, public, proof),
+-        Lambda::L100 => verify_k::<K4>(params, public, proof),
++        Lambda::L128 => verify_k::<K5>(params, stmt, proof),
++        Lambda::L100 => verify_k::<K4>(params, stmt, proof),
+     }
+ }
+ 
+ /// `Params::new(params.lambda, params.n_leaves(), params.s) == params`, the only sets a verifier accepts.
+ fn is_real(params: &Params) -> bool {
++    is_real_for(params, OMEGA, TAU_PRIME)
++}
++
++/// `Params::new_for(.., omega, tau') == params`.
++fn is_real_for(params: &Params, omega: usize, tau_prime: usize) -> bool {
+     // log_n is range-checked first so that `n_leaves()` cannot overflow on a hand-built set.
+     (10..=16).contains(&params.log_n)
+-        && matches!(Params::new(params.lambda, params.n_leaves(), params.s), Ok(ref p) if p == params)
++        && matches!(Params::new_for(params.lambda, params.n_leaves(), params.s, omega, tau_prime), Ok(ref p) if p == params)
+ }
+ 
+ /// Test instrument (spec 1.4): the same verifier without the parameter-set check, for `Params::custom`.
+ #[cfg(feature = "test-instruments")]
+ pub fn verify_custom_params_for_tests(params: &Params, public: &tx::Public, proof: &[u8]) -> Result<(), Reject> {
+-    verify_any(params, public, proof)
++    verify_any(params, &Stmt::tx(public), proof)
+ }
+ 
+ /// Test instrument: (label, digest) of every challenge the verifier derives from (params, public,
+@@ -94,8 +101,8 @@ pub fn verify_custom_params_for_tests(params: &Params, public: &tx::Public, proo
+ #[cfg(feature = "test-instruments")]
+ pub fn challenge_digests(params: &Params, public: &tx::Public, proof: &[u8]) -> Option<Vec<(u8, Vec<u8>)>> {
+     let (ok, log) = crate::transcript::record_challenges(|| match params.lambda {
+-        Lambda::L128 => replay::<K5>(params, public, proof).is_ok(),
+-        Lambda::L100 => replay::<K4>(params, public, proof).is_ok(),
++        Lambda::L128 => replay::<K5>(params, &Stmt::tx(public), proof).is_ok(),
++        Lambda::L100 => replay::<K4>(params, &Stmt::tx(public), proof).is_ok(),
+     });
+     ok.then_some(log)
+ }
+@@ -105,7 +112,15 @@ pub fn verify(params: &Params, public: &tx::Public, proof: &[u8]) -> Result<(),
+     if !is_real(params) {
+         return Err(Reject::Params);
+     }
+-    verify_any(params, public, proof)
++    verify_any(params, &Stmt::tx(public), proof)
++}
++
++/// `verify` for any statement: accepts only `Params::new_for(.., stmt.omega, stmt.tau_prime())`.
++pub fn verify_stmt(params: &Params, stmt: &Stmt, proof: &[u8]) -> Result<(), Reject> {
++    if !is_real_for(params, stmt.omega, stmt.tau_prime()) {
++        return Err(Reject::Params);
++    }
++    verify_any(params, stmt, proof)
+ }
+ 
+ /// E and a_MT for the measurement program; `None` on any malformed input or a parameter set that
+@@ -114,9 +129,21 @@ pub fn inspect(params: &Params, public: &tx::Public, proof: &[u8]) -> Option<Pro
+     if !is_real(params) {
+         return None;
+     }
++    inspect_any(params, &Stmt::tx(public), proof)
++}
++
++/// `inspect` for any statement.
++pub fn inspect_stmt(params: &Params, stmt: &Stmt, proof: &[u8]) -> Option<ProofInfo> {
++    if !is_real_for(params, stmt.omega, stmt.tau_prime()) {
++        return None;
++    }
++    inspect_any(params, stmt, proof)
++}
++
++fn inspect_any(params: &Params, stmt: &Stmt, proof: &[u8]) -> Option<ProofInfo> {
+     let go = |a_mt: usize, e: Vec<usize>| ProofInfo { a_mt, leaf_set: e };
+     match params.lambda {
+-        Lambda::L128 => replay::<K5>(params, public, proof).ok().map(|r| go(r.a_mt, r.e)),
+-        Lambda::L100 => replay::<K4>(params, public, proof).ok().map(|r| go(r.a_mt, r.e)),
++        Lambda::L128 => replay::<K5>(params, stmt, proof).ok().map(|r| go(r.a_mt, r.e)),
++        Lambda::L100 => replay::<K4>(params, stmt, proof).ok().map(|r| go(r.a_mt, r.e)),
+     }
+ }
+diff --git a/prototype/smallwood/tests/degree7.rs b/prototype/smallwood/tests/degree7.rs
+new file mode 100644
+index 0000000..23cad87
+--- /dev/null
++++ b/prototype/smallwood/tests/degree7.rs
+@@ -0,0 +1,141 @@
++//! Degree-7 job checks on the synthetic statement (src/synth.rs, DEGREE7.md): honest proofs at d = 3
++//! and 7; one element of each proof-data class changed; a wrong S-box output; a proof of one d under
++//! a verifier set to the other.
++use p3_field::PrimeCharacteristicRing;
++use rand::SeedableRng;
++use rand::rngs::StdRng;
++use smallwood::encoding::Stmt;
++use smallwood::field::{F, rand_f};
++use smallwood::prover::prove_stmt_unchecked_for_tests;
++use smallwood::transcript::Transcript;
++use smallwood::{Lambda, Params, ProveError, Reject, chain, prove_stmt, synth, verify_stmt};
++use std::panic::{AssertUnwindSafe, catch_unwind};
++
++const K: usize = 4096;
++const N: usize = 4096;
++
++fn params(st: &Stmt) -> Params {
++    Params::best_for(Lambda::L128, N, st.omega, st.tau_prime())
++}
++
++fn witness(d: usize, seed: u64) -> Vec<F> {
++    let mut r = StdRng::seed_from_u64(seed);
++    synth::witness(d, &(0..K).map(|_| rand_f(&mut r)).collect::<Vec<_>>())
++}
++
++fn prove(p: &Params, st: &Stmt, seed: u64) -> Vec<u8> {
++    prove_stmt(p, st, &witness(st.d, seed), &mut StdRng::seed_from_u64(seed + 100)).expect("valid witness")
++}
++
++fn check(p: &Params, st: &Stmt, proof: &[u8]) -> Result<(), Reject> {
++    catch_unwind(AssertUnwindSafe(|| verify_stmt(p, st, proof))).expect("verifier panicked")
++}
++
++#[test]
++fn honest_proofs_verify() {
++    for (d, ell, omega, tau) in [(3, 14, 4 * K, 66), (7, 12, 2 * K, 110)] {
++        let enc = synth::encoding(d, K);
++        let st = synth::stmt(d, K, &enc);
++        assert_eq!((st.ell, st.omega, st.tau_prime(), st.m_lcs()), (ell, omega, tau, 6));
++        let p = params(&st);
++        for seed in 1..=3 {
++            let proof = prove(&p, &st, seed);
++            assert_eq!(check(&p, &st, &proof), Ok(()), "d = {d}, seed {seed}");
++            eprintln!("honest d={d} seed={seed}: s={} s'={} bytes={} verified", p.s, p.s_prime, proof.len());
++        }
++    }
++}
++
++/// (class, first byte, length, element bytes, is a field word) for items 1 to 12 of spec 5.1.
++fn classes(p: &Params, d: usize, ell: usize, len: usize) -> Vec<(&'static str, usize, usize, usize, bool)> {
++    let (dl, kb, tl, l) = (p.lambda.digest_len(), 4 * p.lambda.eta(), p.lambda.tape_len(), chain(d).len());
++    let items = [
++        ("1 root", dl, dl, false),
++        ("2 h_R", dl, dl, false),
++        ("3 sum-check values", (d + 1) * ell * kb, kb, true),
++        ("4 claims", (l + 4) * kb, kb, true),
++        ("5 q'", (l + 1) * kb, kb, true),
++        ("6 v", kb, kb, true),
++        ("7 Q", (2 * p.s + p.s_prime) * kb, kb, true),
++        ("8 rows at E", 4 * p.s_prime * p.n_tot(), 4, true),
++        ("9 Md at E", 4 * p.s_prime * p.eta_decs, 4, true),
++        ("10 R at S", 4 * p.s * p.eta_decs, 4, true),
++        ("11 tapes", p.s_prime * tl, tl, false),
++    ];
++    let (mut at, mut out) = (0, Vec::new());
++    for (name, n, el, word) in items {
++        out.push((name, at, n, el, word));
++        at += n;
++    }
++    assert_eq!(at, p.fixed_len());
++    out.push(("12 siblings", at, len - at, dl, false));
++    out
++}
++
++#[test]
++fn one_element_per_class_changed() {
++    for d in [3, 7] {
++        let enc = synth::encoding(d, K);
++        let st = synth::stmt(d, K, &enc);
++        let p = params(&st);
++        let proof = prove(&p, &st, 1);
++        assert_eq!(check(&p, &st, &proof), Ok(()));
++        for (name, start, n, el, word) in classes(&p, d, st.ell, proof.len()) {
++            assert!(n >= el && n % el == 0, "{name}");
++            for at in [start, start + n - el] {
++                let mut bad = proof.clone();
++                if word {
++                    // coordinate 0 of the element + 1 mod p: still a canonical word
++                    let v = u32::from_le_bytes(bad[at..at + 4].try_into().unwrap());
++                    bad[at..at + 4].copy_from_slice(&((v + 1) % 2_130_706_433).to_le_bytes());
++                } else {
++                    bad[at] ^= 1;
++                }
++                let r = check(&p, &st, &bad);
++                eprintln!("tamper d={d} {name} byte {at}: {r:?}");
++                assert!(r.is_err(), "d = {d}: {name} at byte {at} accepted");
++            }
++        }
++    }
++}
++
++#[test]
++fn wrong_sbox_output() {
++    for (d, y) in [(3, 4 * 5 + 3), (7, 2 * 5 + 1)] {
++        let enc = synth::encoding(d, K);
++        let st = synth::stmt(d, K, &enc);
++        let p = params(&st);
++        let mut w = witness(d, 1);
++        w[y] += F::ONE;
++        assert!(st.first_failing(&w).is_some());
++        let r = prove_stmt(&p, &st, &w, &mut StdRng::seed_from_u64(9));
++        assert!(matches!(r, Err(ProveError::Unsatisfied)), "d = {d}: {r:?}");
++        let proof = prove_stmt_unchecked_for_tests(&p, &st, &w, &mut StdRng::seed_from_u64(9));
++        let v = check(&p, &st, &proof);
++        eprintln!("wrong output d={d}: prove_stmt {r:?}; unchecked proof {v:?}");
++        assert_eq!(v, Err(Reject::Opening), "d = {d}");
++    }
++}
++
++#[test]
++fn other_degree_verifier_rejects() {
++    let (e3, e7) = (synth::encoding(3, K), synth::encoding(7, K));
++    let (s3, s7) = (synth::stmt(3, K, &e3), synth::stmt(7, K, &e7));
++    let (p3, p7) = (params(&s3), params(&s7));
++    let (pr3, pr7) = (prove(&p3, &s3, 1), prove(&p7, &s7, 1));
++    for (what, r) in [
++        ("d=3 proof, d=7 verifier and its parameter set", check(&p7, &s7, &pr3)),
++        ("d=7 proof, d=3 verifier and its parameter set", check(&p3, &s3, &pr7)),
++        ("d=3 proof, d=7 verifier with the prover's parameter set", check(&p3, &s7, &pr3)),
++        ("d=7 proof, d=3 verifier with the prover's parameter set", check(&p7, &s3, &pr7)),
++    ] {
++        eprintln!("cross {what}: {r:?}");
++        assert!(r.is_err(), "{what}");
++    }
++    // the bumped prefix: INIT with the d = 7 counts differs from the same INIT under D1's prefix
++    let c = |s: &Stmt| (s.omega as u32, s.ell as u32, s.tau_prime() as u32, s.m_lcs() as u32);
++    let (o, e, t, m) = c(&s7);
++    assert!(Transcript::init_stmt(&p7, &s7) != Transcript::init_raw(&p7, &[], o, e, t, m));
++    let (o, e, t, m) = c(&s3);
++    assert!(Transcript::init_stmt(&p3, &s3) == Transcript::init_raw(&p3, &[], o, e, t, m));
++}

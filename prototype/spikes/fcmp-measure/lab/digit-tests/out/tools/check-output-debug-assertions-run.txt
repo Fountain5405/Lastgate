@@ -1,0 +1,16 @@
+x            = 0xa2d0b655def3e957b9e7dcf5a7e01f511ef2c0bf583622b53cbe5522bb2e
+honest digits: integer value == x, digit sum 253, top index 233 , max digit 84
+test1 digits : integer value == x + q exactly, digit sum 253, top index 246 , max digit 118
+(x + q) mod p= 0x1000a2d0b655def3e957b9e7dcf5a7e0343018d163b6f50c7ac79fd8b2188f1b  != x: True
+control                              committed=honest                               v=x  built=yes  verify=ACCEPTED
+control_vpub_x                       committed=honest                               v=x  built=yes  verify=ACCEPTED
+sanity_honest_vpub_x_plus_1          committed=honest                               v=x  built=no (prover returned Err(AcProveError(InconsistentWitness)))  verify=not
+sanity_honest_vpub_x_plus_q          committed=honest                               v=x  built=no (prover returned Err(AcProveError(InconsistentWitness)))  verify=not
+test1_malleated                      committed=x+q digits                           v=x+q  built=yes  verify=ACCEPTED
+test1_malleated_vpub_x_plus_q        committed=x+q digits                           v=x+q  built=yes  verify=ACCEPTED
+test1b_control_fix                   committed=honest                               v=x  built=yes  verify=ACCEPTED
+test1b_control_fix_vpub_x            committed=honest                               v=x  built=yes  verify=ACCEPTED
+test1b_malleated_fix                 committed=x+q digits                           v=x+q  built=no (prover returned Err(AcProveError(InconsistentWitness)))  verify=not
+test1b_malleated_fix_vpub_x_plus_q   committed=x+q digits                           v=x+q  built=no (prover returned Err(AcProveError(InconsistentWitness)))  verify=not
+test2_fractional                     committed=honest with d0+1/2, d1-1/4 (field)   v=x  built=no (prover returned Err(AcProveError(InconsistentWitness)))  verify=not
+all arithmetic checks passed

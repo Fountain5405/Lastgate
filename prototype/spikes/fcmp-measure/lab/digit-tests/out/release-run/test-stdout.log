@@ -1,0 +1,17 @@
+
+running 1 test
+test tests::digit_tests ... 8 C1 branch blinds and 6 C2 branch blinds took 4207ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4177ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4387ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4391ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4389ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4392ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4392ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4398ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4553ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4534ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4532ms to calculate
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 639.01s
+

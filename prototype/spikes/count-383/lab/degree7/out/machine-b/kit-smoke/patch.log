@@ -1,0 +1,12 @@
+patching file prototype/smallwood/src/bin/measure.rs
+patching file prototype/smallwood/src/encoding.rs
+patching file prototype/smallwood/src/hash.rs
+patching file prototype/smallwood/src/lib.rs
+patching file prototype/smallwood/src/params.rs
+patching file prototype/smallwood/src/proof.rs
+patching file prototype/smallwood/src/prover.rs
+patching file prototype/smallwood/src/sumcheck.rs
+patching file prototype/smallwood/src/synth.rs
+patching file prototype/smallwood/src/transcript.rs
+patching file prototype/smallwood/src/verifier.rs
+patching file prototype/smallwood/tests/degree7.rs

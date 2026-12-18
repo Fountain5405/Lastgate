@@ -1,0 +1,467 @@
+diff -ruN a/crypto/fcmps/Cargo.toml b/crypto/fcmps/Cargo.toml
+--- a/crypto/fcmps/Cargo.toml
++++ b/crypto/fcmps/Cargo.toml
+@@ -71,3 +71,5 @@
+   "generalized-bulletproofs-ec-gadgets/std"
+ ]
+ default = ["std"]
++# Measurement: leaf tuple is (O, I, C, rec_o)
++wide-leaf = []
+diff -ruN a/crypto/fcmps/src/circuit.rs b/crypto/fcmps/src/circuit.rs
+--- a/crypto/fcmps/src/circuit.rs
++++ b/crypto/fcmps/src/circuit.rs
+@@ -106,6 +106,9 @@
+     c_blind: PointWithDlog<Parameters>,
+     C: (Variable, Variable),
+ 
++    // The leaf's rec_o, when the leaf is widened
++    rec_o: Option<Variable>,
++
+     branch: Vec<Vec<Variable>>,
+   ) {
+     let (challenge, challenged_generators) =
+@@ -145,7 +148,9 @@
+     let c_blind = self.discrete_log(curve, c_blind, &challenge, &challenged_G);
+     self.incomplete_add_pub(C_tilde, c_blind, C);
+ 
+-    self.tuple_member_of_list(transcript, vec![O.x(), O.y(), I.x(), I.y(), C.x(), C.y()], branch);
++    let mut member = vec![O.x(), O.y(), I.x(), I.y(), C.x(), C.y()];
++    member.extend(rec_o);
++    self.tuple_member_of_list(transcript, member, branch);
+   }
+ 
+   /// Measurement only: open `X = s G + t T`, and (mode 1/2) bind `s`'s digits to an ordinary
+diff -ruN a/crypto/fcmps/src/lib.rs b/crypto/fcmps/src/lib.rs
+--- a/crypto/fcmps/src/lib.rs
++++ b/crypto/fcmps/src/lib.rs
+@@ -78,10 +78,27 @@
+ const C1_BRANCH_ROWS_PER_INPUT: usize = 52;
+ const C2_ROWS_PER_INPUT_PER_LAYER: usize = 32;
+ 
+-const C1_TARGET_ROWS: usize = 256;
++// A leaf branch must fit in one vector commitment, which is as wide as the padded C1 rows
++const C1_TARGET_ROWS: usize = if LEAF_WIDTH * LAYER_ONE_LEN > 256 { 512 } else { 256 };
+ const C2_TARGET_ROWS: usize = 128;
+ 
++/// Field elements per leaf tuple: (Ox, Oy, Ix, Iy, Cx, Cy) plus rec_o when `wide-leaf` is on.
++pub(crate) const LEAF_WIDTH: usize = if cfg!(feature = "wide-leaf") { 7 } else { 6 };
++
++/// The leaf tuple as the field elements the first layer's hash commits to.
++pub(crate) fn leaf_scalars<G: DivisorCurve>(leaf: &Output<G>) -> Vec<G::FieldElement> {
++  let O = G::to_xy(leaf.O).unwrap();
++  let I = G::to_xy(leaf.I).unwrap();
++  let C = G::to_xy(leaf.C).unwrap();
++  #[allow(unused_mut)]
++  let mut res = vec![O.0, O.1, I.0, I.1, C.0, C.1];
++  #[cfg(feature = "wide-leaf")]
++  res.push(leaf.rec_o);
++  res
++}
++
+ /// A struct representing an output tuple.
++#[cfg(not(feature = "wide-leaf"))]
+ #[derive(Clone, Copy, PartialEq, Eq, Debug, Zeroize)]
+ pub struct Output<G: Group> {
+   O: G,
+@@ -89,6 +106,45 @@
+   C: G,
+ }
+ 
++/// A struct representing an output tuple, widened with `rec_o`.
++#[cfg(feature = "wide-leaf")]
++#[derive(Clone, Copy, PartialEq, Eq, Debug, Zeroize)]
++pub struct Output<G: DivisorCurve> {
++  O: G,
++  I: G,
++  C: G,
++  rec_o: G::FieldElement,
++}
++
++#[cfg(feature = "wide-leaf")]
++impl<G: DivisorCurve> Output<G> {
++  /// Construct a new Output tuple.
++  pub fn new(O: G, I: G, C: G, rec_o: G::FieldElement) -> Result<Self, FcmpError> {
++    if bool::from(O.is_identity()) || bool::from(I.is_identity()) || bool::from(C.is_identity()) {
++      Err(FcmpError::IdentityPoint)?;
++    }
++    Ok(Output { O, I, C, rec_o })
++  }
++
++  /// The O element of the output tuple.
++  pub fn O(&self) -> G {
++    self.O
++  }
++  /// The I element of the output tuple.
++  pub fn I(&self) -> G {
++    self.I
++  }
++  /// The C element of the output tuple.
++  pub fn C(&self) -> G {
++    self.C
++  }
++  /// The rec_o element of the output tuple.
++  pub fn rec_o(&self) -> G::FieldElement {
++    self.rec_o
++  }
++}
++
++#[cfg(not(feature = "wide-leaf"))]
+ impl<G: Group> Output<G> {
+   /// Construct a new Output tuple.
+   pub fn new(O: G, I: G, C: G) -> Result<Self, FcmpError> {
+@@ -157,6 +213,7 @@
+   pub(crate) O: (Variable, Variable),
+   pub(crate) I: (Variable, Variable),
+   pub(crate) C: (Variable, Variable),
++  pub(crate) rec_o: Option<Variable>,
+   pub(crate) o_blind_claim: PointWithDlog<C::OcParameters>,
+   pub(crate) i_blind_u_claim: PointWithDlog<C::OcParameters>,
+   pub(crate) i_blind_v_claim: PointWithDlog<C::OcParameters>,
+@@ -439,12 +496,14 @@
+       opening.c_blind_claim,
+       opening.C,
+       //
++      opening.rec_o,
++      //
+       // If the leaves are the only layer, the root branch is the leaves
+       // Else, the first C1 branch is the leaves
+       (if layers == 1 { root.clone() } else { c1_branches.next().unwrap() })
+-        .chunks(6)
++        .chunks(LEAF_WIDTH)
+         .map(|chunk| {
+-          assert_eq!(chunk.len(), 6);
++          assert_eq!(chunk.len(), LEAF_WIDTH);
+           chunk.to_vec()
+         })
+         .collect(),
+@@ -574,12 +633,7 @@
+         let mut items = Vec::with_capacity(leaves.len());
+         for (scalar, point) in leaves
+           .iter()
+-          .flat_map(|output| {
+-            let O = <C::OC as Ciphersuite>::G::to_xy(output.O).unwrap();
+-            let I = <C::OC as Ciphersuite>::G::to_xy(output.I).unwrap();
+-            let C = <C::OC as Ciphersuite>::G::to_xy(output.C).unwrap();
+-            [O.0, O.1, I.0, I.1, C.0, C.1]
+-          })
++          .flat_map(leaf_scalars)
+           .zip(params.curve_1_generators.g_bold_slice())
+         {
+           items.push((scalar, *point));
+@@ -888,7 +942,7 @@
+       for i in 0 .. (layers - 1) {
+         if (i % 2) == 0 {
+           c1_branches.push(
+-            c1_tape.append_branch(if i == 0 { 6 * LAYER_ONE_LEN } else { LAYER_ONE_LEN }, None),
++            c1_tape.append_branch(if i == 0 { LEAF_WIDTH * LAYER_ONE_LEN } else { LAYER_ONE_LEN }, None),
+           );
+         } else {
+           c2_branches.push(c2_tape.append_branch(LAYER_TWO_LEN, None));
+@@ -898,7 +952,7 @@
+ 
+     // Append the root branch to the tape
+     let root = if (layers % 2) == 1 {
+-      c1_tape.append_branch(if layers == 1 { 6 * LAYER_ONE_LEN } else { LAYER_ONE_LEN }, None)
++      c1_tape.append_branch(if layers == 1 { LEAF_WIDTH * LAYER_ONE_LEN } else { LAYER_ONE_LEN }, None)
+     } else {
+       c2_tape.append_branch(LAYER_TWO_LEN, None)
+     };
+@@ -919,7 +973,7 @@
+ 
+       // Commit to the divisor for `i_blind V`, which doesn't commit to the point `i_blind V`
+       // (and that still has to be done)
+-      let (i_blind_v_divisor, _extra) = c1_tape.append_divisor(None, None);
++      let (i_blind_v_divisor, extra) = c1_tape.append_divisor(None, None);
+ 
+       // For i_blind_blind, we use the padding for (i_blind V)
+       let (i_blind_blind_claim, i_blind_V) = append_claimed_point_1(&mut c1_tape);
+@@ -938,6 +992,8 @@
+         O: (O[0], O[1]),
+         I: (I[0], I[1]),
+         C: (C[0], C[1]),
++        // The otherwise unused extra slot of the `i_blind V` divisor carries rec_o
++        rec_o: cfg!(feature = "wide-leaf").then_some(extra),
+         o_blind_claim,
+         i_blind_u_claim,
+         i_blind_v_claim,
+diff -ruN a/crypto/fcmps/src/prover/mod.rs b/crypto/fcmps/src/prover/mod.rs
+--- a/crypto/fcmps/src/prover/mod.rs
++++ b/crypto/fcmps/src/prover/mod.rs
+@@ -267,12 +267,9 @@
+       let mut flattened_leaves = vec![];
+       for leaf in leaves {
+         // leaf is of type Output which checks its members to not be the identity
+-        let O = <C::OC as Ciphersuite>::G::to_xy(leaf.O).unwrap();
+-        let I = <C::OC as Ciphersuite>::G::to_xy(leaf.I).unwrap();
+-        let C = <C::OC as Ciphersuite>::G::to_xy(leaf.C).unwrap();
+-        flattened_leaves.extend(&[O.0, O.1, I.0, I.1, C.0, C.1]);
++        flattened_leaves.extend(leaf_scalars(leaf));
+       }
+-      while flattened_leaves.len() < (6 * LAYER_ONE_LEN) {
++      while flattened_leaves.len() < (LEAF_WIDTH * LAYER_ONE_LEN) {
+         flattened_leaves.push(<C::C1 as Ciphersuite>::F::ZERO);
+       }
+       flattened_leaves
+@@ -284,7 +281,7 @@
+       let mut c2 = vec![];
+       if let Some(leaves) = &input.branches.leaves {
+         let flattened_leaves = flatten_leaves(leaves);
+-        c1.push(c1_tape.append_branch(6 * LAYER_ONE_LEN, Some(flattened_leaves)));
++        c1.push(c1_tape.append_branch(LEAF_WIDTH * LAYER_ONE_LEN, Some(flattened_leaves)));
+       }
+       for branch in &input.branches.curve_1_layers {
+         let mut branch = branch.clone();
+@@ -364,10 +361,10 @@
+ 
+       // Commit to the divisor for `i_blind V`, which doesn't commit to the point `i_blind V`
+       // (and that still has to be done)
+-      let (i_blind_v_divisor, _extra) = c1_tape.append_divisor(
++      let (i_blind_v_divisor, extra) = c1_tape.append_divisor(
+         Some(input.output_blinds.i_blind.v.divisor.clone()),
+-        // Since we're the prover, we need to use this slot, yet we don't actually put anything here
+-        Some(<C::C1 as Ciphersuite>::F::ZERO),
++        // Since we're the prover, we need to use this slot; it carries rec_o when widened, else zero
++        Some(rec_o_witness::<C>(&input.output)),
+       );
+ 
+       // For i_blind_blind, we use the padding for (i_blind V)
+@@ -406,6 +403,7 @@
+         O,
+         I,
+         C,
++        rec_o: cfg!(feature = "wide-leaf").then_some(extra),
+         o_blind_claim,
+         i_blind_u_claim,
+         i_blind_v_claim,
+@@ -454,3 +452,15 @@
+     TranscriptedBlinds { c1, c2 }
+   }
+ }
++
++#[cfg(feature = "wide-leaf")]
++fn rec_o_witness<C: FcmpCurves>(output: &Output<<C::OC as Ciphersuite>::G>) -> <C::C1 as Ciphersuite>::F
++where
++  <C::OC as Ciphersuite>::G: DivisorCurve<FieldElement = <C::C1 as Ciphersuite>::F>,
++{
++  output.rec_o
++}
++#[cfg(not(feature = "wide-leaf"))]
++fn rec_o_witness<C: FcmpCurves>(_: &Output<<C::OC as Ciphersuite>::G>) -> <C::C1 as Ciphersuite>::F {
++  <C::C1 as Ciphersuite>::F::ZERO
++}
+diff -ruN a/crypto/fcmps/src/tests.rs b/crypto/fcmps/src/tests.rs
+--- a/crypto/fcmps/src/tests.rs
++++ b/crypto/fcmps/src/tests.rs
+@@ -82,7 +82,11 @@
+   let O = <Ed25519 as Ciphersuite>::G::random(&mut OsRng);
+   let I = <Ed25519 as Ciphersuite>::G::random(&mut OsRng);
+   let C = <Ed25519 as Ciphersuite>::G::random(&mut OsRng);
+-  Output::new(O, I, C).unwrap()
++  #[cfg(not(feature = "wide-leaf"))]
++  let output = Output::new(O, I, C).unwrap();
++  #[cfg(feature = "wide-leaf")]
++  let output = Output::new(O, I, C, <Selene as Ciphersuite>::F::random(&mut OsRng)).unwrap();
++  output
+ }
+ 
+ fn random_path(
+@@ -103,12 +107,7 @@
+     let mut multiexp = vec![];
+     for (scalar, point) in leaves
+       .iter()
+-      .flat_map(|output| {
+-        let O = <Ed25519 as Ciphersuite>::G::to_xy(output.O).unwrap();
+-        let I = <Ed25519 as Ciphersuite>::G::to_xy(output.I).unwrap();
+-        let C = <Ed25519 as Ciphersuite>::G::to_xy(output.C).unwrap();
+-        [O.0, O.1, I.0, I.1, C.0, C.1]
+-      })
++      .flat_map(leaf_scalars)
+       .zip(params.curve_1_generators.g_bold_slice())
+     {
+       multiexp.push((scalar, *point));
+@@ -225,10 +224,7 @@
+ 
+     let mut new_leaves_layer = vec![];
+     for output in shuffled_outputs {
+-      let O = <Ed25519 as Ciphersuite>::G::to_xy(output.O).unwrap();
+-      let I = <Ed25519 as Ciphersuite>::G::to_xy(output.I).unwrap();
+-      let C = <Ed25519 as Ciphersuite>::G::to_xy(output.C).unwrap();
+-      new_leaves_layer.extend(&[O.0, O.1, I.0, I.1, C.0, C.1]);
++      new_leaves_layer.extend(leaf_scalars(&output));
+     }
+ 
+     TreeRoot::C1(
+@@ -257,10 +253,7 @@
+         } else {
+           let mut leaves_layer = vec![];
+           for output in &path.leaves {
+-            let O = <Ed25519 as Ciphersuite>::G::to_xy(output.O).unwrap();
+-            let I = <Ed25519 as Ciphersuite>::G::to_xy(output.I).unwrap();
+-            let C = <Ed25519 as Ciphersuite>::G::to_xy(output.C).unwrap();
+-            leaves_layer.extend(&[O.0, O.1, I.0, I.1, C.0, C.1]);
++            leaves_layer.extend(leaf_scalars(output));
+           }
+ 
+           hash_grow(
+@@ -349,10 +342,7 @@
+ 
+     let mut leaves_layer = vec![];
+     for output in &path.leaves {
+-      let O = <Ed25519 as Ciphersuite>::G::to_xy(output.O).unwrap();
+-      let I = <Ed25519 as Ciphersuite>::G::to_xy(output.I).unwrap();
+-      let C = <Ed25519 as Ciphersuite>::G::to_xy(output.C).unwrap();
+-      leaves_layer.extend(&[O.0, O.1, I.0, I.1, C.0, C.1]);
++      leaves_layer.extend(leaf_scalars(output));
+     }
+ 
+     let mut c1_hash = Some(
+@@ -708,6 +698,149 @@
+   EXTRA_ROWS.store(0, Relaxed);
+ }
+ 
++// wide-leaf measurement: prove 2 inputs over `layers` layers, optionally with a wrong rec_o on the
++// first input's output (its leaf in the tree keeps the true rec_o). Returns the proof (if one was
++// made), the root and the inputs.
++#[allow(clippy::type_complexity)]
++fn leaf_case(
++  keys: (
++    <Ed25519 as Ciphersuite>::G,
++    <Ed25519 as Ciphersuite>::G,
++    <Ed25519 as Ciphersuite>::G,
++    <Ed25519 as Ciphersuite>::G,
++  ),
++  params: &FcmpParams<MoneroCurves>,
++  layers: usize,
++  _wrong_rec_o: bool,
++) -> (
++  Option<Fcmp<MoneroCurves>>,
++  TreeRoot<Selene, Helios>,
++  Vec<Input<<Selene as Ciphersuite>::F>>,
++) {
++  let (G, T, U, V) = keys;
++  let (mut paths, root) = random_paths(params, layers, 2);
++  #[cfg(feature = "wide-leaf")]
++  if _wrong_rec_o {
++    let o = paths[0].output;
++    paths[0].output =
++      Output::new(o.O(), o.I(), o.C(), o.rec_o() + <Selene as Ciphersuite>::F::ONE).unwrap();
++  }
++  let mut output_blinds = vec![];
++  for _ in 0 .. paths.len() {
++    output_blinds.push(random_output_blinds(G, T, U, V));
++  }
++  let mut inputs = vec![];
++  for (path, output_blinds) in paths.iter().zip(&output_blinds) {
++    inputs.push(output_blinds.blind(&path.output).unwrap());
++  }
++  let branches = Branches::new(paths).unwrap();
++  // An unsatisfiable witness may panic or error inside the prover
++  let proof = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++    Fcmp::prove(&mut OsRng, params, blind_branches(params, branches, output_blinds)).ok()
++  }))
++  .unwrap_or(None);
++  (proof, root, inputs)
++}
++
++fn leaf_verifies(
++  proof: &Fcmp<MoneroCurves>,
++  params: &FcmpParams<MoneroCurves>,
++  root: TreeRoot<Selene, Helios>,
++  layers: usize,
++  inputs: &[Input<<Selene as Ciphersuite>::F>],
++) -> bool {
++  let mut verifier_1 = generalized_bulletproofs::Generators::batch_verifier();
++  let mut verifier_2 = generalized_bulletproofs::Generators::batch_verifier();
++  proof.verify(&mut OsRng, &mut verifier_1, &mut verifier_2, params, root, layers, inputs).is_ok() &&
++    params.curve_1_generators.verify(verifier_1) &&
++    params.curve_2_generators.verify(verifier_2)
++}
++
++// wide-leaf measurement: honest proof accepted, and (wide build) wrong rec_o rejected
++#[test]
++fn leaf_checks() {
++  let wide = cfg!(feature = "wide-leaf");
++  let layers = 8;
++  let (G, T, U, V, params) = random_params(16);
++
++  let (proof, root, inputs) = leaf_case((G, T, U, V), &params, layers, false);
++  let ok = leaf_verifies(&proof.unwrap(), &params, root, layers, &inputs);
++  eprintln!("LEAF_CHECK wide={wide} honest={}", if ok { "accepted" } else { "REJECTED" });
++  assert!(ok);
++
++  if wide {
++    let (proof, root, inputs) = leaf_case((G, T, U, V), &params, layers, true);
++    let (res, at) = match proof {
++      None => (false, "prove"),
++      Some(proof) => (leaf_verifies(&proof, &params, root, layers, &inputs), "verify"),
++    };
++    eprintln!(
++      "LEAF_CHECK wide={wide} wrong_rec_o={} at={at}",
++      if res { "ACCEPTED" } else { "rejected" }
++    );
++    assert!(!res);
++  }
++}
++
++// wide-leaf measurement: rows and proof size for 2 inputs over 1 ..= 9 layers
++#[test]
++fn leaf_rows() {
++  let wide = cfg!(feature = "wide-leaf");
++  let (G, T, U, V, params) = random_params(16);
++  for layers in 1 ..= (TARGET_LAYERS + 1) {
++    let (proof, root, inputs) = leaf_case((G, T, U, V), &params, layers, false);
++    let proof = proof.unwrap();
++    let mut bytes = vec![];
++    proof.write(&mut bytes).unwrap();
++    let ok = leaf_verifies(&proof, &params, root, layers, &inputs);
++    eprintln!(
++      "LEAF_ROWS wide={wide} inputs=2 layers={layers} ipa_rows={:?} proof_size_fn={} \
++       serialized_len={} verified={ok}",
++      Fcmp::<MoneroCurves>::ipa_rows(2, layers),
++      Fcmp::<MoneroCurves>::proof_size(2, layers),
++      bytes.len()
++    );
++    assert!(ok);
++  }
++}
++
++// wide-leaf measurement: verify time, 2 inputs, 8 layers, C2 = 256. FCMP_RUNS (default 15) runs.
++#[test]
++#[ignore]
++fn leaf_verify_time() {
++  let wide = cfg!(feature = "wide-leaf");
++  let runs: usize = std::env::var("FCMP_RUNS").ok().and_then(|r| r.parse().ok()).unwrap_or(15);
++  let layers = 8;
++  let (G, T, U, V, params) = random_params(16);
++  let (proof, root, inputs) = leaf_case((G, T, U, V), &params, layers, false);
++  let proof = proof.unwrap();
++  let mut bytes = vec![];
++  proof.write(&mut bytes).unwrap();
++
++  let mut times = vec![];
++  for _ in 0 .. runs {
++    let instant = std::time::Instant::now();
++    let ok = leaf_verifies(&proof, &params, root, layers, &inputs);
++    times.push(instant.elapsed().as_secs_f64() * 1000.0);
++    assert!(ok);
++  }
++  let all = times.clone();
++  times.sort_by(|a, b| a.partial_cmp(b).unwrap());
++  let n = times.len();
++  let (c1, c2) = Fcmp::<MoneroCurves>::ipa_rows(2, layers);
++  eprintln!(
++    "LEAF_VERIFY_TIME wide={wide} c1_padded={c1} c2_padded={c2} runs={n} median_ms={:.3} \
++     q1_ms={:.3} q3_ms={:.3} iqr_ms={:.3} min_ms={:.3} max_ms={:.3} proof_bytes={} all_ms={all:?}",
++    times[n / 2],
++    times[n / 4],
++    times[(3 * n) / 4],
++    times[(3 * n) / 4] - times[n / 4],
++    times[0],
++    times[n - 1],
++    bytes.len()
++  );
++}
++
+ #[test]
+ fn test_malleated_proofs() {
+   let (G, T, U, V, params) = random_params(2);

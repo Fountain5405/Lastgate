@@ -1,0 +1,53 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+warning: variable does not need to be mutable
+   --> crypto/fcmps/src/tests.rs:721:8
+    |
+721 |   let (mut paths, root) = random_paths(params, layers, 2);
+    |        ----^^^^^
+    |        |
+    |        help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `full-chain-membership-proofs` (lib test) generated 1 warning (run `cargo fix --lib -p full-chain-membership-proofs --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)
+FCMP_ROWS P mode=0 inputs=2 layers=1 c1_muls=194 c2_muls=0 c1_padded=256 c2_padded=128 c1_vcs=19 c2_vcs=0
+FCMP_ROWS V mode=0 inputs=2 layers=1 c1_muls=194 c2_muls=0 c1_padded=256 c2_padded=128 c1_vcs=19 c2_vcs=0
+LEAF_ROWS wide=false inputs=2 layers=1 ipa_rows=(256, 128) proof_size_fn=4288 serialized_len=4288 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=2 c1_muls=194 c2_muls=64 c1_padded=256 c2_padded=128 c1_vcs=20 c2_vcs=9
+FCMP_ROWS V mode=0 inputs=2 layers=2 c1_muls=194 c2_muls=64 c1_padded=256 c2_padded=128 c1_vcs=20 c2_vcs=9
+LEAF_ROWS wide=false inputs=2 layers=2 ipa_rows=(256, 128) proof_size_fn=5568 serialized_len=5568 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=3 c1_muls=298 c2_muls=64 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=10
+FCMP_ROWS V mode=0 inputs=2 layers=3 c1_muls=298 c2_muls=64 c1_padded=512 c2_padded=128 c1_vcs=14 c2_vcs=10
+LEAF_ROWS wide=false inputs=2 layers=3 ipa_rows=(512, 128) proof_size_fn=4992 serialized_len=4992 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=4 c1_muls=298 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=15 c2_vcs=19
+FCMP_ROWS V mode=0 inputs=2 layers=4 c1_muls=298 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=15 c2_vcs=19
+LEAF_ROWS wide=false inputs=2 layers=4 ipa_rows=(512, 128) proof_size_fn=6272 serialized_len=6272 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=5 c1_muls=402 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=18 c2_vcs=20
+FCMP_ROWS V mode=0 inputs=2 layers=5 c1_muls=402 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=18 c2_vcs=20
+LEAF_ROWS wide=false inputs=2 layers=5 ipa_rows=(512, 128) proof_size_fn=6784 serialized_len=6784 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=6 c1_muls=402 c2_muls=192 c1_padded=512 c2_padded=256 c1_vcs=19 c2_vcs=17
+FCMP_ROWS V mode=0 inputs=2 layers=6 c1_muls=402 c2_muls=192 c1_padded=512 c2_padded=256 c1_vcs=19 c2_vcs=17
+LEAF_ROWS wide=false inputs=2 layers=6 ipa_rows=(512, 256) proof_size_fn=6592 serialized_len=6592 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=7 c1_muls=506 c2_muls=192 c1_padded=512 c2_padded=256 c1_vcs=22 c2_vcs=18
+FCMP_ROWS V mode=0 inputs=2 layers=7 c1_muls=506 c2_muls=192 c1_padded=512 c2_padded=256 c1_vcs=22 c2_vcs=18
+LEAF_ROWS wide=false inputs=2 layers=7 ipa_rows=(512, 256) proof_size_fn=7104 serialized_len=7104 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+LEAF_ROWS wide=false inputs=2 layers=8 ipa_rows=(512, 256) proof_size_fn=7872 serialized_len=7872 verified=true
+FCMP_ROWS P mode=0 inputs=2 layers=9 c1_muls=610 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=18 c2_vcs=24
+FCMP_ROWS V mode=0 inputs=2 layers=9 c1_muls=610 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=18 c2_vcs=24
+LEAF_ROWS wide=false inputs=2 layers=9 ipa_rows=(1024, 256) proof_size_fn=7424 serialized_len=7424 verified=true

@@ -1,0 +1,21 @@
+   Compiling subtle v2.6.1
+   Compiling typenum v1.20.1
+   Compiling hex v0.4.3
+   Compiling ff v0.13.1
+   Compiling crypto-bigint v0.5.5
+   Compiling group v0.13.0
+   Compiling ec-divisors v0.1.0 (<home>/work/musings/fcmpm/work/monero-oxide/crypto/divisors)
+   Compiling ff-group-tests v0.13.2
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling flexible-transcript v0.3.4
+   Compiling curve25519-dalek v4.1.3
+   Compiling sha2 v0.10.9
+   Compiling blake2 v0.10.6
+   Compiling ciphersuite v0.4.2
+   Compiling dalek-ff-group v0.5.0
+   Compiling helioselene v0.1.0 (<home>/work/musings/fcmpm/work/monero-oxide/crypto/helioselene)
+    Finished `bench` profile [optimized] target(s) in 3.56s
+     Running benches/helioselene.rs (target/release/deps/helioselene-e38001eceaa2893c)

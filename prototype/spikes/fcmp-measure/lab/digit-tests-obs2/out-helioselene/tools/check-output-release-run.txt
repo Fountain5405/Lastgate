@@ -1,0 +1,18 @@
+E helios zero: value==p True  digit_sum=255  e_100=0
+E helios pos: value==p True  digit_sum=255  e_100=1
+E selene zero: value==p True  digit_sum=255  e_100=0
+E selene pos: value==p True  digit_sum=255  e_100=1
+hs_helios_c1_literal_j0: nonzero=1 minus_one_digits=1 idx>=65_nonzero=0 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_helios_c1_slots_j0: nonzero=1 minus_one_digits=1 idx>=65_nonzero=0 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_helios_c1_literal_j100: nonzero=1 minus_one_digits=1 idx>=65_nonzero=1 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_helios_c1_slots_j100: nonzero=1 minus_one_digits=1 idx>=65_nonzero=1 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_helios_c2_mp_m1_j100: nonzero=192 minus_one_digits=1 idx>=65_nonzero=156 v_matches_log=True v==expected=True ((p-2^j) mod q) v_is_p_minus_2^j_as_integer=True
+hs_helios_c3_mp_m1_j100_fix: nonzero=192 minus_one_digits=1 idx>=65_nonzero=156 v_matches_log=True v==expected=True ((p-2^j) mod q) v_is_p_minus_2^j_as_integer=True
+hs_helios_x_mp_m1_j100_pos: nonzero=190 minus_one_digits=0 idx>=65_nonzero=154 v_matches_log=True v==expected=True ((p-2^j) mod q) v_is_p_minus_2^j_as_integer=True
+hs_selene_c1_literal_j0: nonzero=1 minus_one_digits=1 idx>=65_nonzero=0 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_selene_c1_slots_j0: nonzero=1 minus_one_digits=1 idx>=65_nonzero=0 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_selene_c1_literal_j100: nonzero=1 minus_one_digits=1 idx>=65_nonzero=1 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_selene_c1_slots_j100: nonzero=1 minus_one_digits=1 idx>=65_nonzero=1 v_matches_log=True v==expected=True ((q-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_selene_c2_mp_m1_j100: nonzero=252 minus_one_digits=1 idx>=65_nonzero=189 v_matches_log=True v==expected=True ((p-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_selene_c3_mp_m1_j100_fix: nonzero=252 minus_one_digits=1 idx>=65_nonzero=189 v_matches_log=True v==expected=True ((p-2^j) mod q) v_is_p_minus_2^j_as_integer=False
+hs_selene_x_mp_m1_j100_pos: nonzero=251 minus_one_digits=0 idx>=65_nonzero=188 v_matches_log=True v==expected=True ((p-2^j) mod q) v_is_p_minus_2^j_as_integer=False

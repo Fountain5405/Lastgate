@@ -1,0 +1,33 @@
+
+running 1 test
+test tests::leaf_rows ... Output blinds took 2063ms to calculate
+Output blinds took 2066ms to calculate
+0 C1 branch blinds and 0 C2 branch blinds took 0ms to calculate
+Output blinds took 2058ms to calculate
+Output blinds took 2060ms to calculate
+2 C1 branch blinds and 0 C2 branch blinds took 602ms to calculate
+Output blinds took 2066ms to calculate
+Output blinds took 2065ms to calculate
+2 C1 branch blinds and 2 C2 branch blinds took 1306ms to calculate
+Output blinds took 2065ms to calculate
+Output blinds took 2069ms to calculate
+4 C1 branch blinds and 2 C2 branch blinds took 1911ms to calculate
+Output blinds took 2065ms to calculate
+Output blinds took 2067ms to calculate
+4 C1 branch blinds and 4 C2 branch blinds took 2617ms to calculate
+Output blinds took 2064ms to calculate
+Output blinds took 2065ms to calculate
+6 C1 branch blinds and 4 C2 branch blinds took 3218ms to calculate
+Output blinds took 2065ms to calculate
+Output blinds took 2064ms to calculate
+6 C1 branch blinds and 6 C2 branch blinds took 3920ms to calculate
+Output blinds took 2059ms to calculate
+Output blinds took 2058ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4519ms to calculate
+Output blinds took 2066ms to calculate
+Output blinds took 2065ms to calculate
+8 C1 branch blinds and 8 C2 branch blinds took 5230ms to calculate
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 340.80s
+

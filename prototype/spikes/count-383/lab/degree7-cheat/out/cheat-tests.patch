@@ -1,0 +1,524 @@
+diff -ruN pristine/src/prototype/smallwood/src/sumcheck/cheat.rs work/src/prototype/smallwood/src/sumcheck/cheat.rs
+--- a/prototype/smallwood/src/sumcheck/cheat.rs	1970-01-01 00:00:00.000000000 +0000
++++ b/prototype/smallwood/src/sumcheck/cheat.rs	2026-12-16 17:46:47.110272399 +0000
+@@ -0,0 +1,510 @@
++//! Test-only cheating provers and a broken verifier copy (lab job smallwood-degree7-cheat).
++//! Compiled under cfg(test) only. Each cheating proof is well formed (honest commitments, honest
++//! openings, right length) and wrong in exactly one algebraic place.
++//!
++//! Output: one line per (test, d, N, seed, cheat), starting with "CHEAT ", on stdout (run with
++//! `-- --nocapture`). Env: CHEAT_SEEDS (default 20), CHEAT_N (comma list, default 4096).
++//! Test 5 (`test5_sanity_broken_verifier`) is #[ignore]d: run it with `--ignored`.
++use super::*;
++use crate::decs::DecsOpening;
++use crate::encoding::{Affine, Encoding};
++use crate::field::{K5, rand_f};
++use crate::lcs::{LcsOpening, LcsProver, lcs_verify};
++use crate::merkle::path_len;
++use crate::params::{Lambda, Params};
++use crate::proof::{Reject, parse_fixed, ser_ks};
++use crate::prover::{Stage, finish_stage, prove_stmt};
++use crate::synth;
++use crate::verifier::{inspect_stmt, verify_stmt};
++use rand::SeedableRng;
++use rand::rngs::StdRng;
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++enum Cheat {
++    None,
++    /// +1 on claim k (index into m_S, m_A, m_B, m_E, chain intermediates, m_pq) before its mask.
++    Claim(usize),
++    /// +1 on the right-hand side of the last product (M3 at d = 3, M5 at d = 7).
++    Rhs,
++    /// Round i (0-based) sends G_i(X) + X(X - 1).
++    Round(usize),
++}
++
++/// `ip_prove_d` with one cheat and the relations in `drop` (0-based j) replaced by 0 * 0 = 0.
++fn prove_msgs<K: Ext>(tr: &mut Transcript, d: usize, rows: &[Vec<F>; 4], t: &[K], cheat: Cheat, drop: &[usize]) -> Msgs<K> {
++    let ell = rows[0].len().trailing_zeros() as usize;
++    let steps = chain(d);
++    let (l, m) = (steps.len(), steps.len() + 1);
++    assert_eq!(t.len(), tau_prime_for(d, ell));
++    let gamma = derive_gamma::<K>(tr, ell);
++    let mut tab: Vec<Vec<K>> = rows.iter().map(|v| v.iter().map(|&x| K::from(x)).collect()).collect();
++    tab.push(eq_table(&gamma));
++    let xs: Vec<F> = (0..=d as u32 + 1).map(F::from_u32).collect();
++    let (mut rounds, mut r, mut chat) = (Vec::with_capacity(ell), Vec::new(), K::ZERO);
++    for i in 0..ell {
++        let half = tab[0].len() / 2;
++        let mut gv = vec![K::ZERO; d + 1];
++        for (jx, g) in gv.iter_mut().enumerate() {
++            let x = K::from_u32(jx as u32 + 1);
++            for p in 0..half {
++                let u: Vec<K> = tab.iter().map(|b| b[2 * p] + x * (b[2 * p + 1] - b[2 * p])).collect();
++                *g += u[4] * (pow_d(u[0], d) + u[1] * u[2] - u[3]);
++            }
++            if cheat == Cheat::Round(i) {
++                *g += x * (x - K::ONE);
++            }
++        }
++        let mv: Vec<K> = (0..=d).map(|j| gv[j] + t[(d + 1) * i + j]).collect();
++        absorb_ks(tr, label::SC, &mv);
++        rounds.push(mv);
++        let ri: K = tr.chal(label::SC_R).k();
++        r.push(ri);
++        let lam = lagrange_at(&xs, ri);
++        chat = lam[0] * (chat - gv[0]) + (1..=d + 1).fold(K::ZERO, |a, j| a + lam[j] * gv[j - 1]);
++        for b in tab.iter_mut() {
++            *b = (0..half).map(|p| b[2 * p] + ri * (b[2 * p + 1] - b[2 * p])).collect();
++        }
++    }
++    let [vs, va, vb, ve] = [0, 1, 2, 3].map(|k| tab[k][0]);
++    let mut pw = vec![K::ZERO; d + 1];
++    pw[1] = vs;
++    for &(a, b) in &steps[..l - 1] {
++        pw[a + b] = pw[a] * pw[b];
++    }
++    let mut vals = vec![vs, va, vb, ve];
++    vals.extend(steps[..l - 1].iter().map(|&(a, b)| pw[a + b]));
++    vals.push(va * vb);
++    if let Cheat::Claim(k) = cheat {
++        vals[k] += K::ONE;
++    }
++    // everything below uses the values as sent
++    for (k, &(a, b)) in steps[..l - 1].iter().enumerate() {
++        pw[a + b] = vals[4 + k];
++    }
++    let pq = vals[l + 3];
++    let c0 = (d + 1) * ell;
++    let claims: Vec<K> = vals.iter().enumerate().map(|(k, &x)| x + t[c0 + k]).collect();
++    absorb_ks(tr, label::CLAIMS, &claims);
++    let eps = eq_point(&gamma, &r);
++    let (fa, fb) = steps[l - 1];
++    let rhs = chat - eps * pq + eps * ve + if cheat == Cheat::Rhs { K::ONE } else { K::ZERO };
++    let mut psi1: Vec<K> = steps[..l - 1].iter().map(|&(a, _)| pw[a]).chain([va, eps * pw[fa]]).collect();
++    let mut psi2: Vec<K> = steps[..l - 1].iter().map(|&(_, b)| pw[b]).chain([vb, pw[fb]]).collect();
++    let mut psi3: Vec<K> = steps[..l - 1].iter().map(|&(a, b)| pw[a + b]).chain([pq, rhs]).collect();
++    for &j in drop {
++        (psi1[j], psi2[j], psi3[j]) = (K::ZERO, K::ZERO, K::ZERO);
++    }
++    psi1.push(t[t.len() - 1]);
++    let p1 = interpolate(&nodes(m as u32 + 1), &psi1);
++    let p2 = interpolate(&nodes(m as u32), &psi2);
++    let p3 = interpolate(&nodes(m as u32), &psi3);
++    let mut n = vec![K::ZERO; 2 * m];
++    for (a, &x) in p1.iter().enumerate() {
++        for (b, &y) in p2.iter().enumerate() {
++            n[a + b] += x * y;
++        }
++    }
++    for (a, &x) in p3.iter().enumerate() {
++        n[a] -= x;
++    }
++    let z = z_poly(m);
++    let mut q = vec![K::ZERO; m];
++    for dd in (m..2 * m).rev() {
++        let c = n[dd];
++        q[dd - m] = c;
++        for (k, &zk) in z[..m].iter().enumerate() {
++            n[dd - m + k] -= c * zk;
++        }
++    }
++    let q0 = c0 + claims.len();
++    let q_lin: Vec<K> = (0..m).map(|j| horner(&q, K::from_u32(j as u32 + 1)) + t[q0 + j]).collect();
++    absorb_ks(tr, label::LIN_Q, &q_lin);
++    let r_lin: K = tr.chal(label::LIN_R).k_not_upto(m);
++    let v = horner(&p1, r_lin);
++    absorb_ks(tr, label::LIN_V, &[v]);
++    Msgs { rounds, claims, q_lin, v }
++}
++
++/// BROKEN verifier side: `ip_constraints_g` with the relations in `drop` replaced by 0 * 0 = 0 (m unchanged).
++fn constraints_dropped<K: Ext>(tr: &mut Transcript, msgs: &Msgs<K>, stmt: &Stmt, drop: &[usize]) -> Vec<Constraint<K>> {
++    let (d, ell, omega) = (stmt.d, stmt.ell, stmt.omega);
++    let steps = chain(d);
++    let (l, m) = (steps.len(), steps.len() + 1);
++    let gamma = derive_gamma::<K>(tr, ell);
++    let xs: Vec<F> = (0..=d as u32 + 1).map(F::from_u32).collect();
++    let (mut r, mut chat) = (Vec::new(), Aff::cst(K::ZERO));
++    for (i, mv) in msgs.rounds.iter().enumerate() {
++        absorb_ks(tr, label::SC, mv);
++        let ri: K = tr.chal(label::SC_R).k();
++        r.push(ri);
++        let mut g: Vec<Aff<K>> = vec![Aff::cst(K::ZERO)];
++        g.extend((0..=d).map(|j| Aff::cst(mv[j]) - Aff::var((d + 1) * i + j)));
++        g[0] = chat.clone() - g[1].clone();
++        let lam = lagrange_at(&xs, ri);
++        chat = g.iter().zip(&lam).fold(Aff::cst(K::ZERO), |a, (gj, &l)| a + gj.scale(l));
++    }
++    absorb_ks(tr, label::CLAIMS, &msgs.claims);
++    absorb_ks(tr, label::LIN_Q, &msgs.q_lin);
++    let r_lin: K = tr.chal(label::LIN_R).k_not_upto(m);
++    absorb_ks(tr, label::LIN_V, &[msgs.v]);
++    let eps = eq_point(&gamma, &r);
++    let c = &msgs.claims;
++    let c0 = (d + 1) * ell;
++    let hat = |k: usize| Aff::cst(c[k]) - Aff::var(c0 + k);
++    let (s, a, b, e, pq) = (hat(0), hat(1), hat(2), hat(3), hat(l + 3));
++    let mut pw: Vec<Option<Aff<K>>> = vec![None; d + 1];
++    pw[1] = Some(s);
++    for (k, &(x, y)) in steps[..l - 1].iter().enumerate() {
++        pw[x + y] = Some(hat(4 + k));
++    }
++    let p = |k: usize| pw[k].clone().expect("chain");
++    let (mut psi1, mut psi2, mut psi3) = (Vec::new(), Vec::new(), Vec::new());
++    for &(x, y) in &steps[..l - 1] {
++        psi1.push(p(x));
++        psi2.push(p(y));
++        psi3.push(p(x + y));
++    }
++    let (fx, fy) = steps[l - 1];
++    psi1.extend([a, p(fx).scale(eps)]);
++    psi2.extend([b, p(fy)]);
++    psi3.extend([pq.clone(), chat - pq.scale(eps) + e.scale(eps)]);
++    for &j in drop {
++        (psi1[j], psi2[j], psi3[j]) = (Aff::cst(K::ZERO), Aff::cst(K::ZERO), Aff::cst(K::ZERO));
++    }
++    let lam = lagrange_at(&nodes(m as u32 + 1), r_lin);
++    let lamm = lagrange_at(&nodes(m as u32), r_lin);
++    let lin = |ls: &[K], ps: &[Aff<K>]| ls.iter().zip(ps).fold(Aff::cst(K::ZERO), |a, (&l, p)| a + p.scale(l));
++    let tau = tau_prime_for(d, ell);
++    let big1 = lin(&lam, &psi1) + Aff::var(tau - 1).scale(lam[m]);
++    let big2 = lin(&lamm, &psi2);
++    let big3 = lin(&lamm, &psi3);
++    let q0 = c0 + l + 4;
++    let qa: Vec<Aff<K>> = (0..m).map(|j| Aff::cst(msgs.q_lin[j]) - Aff::var(q0 + j)).collect();
++    let big4 = lin(&lamm, &qa);
++    let z = (1..=m as u32).fold(K::ONE, |a, i| a * (r_lin - K::from_u32(i)));
++    let l2 = big2.scale(msgs.v) - big3 - big4.scale(z);
++    let enc = stmt.enc;
++    let eq = eq_table(&r);
++    let mut out = Vec::with_capacity(stmt.m_lcs());
++    let evals = [(&enc.a_s, c0, c[0]), (&enc.a_q, c0 + 1, c[1]), (&enc.b_q, c0 + 2, c[2]), (&enc.e_m, c0 + 3, c[3])];
++    for (rows, k, m) in evals {
++        let mut alpha = vec![K::ZERO; omega];
++        let mut kappa = K::ZERO;
++        for (x, row) in rows.iter().enumerate() {
++            kappa += eq[x] * K::from(row.c);
++            for &(i, co) in &row.terms {
++                alpha[i as usize] += eq[x] * K::from(co);
++            }
++        }
++        let mut coeffs: Vec<(usize, K)> = alpha.into_iter().enumerate().filter(|(_, x)| *x != K::ZERO).collect();
++        coeffs.extend(Aff::var(k).coords(omega));
++        out.push(Constraint { coeffs, rhs: m - kappa });
++    }
++    for (form, rhs) in [(big1, msgs.v), (l2, K::ZERO)] {
++        out.push(Constraint { coeffs: form.coords(omega), rhs: rhs - form.c });
++    }
++    for dc in &stmt.direct {
++        let coeffs = dc.terms.iter().map(|&(i, c)| (i as usize, K::from(c))).collect();
++        out.push(Constraint { coeffs, rhs: K::from(dc.rhs) });
++    }
++    out
++}
++
++/// The prover's `commit_stage` + `finish_stage` at lambda = 128, with the cheat. Q is computed
++/// honestly from the constraints of the verifier it targets (the real one unless `drop` is set).
++fn cheat_proof(params: &Params, stmt: &Stmt, w: &[F], rng: &mut StdRng, cheat: Cheat, drop: &[usize]) -> Vec<u8> {
++    type K = K5;
++    assert_eq!(params.lambda, Lambda::L128);
++    let t: Vec<K> = (0..stmt.tau_prime())
++        .map(|_| K::from_coords(&(0..K::ETA).map(|_| rand_f(rng)).collect::<Vec<F>>()))
++        .collect();
++    let mut u = w.to_vec();
++    t.iter().for_each(|x| u.extend_from_slice(x.coords()));
++    let mut tr = Transcript::init_stmt(params, stmt);
++    let mut lcs = LcsProver::<K>::commit(params, &u, rng);
++    let root = lcs.decs().root().to_vec();
++    tr.absorb(label::ROOT, &root);
++    let mut st = tr.chal(label::GAMMA);
++    let gamma: Vec<F> = (0..params.eta_decs * params.n_tot()).map(|_| st.f()).collect();
++    let h_r = lcs.decs().h_r(&gamma);
++    tr.absorb(label::HR, &h_r);
++    let mut replay = tr.clone();
++    let msgs = prove_msgs::<K>(&mut tr, stmt.d, &stmt.rows(w), &t, cheat, drop);
++    let constraints = if drop.is_empty() {
++        ip_constraints_g(&mut replay, &msgs, stmt)
++    } else {
++        constraints_dropped(&mut replay, &msgs, stmt, drop)
++    };
++    assert!(tr == replay, "cheating prover and verifier transcripts differ");
++    let mut st = tr.chal(label::LCS_GAMMA);
++    let gammas: Vec<K> = (0..stmt.m_lcs()).map(|_| st.k()).collect();
++    let c = Stage { params: params.clone(), lcs, tr, gammas, constraints, root, h_r, msgs };
++    let q = c.lcs.q(&c.gammas, &c.constraints);
++    finish_stage(&c, &q).0
++}
++
++/// BROKEN verifier copy (test 5 only): `verify_k` with `constraints_dropped`.
++fn verify_broken(params: &Params, stmt: &Stmt, proof: &[u8], drop: &[usize]) -> Result<(), Reject> {
++    type K = K5;
++    let (f, rest) = parse_fixed::<K>(params, stmt.d, stmt.ell, proof)?;
++    let mut tr = Transcript::init_stmt(params, stmt);
++    tr.absorb(label::ROOT, &f.root);
++    let mut st = tr.chal(label::GAMMA);
++    let decs_gamma: Vec<F> = (0..params.eta_decs * params.n_tot()).map(|_| st.f()).collect();
++    tr.absorb(label::HR, &f.h_r);
++    let constraints = constraints_dropped(&mut tr, &f.msgs, stmt, drop);
++    let mut st = tr.chal(label::LCS_GAMMA);
++    let gammas: Vec<K> = (0..stmt.m_lcs()).map(|_| st.k()).collect();
++    tr.absorb(label::LCS_Q, &ser_ks(&f.q));
++    let e = tr.chal(label::OPEN).leaf_set(params.n_leaves(), params.s_prime);
++    if proof.len() != params.proof_len(path_len(params.log_n, &e)) {
++        return Err(Reject::Length);
++    }
++    let siblings = rest.chunks_exact(params.lambda.digest_len()).map(<[u8]>::to_vec).collect();
++    let opening = LcsOpening {
++        rows_at_e: f.rows_at_e,
++        decs: DecsOpening { md_at_e: f.md_at_e, r_at_s: f.r_at_s, tapes: f.tapes, siblings },
++    };
++    let ok = lcs_verify::<K>(params, &f.root, &decs_gamma, &f.h_r, &gammas, &constraints, &f.q, &e, &opening);
++    if ok { Ok(()) } else { Err(Reject::Opening) }
++}
++
++// ---- statements and the harness ----
++
++const K_SBOX: usize = 4096;
++
++fn seeds() -> u64 {
++    std::env::var("CHEAT_SEEDS").ok().and_then(|s| s.parse().ok()).unwrap_or(20)
++}
++
++fn ns() -> Vec<usize> {
++    let s = std::env::var("CHEAT_N").unwrap_or_else(|_| "4096".into());
++    s.split(',').map(|x| x.trim().parse().expect("CHEAT_N: comma list of N")).collect()
++}
++
++fn var(i: usize) -> Affine {
++    Affine { terms: vec![(i as u32, F::ONE)], c: F::ZERO }
++}
++
++/// Test 3's statement at d = 7: k7 S-box rows y = x^7 (words x, y) and g groups of words
++/// (a, b, z, u, c, l) with rows u = a*b, c = u*z (a degree-3 product) and the linear row l = a + b + 3.
++fn mixed_encoding(k7: usize, g: usize) -> Encoding {
++    let n = (k7 + 3 * g).next_power_of_two();
++    let z = vec![Affine::default(); n];
++    let (mut a_s, mut a_q, mut b_q, mut e_m) = (z.clone(), z.clone(), z.clone(), z);
++    for i in 0..k7 {
++        (a_s[i], e_m[i]) = (var(2 * i), var(2 * i + 1));
++    }
++    for i in 0..g {
++        let w = 2 * k7 + 6 * i;
++        let r = k7 + 3 * i;
++        (a_q[r], b_q[r], e_m[r]) = (var(w), var(w + 1), var(w + 3));
++        (a_q[r + 1], b_q[r + 1], e_m[r + 1]) = (var(w + 3), var(w + 2), var(w + 4));
++        // 0 + 0 - (a + b - l + 3) = 0
++        e_m[r + 2] = Affine { terms: vec![(w as u32, F::ONE), (w as u32 + 1, F::ONE), (w as u32 + 5, -F::ONE)], c: F::from_u32(3) };
++    }
++    Encoding { a_s, a_q, b_q, e_m, direct: vec![] }
++}
++
++fn mixed_witness(k7: usize, g: usize, seed: u64) -> Vec<F> {
++    let mut r = StdRng::seed_from_u64(seed);
++    let mut w = synth::witness(7, &(0..k7).map(|_| rand_f(&mut r)).collect::<Vec<_>>());
++    for _ in 0..g {
++        let (a, b, z) = (rand_f(&mut r), rand_f(&mut r), rand_f(&mut r));
++        w.extend([a, b, z, a * b, a * b * z, a + b + F::from_u32(3)]);
++    }
++    w
++}
++
++const MIX: (usize, usize) = (2048, 512);
++
++fn stmt_of(d: usize, enc: &Encoding, omega: usize) -> Stmt<'_> {
++    Stmt { d, ell: enc.a_s.len().trailing_zeros() as usize, omega, enc, direct: vec![], public_words: vec![], equal_markers: false }
++}
++
++fn synth_witness(d: usize, seed: u64) -> Vec<F> {
++    let mut r = StdRng::seed_from_u64(seed);
++    synth::witness(d, &(0..K_SBOX).map(|_| rand_f(&mut r)).collect::<Vec<_>>())
++}
++
++fn prover_rng(seed: u64) -> StdRng {
++    StdRng::seed_from_u64(seed + 1000)
++}
++
++/// Test 1/3/4 cheats: one per chain intermediate, pq, and the last product's right-hand side.
++fn claim_cheats(d: usize) -> Vec<(String, Cheat)> {
++    let steps = chain(d);
++    let l = steps.len();
++    let mut out: Vec<(String, Cheat)> =
++        steps[..l - 1].iter().enumerate().map(|(k, &(a, b))| (format!("s{}", a + b), Cheat::Claim(4 + k))).collect();
++    out.push(("pq".into(), Cheat::Claim(l + 3)));
++    out.push((format!("m{}rhs", l + 1), Cheat::Rhs));
++    out
++}
++
++fn round_cheats(ell: usize) -> Vec<(String, Cheat)> {
++    [0, ell / 2, ell - 1].iter().map(|&i| (format!("round{}of{}", i + 1, ell), Cheat::Round(i))).collect()
++}
++
++fn len_ok(p: &Params, st: &Stmt, proof: &[u8]) -> bool {
++    inspect_stmt(p, st, proof).is_some_and(|i| p.proof_len(i.a_mt) == proof.len())
++}
++
++fn show(r: &Result<(), Reject>) -> (&'static str, String) {
++    match r {
++        Ok(()) => ("accept", "-".into()),
++        Err(e) => ("reject", format!("{e:?}")),
++    }
++}
++
++/// Runs the cheats on one statement for every seed; prints a CHEAT line per proof; returns failures.
++fn run(test: &str, stmt_name: &str, st: &Stmt, n: usize, wit: &dyn Fn(u64) -> Vec<F>, cheats: &[(String, Cheat)]) -> Vec<String> {
++    let p = Params::best_for(Lambda::L128, n, st.omega, st.tau_prime());
++    let mut bad = Vec::new();
++    for seed in 1..=seeds() {
++        let w = wit(seed);
++        assert!(st.first_failing(&w).is_none(), "witness must satisfy the statement");
++        for (name, cheat) in cheats {
++            let proof = cheat_proof(&p, st, &w, &mut prover_rng(seed), *cheat, &[]);
++            let r = verify_stmt(&p, st, &proof);
++            let lok = len_ok(&p, st, &proof);
++            let same = if *cheat == Cheat::Rhs {
++                let honest = prove_stmt(&p, st, &w, &mut prover_rng(seed)).expect("honest");
++                if honest == proof { "1" } else { "0" }
++            } else {
++                "-"
++            };
++            let (res, var) = show(&r);
++            println!(
++                "CHEAT test={test} d={} N={n} stmt={stmt_name} cheat={name} seed={seed} len_ok={} result={res} variant={var} same_as_honest={same}",
++                st.d, lok as u8
++            );
++            let expected = match cheat {
++                Cheat::None => r.is_ok(),
++                Cheat::Rhs => r.is_err() || same == "1",
++                _ => matches!(r, Err(ref e) if *e != Reject::Length && *e != Reject::Params),
++            };
++            if !lok || !expected {
++                bad.push(format!("{test} d={} N={n} {name} seed={seed}: {r:?} len_ok={lok}", st.d));
++            }
++        }
++    }
++    bad
++}
++
++fn synth_run(test: &str, d: usize, cheats: impl Fn(usize) -> Vec<(String, Cheat)>) {
++    let enc = synth::encoding(d, K_SBOX);
++    let st = synth::stmt(d, K_SBOX, &enc);
++    let mut bad = Vec::new();
++    for n in ns() {
++        bad.extend(run(test, "synth", &st, n, &|s| synth_witness(d, s), &cheats(st.ell)));
++    }
++    assert!(bad.is_empty(), "unexpected outcomes: {bad:#?}");
++}
++
++#[test]
++fn copy_matches_real_prover() {
++    for d in [3, 7] {
++        let enc = synth::encoding(d, K_SBOX);
++        let st = synth::stmt(d, K_SBOX, &enc);
++        let p = Params::best_for(Lambda::L128, 4096, st.omega, st.tau_prime());
++        let w = synth_witness(d, 1);
++        let ours = cheat_proof(&p, &st, &w, &mut prover_rng(1), Cheat::None, &[]);
++        assert!(ours == prove_stmt(&p, &st, &w, &mut prover_rng(1)).unwrap(), "d = {d}");
++        assert_eq!(verify_stmt(&p, &st, &ours), Ok(()));
++        assert_eq!(verify_broken(&p, &st, &ours, &[]), Ok(()), "broken copy with nothing dropped");
++    }
++}
++
++#[test]
++fn test1_claims_d7() {
++    synth_run("1", 7, |_| claim_cheats(7));
++}
++
++#[test]
++fn test2_sumcheck_d7() {
++    synth_run("2", 7, round_cheats);
++}
++
++#[test]
++fn test3_mixed_d7() {
++    let (k7, g) = MIX;
++    let enc = mixed_encoding(k7, g);
++    let st = stmt_of(7, &enc, 2 * k7 + 6 * g);
++    let mut cheats = vec![("none".to_string(), Cheat::None)];
++    cheats.extend(claim_cheats(7));
++    let mut bad = Vec::new();
++    for n in ns() {
++        bad.extend(run("3", "mixed", &st, n, &|s| mixed_witness(k7, g, s), &cheats));
++    }
++    assert!(bad.is_empty(), "unexpected outcomes: {bad:#?}");
++}
++
++#[test]
++fn test4_claims_d3() {
++    synth_run("4", 3, |_| claim_cheats(3));
++}
++
++#[test]
++fn test4_sumcheck_d3() {
++    synth_run("4", 3, round_cheats);
++}
++
++/// Test 5, SANITY ONLY, disabled by default (#[ignore]): a broken verifier that replaces the
++/// relations a claim appears in with 0 * 0 = 0 must ACCEPT that claim's cheat, and the real
++/// verifier must reject the same proof. Run with `--ignored`.
++#[test]
++#[ignore = "sanity check with a deliberately broken verifier; run with --ignored"]
++fn test5_sanity_broken_verifier() {
++    // d = 7 relations (0-based): M1 S*S=S2, M2 S2*S=S3, M3 S3*S3=S6, M4 A*B=PQ, M5 eps*S6*S = chat - eps*PQ + eps*E
++    sanity(
++        &[
++            ("s3", Cheat::Claim(5), &[1, 2]),
++            ("s2", Cheat::Claim(4), &[0, 1]),
++            ("s6", Cheat::Claim(6), &[2, 4]),
++            ("pq", Cheat::Claim(7), &[3, 4]),
++            ("m5rhs", Cheat::Rhs, &[4]),
++        ],
++        true,
++    );
++}
++
++/// Test 5 variants (Amendment 2), SANITY ONLY, disabled by default (#[ignore]): drop M3 only with
++/// the s6 cheat, and M4 only with the pq cheat. M5 still holds, so both verifiers must REJECT.
++#[test]
++#[ignore = "sanity check with a deliberately broken verifier; run with --ignored"]
++fn test5_sanity_m5_alone() {
++    sanity(&[("s6", Cheat::Claim(6), &[2]), ("pq", Cheat::Claim(7), &[3])], false);
++}
++
++/// Each case: (cheat name, cheat, relations dropped by the broken copy). `accept`: the broken copy
++/// is expected to accept (else to reject); the real verifier must reject unless the cheat is Rhs.
++fn sanity(cases: &[(&str, Cheat, &[usize])], accept: bool) {
++    let enc = synth::encoding(7, K_SBOX);
++    let st = synth::stmt(7, K_SBOX, &enc);
++    let mut bad = Vec::new();
++    for n in ns() {
++        let p = Params::best_for(Lambda::L128, n, st.omega, st.tau_prime());
++        for seed in 1..=seeds() {
++            let w = synth_witness(7, seed);
++            for &(name, cheat, drop) in cases {
++                let proof = cheat_proof(&p, &st, &w, &mut prover_rng(seed), cheat, drop);
++                let (rb, rr) = (verify_broken(&p, &st, &proof, drop), verify_stmt(&p, &st, &proof));
++                // control: the broken copy with nothing dropped rejects the plain cheat like the real verifier
++                let plain = cheat_proof(&p, &st, &w, &mut prover_rng(seed), cheat, &[]);
++                let rc = verify_broken(&p, &st, &plain, &[]);
++                let dropped: Vec<String> = drop.iter().map(|j| format!("M{}", j + 1)).collect();
++                let lok = len_ok(&p, &st, &proof);
++                println!(
++                    "CHEAT test=5 d=7 N={n} stmt=synth cheat={name} drop={} seed={seed} len_ok={} broken={} real={} real_variant={} control_broken_nodrop={}",
++                    dropped.join("+"), lok as u8, show(&rb).0, show(&rr).0, show(&rr).1, show(&rc).0
++                );
++                let control_ok = rc == verify_stmt(&p, &st, &plain);
++                if !(lok && rb.is_ok() == accept && (rr.is_err() || cheat == Cheat::Rhs) && control_ok) {
++                    bad.push(format!("5 N={n} {name} seed={seed}: broken {rb:?} real {rr:?} control {rc:?}"));
++                }
++            }
++        }
++    }
++    assert!(bad.is_empty(), "unexpected outcomes: {bad:#?}");
++}
+diff -ruN pristine/src/prototype/smallwood/src/sumcheck.rs work/src/prototype/smallwood/src/sumcheck.rs
+--- a/prototype/smallwood/src/sumcheck.rs	2026-12-16 17:27:44.271623254 +0000
++++ b/prototype/smallwood/src/sumcheck.rs	2026-12-16 17:34:50.555225058 +0000
+@@ -340,3 +340,6 @@
+     }
+     out
+ }
++
++#[cfg(test)]
++mod cheat;

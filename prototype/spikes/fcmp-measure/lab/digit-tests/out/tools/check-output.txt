@@ -1,0 +1,16 @@
+x            = 0x49483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+honest digits: integer value == x, digit sum 253, top index 232 , max digit 128
+test1 digits : integer value == x + q exactly, digit sum 253, top index 245 , max digit 120
+(x + q) mod p= 0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4  != x: True
+control                              committed=honest                               v=x  built=yes  verify=ACCEPTED
+control_vpub_x                       committed=honest                               v=x  built=yes  verify=ACCEPTED
+sanity_honest_vpub_x_plus_1          committed=honest                               v=x  built=yes  verify=REJECTED
+sanity_honest_vpub_x_plus_q          committed=honest                               v=x  built=yes  verify=REJECTED
+test1_malleated                      committed=x+q digits                           v=x+q  built=yes  verify=ACCEPTED
+test1_malleated_vpub_x_plus_q        committed=x+q digits                           v=x+q  built=yes  verify=ACCEPTED
+test1b_control_fix                   committed=honest                               v=x  built=yes  verify=ACCEPTED
+test1b_control_fix_vpub_x            committed=honest                               v=x  built=yes  verify=ACCEPTED
+test1b_malleated_fix                 committed=x+q digits                           v=x+q  built=yes  verify=REJECTED
+test1b_malleated_fix_vpub_x_plus_q   committed=x+q digits                           v=x+q  built=yes  verify=REJECTED
+test2_fractional                     committed=honest with d0+1/2, d1-1/4 (field)   v=x  built=yes  verify=REJECTED
+all arithmetic checks passed

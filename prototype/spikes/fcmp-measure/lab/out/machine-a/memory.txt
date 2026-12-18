@@ -1,0 +1,16 @@
+2026-12-11T17:04:14Z current_kib 126996 cgroup_peak_kib 450312 anon_kib 28264 largest_rss_kib 40004 comm cargo
+2026-12-11T17:04:47Z current_kib 131156 cgroup_peak_kib 450312 anon_kib 32428 largest_rss_kib 40004 comm cargo
+2026-12-11T17:05:19Z current_kib 129124 cgroup_peak_kib 450312 anon_kib 30608 largest_rss_kib 40004 comm cargo
+2026-12-11T17:05:51Z current_kib 132368 cgroup_peak_kib 450312 anon_kib 33864 largest_rss_kib 40004 comm cargo
+2026-12-11T17:06:23Z current_kib 129368 cgroup_peak_kib 450312 anon_kib 30740 largest_rss_kib 40004 comm cargo
+2026-12-11T17:06:56Z current_kib 132184 cgroup_peak_kib 450312 anon_kib 33472 largest_rss_kib 40004 comm cargo
+2026-12-11T17:07:28Z current_kib 130612 cgroup_peak_kib 450312 anon_kib 32052 largest_rss_kib 40004 comm cargo
+2026-12-11T17:08:00Z current_kib 134664 cgroup_peak_kib 450312 anon_kib 36052 largest_rss_kib 40004 comm cargo
+2026-12-11T17:08:32Z current_kib 134912 cgroup_peak_kib 450312 anon_kib 36304 largest_rss_kib 40004 comm cargo
+2026-12-11T17:09:05Z current_kib 133208 cgroup_peak_kib 450312 anon_kib 34316 largest_rss_kib 40004 comm cargo
+2026-12-11T17:09:37Z current_kib 140376 cgroup_peak_kib 450312 anon_kib 41560 largest_rss_kib 40004 comm cargo
+2026-12-11T17:10:09Z current_kib 140168 cgroup_peak_kib 450312 anon_kib 41560 largest_rss_kib 40004 comm cargo
+2026-12-11T17:10:41Z current_kib 138624 cgroup_peak_kib 450312 anon_kib 39892 largest_rss_kib 40004 comm cargo
+2026-12-11T17:11:14Z current_kib 140672 cgroup_peak_kib 450312 anon_kib 42052 largest_rss_kib 40004 comm cargo
+2026-12-11T17:11:46Z current_kib 150656 cgroup_peak_kib 450312 anon_kib 52044 largest_rss_kib 40004 comm cargo
+2026-12-11T17:12:18Z current_kib 148148 cgroup_peak_kib 450312 anon_kib 24140 largest_rss_kib 39528 comm cargo

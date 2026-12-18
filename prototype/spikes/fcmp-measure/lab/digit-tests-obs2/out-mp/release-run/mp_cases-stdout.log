@@ -1,0 +1,31 @@
+
+running 1 test
+test tests::digit_obs2_mp_cases ... 4 C1 branch blinds and 3 C2 branch blinds took 2110ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2092ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2288ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2282ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2284ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2286ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2289ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2291ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2291ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2288ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2295ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2287ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2287ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2288ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2286ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2293ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2285ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2285ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2292ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2286ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2286ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2286ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2286ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2292ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2290ms to calculate
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 738.46s
+

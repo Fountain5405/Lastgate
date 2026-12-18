@@ -1,0 +1,6 @@
++ cargo fetch --locked
++ cargo build --release --locked --tests --bins
++ cargo test --release --locked
++ cargo test --release --locked -- --ignored
++ bash -c python3 -I tools/kat.py > <home>/musings-jobs/smallwood-degree7/logs/baseline/kat-py.out && diff <home>/musings-jobs/smallwood-degree7/logs/baseline/kat-py.out tests/kat.txt
++ cargo test --release --locked --test zz_d3_identity -- --nocapture

@@ -1,0 +1,11 @@
+box: 5600G box (machine-a), AMD Ryzen 5 5600G with Radeon Graphics, 6 cores / 12 threads, 14 GB RAM, 6.8.0-151-generic
+os: Ubuntu 24.04.5 LTS; kernel 6.8.0-151-generic
+governor during the run: performance (restored to powersave after)
+kit: curve383-msm (SHA256SUMS d4cb29b5…), vendored crates; toolchain: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+start: 2026-12-12T13:21:43Z UTC, load average 0.00 0.00 0.00 1/265 678169
+end:   2026-12-12T13:23:03Z UTC, load average 0.92 0.34 0.13 1/264 679137
+run: machine-a-run.sh in a systemd transient service (MemoryMax=4G, no swap, RuntimeMaxSec=7200, OOMPolicy=continue, no network, no new privileges, nice 0, no pinning); exit code of the service 0; run-exit-code.txt 0
+memory (memory.txt, read every 30 s, so a peak shorter than that can be missed): largest single process RSS 16 MiB (2026-12-12T13:22:45Z); the service's anonymous memory 15 MiB (2026-12-12T13:22:45Z); the service's memory.peak, which also counts the page cache of the build and the results files, 719 MiB (2026-12-12T13:22:13Z)
+time -v: see out/params-time-v.txt and out/bench-time-v.txt
+systemd OOMPolicy of the service: OOMPolicy=continue
+idle: the box was quiet for 5 minutes before the start (1-minute load under 1.0, no lane, monerod or build of any user). A check every 30 s during the run found no process outside the job's own service that was a lane, monerod, cargo, rustc, compiler or build, or used over 20% of a CPU. The 1-minute load, which includes the job's own build and test threads, is in load.txt.

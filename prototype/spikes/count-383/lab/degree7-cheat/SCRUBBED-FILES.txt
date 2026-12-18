@@ -1,0 +1,8 @@
+Files whose content or name was changed before publishing, to remove lab machine names, user names and local paths.
+Every other file is byte-identical to what the lab returned. The lab checksum files (lab-SHA256SUMS) refer to the original bytes and names.
+
+out/HOWTO-RUN.txt
+out/lab-SHA256SUMS
+out/logs/commands.txt
+out/smoke/a2-build.log
+out/smoke/full-suite.log

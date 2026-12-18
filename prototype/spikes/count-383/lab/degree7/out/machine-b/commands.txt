@@ -1,0 +1,19 @@
+# cwd: <home>/musings-jobs/smallwood-degree7/patched/prototype/smallwood (d67f6f4 + degree7.patch); every command under: systemd-run --user --scope -p MemoryMax=8G nice -n 10
++ cargo build --release --locked --offline --tests --bins
++ cargo test --release --locked --offline
++ cargo test --release --locked --offline -- --ignored
++ bash -c python3 -I tools/kat.py > <home>/musings-jobs/smallwood-degree7/logs/machine-b/kat-py.out && diff <home>/musings-jobs/smallwood-degree7/logs/machine-b/kat-py.out tests/kat.txt
++ cargo test --release --locked --offline --test zz_d3_identity -- --nocapture
++ diff <home>/musings-jobs/smallwood-degree7/logs/baseline/identity.txt <home>/musings-jobs/smallwood-degree7/logs/machine-b/identity.txt
++ cargo test --release --locked --offline --test degree7 -- --nocapture --test-threads 1
++ bash -c target/release/measure synth --lambda 128 --log-n 12 --d 3 --k 4096 --proofs 20 --seed 11 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d3-N4096.json
++ bash -c target/release/measure synth --lambda 128 --log-n 16 --d 3 --k 4096 --proofs 20 --seed 11 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d3-N65536.json
++ bash -c target/release/measure synth --lambda 128 --log-n 12 --d 7 --k 4096 --proofs 20 --seed 11 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d7-N4096.json
++ bash -c target/release/measure synth --lambda 128 --log-n 16 --d 7 --k 4096 --proofs 20 --seed 11 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d7-N65536.json
++ python3 -I <home>/musings-jobs/smallwood-degree7/model_vs_measured.py <home>/musings-jobs/smallwood-degree7/patched/prototype/spikes/count-383 <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d3-N4096.json <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d3-N65536.json <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d7-N4096.json <home>/musings-jobs/smallwood-degree7/logs/machine-b/size-d7-N65536.json
++ bash -c target/release/measure synth --lambda 128 --log-n 12 --d 3 --k 4096 --proofs 3 --seed 21 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d3-N4096.json
++ bash -c target/release/measure synth --lambda 128 --log-n 16 --d 3 --k 4096 --proofs 3 --seed 21 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d3-N65536.json
++ bash -c target/release/measure synth --lambda 128 --log-n 12 --d 7 --k 4096 --proofs 3 --seed 21 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d7-N4096.json
++ bash -c target/release/measure synth --lambda 128 --log-n 16 --d 7 --k 4096 --proofs 3 --seed 21 > <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d7-N65536.json
++ python3 -I <home>/musings-jobs/smallwood-degree7/kit/summarize.py <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d3-N4096.json <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d3-N65536.json <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d7-N4096.json <home>/musings-jobs/smallwood-degree7/logs/machine-b/smoke-d7-N65536.json
++ [size-d7-N4096-200] target/release/measure synth --lambda 128 --log-n 12 --d 7 --k 4096 --proofs 200 --seed 12 (systemd-run --user --scope -p MemoryMax=8G nice -n 10)

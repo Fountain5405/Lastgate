@@ -1,0 +1,26 @@
+Files whose content or name was changed before publishing, to remove lab machine names, user names and local paths.
+Every other file is byte-identical to what the lab returned. The lab checksum files (lab-SHA256SUMS) refer to the original bytes and names.
+
+kit/README.md
+kit/machine-a-run.sh
+kit/machine-b-smoke/NOT-QUIET.txt
+kit/machine-b-smoke/analyze-exit-code.txt
+kit/machine-b-smoke/analyze-stderr.txt
+kit/machine-b-smoke/bench-exit-code.txt
+kit/machine-b-smoke/bench-stderr.txt
+kit/machine-b-smoke/bench-time-v.txt
+kit/machine-b-smoke/bench.txt
+kit/machine-b-smoke/build-exit-code.txt
+kit/machine-b-smoke/build.txt
+kit/machine-b-smoke/info.txt
+kit/machine-b-smoke/params-exit-code.txt
+kit/machine-b-smoke/params-stderr.txt
+kit/machine-b-smoke/params-time-v.txt
+kit/machine-b-smoke/params.txt
+kit/machine-b-smoke/table.md
+out/REPORT.md
+out/box-info.txt
+out/lab-SHA256SUMS
+out/out/build.txt
+out/out/lab-SHA256SUMS
+out/out/table.md

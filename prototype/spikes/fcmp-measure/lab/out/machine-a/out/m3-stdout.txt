@@ -1,0 +1,21 @@
+
+running 1 test
+test tests::measure_verify_time ... Output blinds took 2064ms to calculate
+Output blinds took 2067ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4530ms to calculate
+Output blinds took 2066ms to calculate
+Output blinds took 2064ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4504ms to calculate
+Output blinds took 2069ms to calculate
+Output blinds took 2062ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4508ms to calculate
+Output blinds took 2064ms to calculate
+Output blinds took 2063ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4507ms to calculate
+Output blinds took 2065ms to calculate
+Output blinds took 2066ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4511ms to calculate
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 480.60s
+

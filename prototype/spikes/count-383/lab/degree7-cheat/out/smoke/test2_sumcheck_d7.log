@@ -1,0 +1,14 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running unittests src/lib.rs (target/release/deps/smallwood-482cc6868fbe9f13)
+
+running 1 test
+test sumcheck::cheat::test2_sumcheck_d7 ... CHEAT test=2 d=7 N=4096 stmt=synth cheat=round1of12 seed=1 len_ok=1 result=reject variant=Opening same_as_honest=-
+CHEAT test=2 d=7 N=4096 stmt=synth cheat=round7of12 seed=1 len_ok=1 result=reject variant=Opening same_as_honest=-
+CHEAT test=2 d=7 N=4096 stmt=synth cheat=round12of12 seed=1 len_ok=1 result=reject variant=Opening same_as_honest=-
+CHEAT test=2 d=7 N=4096 stmt=synth cheat=round1of12 seed=2 len_ok=1 result=reject variant=Opening same_as_honest=-
+CHEAT test=2 d=7 N=4096 stmt=synth cheat=round7of12 seed=2 len_ok=1 result=reject variant=Opening same_as_honest=-
+CHEAT test=2 d=7 N=4096 stmt=synth cheat=round12of12 seed=2 len_ok=1 result=reject variant=Opening same_as_honest=-
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.40s
+

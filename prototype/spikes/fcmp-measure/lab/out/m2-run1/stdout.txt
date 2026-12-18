@@ -1,0 +1,50 @@
+
+running 1 test
+test tests::measure_rows ... Output blinds took 2049ms to calculate
+Output blinds took 2048ms to calculate
+0 C1 branch blinds and 0 C2 branch blinds took 0ms to calculate
+Median time to verify 1 proof(s) was 23ms (n=1)
+Output blinds took 2055ms to calculate
+Output blinds took 2051ms to calculate
+2 C1 branch blinds and 0 C2 branch blinds took 600ms to calculate
+Median time to verify 1 proof(s) was 24ms (n=1)
+Output blinds took 2053ms to calculate
+Output blinds took 2052ms to calculate
+2 C1 branch blinds and 2 C2 branch blinds took 1301ms to calculate
+Median time to verify 1 proof(s) was 32ms (n=1)
+Output blinds took 2057ms to calculate
+Output blinds took 2056ms to calculate
+4 C1 branch blinds and 2 C2 branch blinds took 1906ms to calculate
+Median time to verify 1 proof(s) was 33ms (n=1)
+Output blinds took 2055ms to calculate
+Output blinds took 2054ms to calculate
+4 C1 branch blinds and 4 C2 branch blinds took 2606ms to calculate
+Median time to verify 1 proof(s) was 34ms (n=1)
+Output blinds took 2057ms to calculate
+Output blinds took 2057ms to calculate
+6 C1 branch blinds and 4 C2 branch blinds took 3211ms to calculate
+Median time to verify 1 proof(s) was 40ms (n=1)
+Output blinds took 2055ms to calculate
+Output blinds took 2058ms to calculate
+6 C1 branch blinds and 6 C2 branch blinds took 3911ms to calculate
+Median time to verify 1 proof(s) was 41ms (n=1)
+Output blinds took 2056ms to calculate
+Output blinds took 2057ms to calculate
+8 C1 branch blinds and 6 C2 branch blinds took 4519ms to calculate
+Median time to verify 1 proof(s) was 42ms (n=1)
+Output blinds took 2056ms to calculate
+Output blinds took 2059ms to calculate
+8 C1 branch blinds and 8 C2 branch blinds took 5218ms to calculate
+Median time to verify 1 proof(s) was 56ms (n=1)
+Output blinds took 2056ms to calculate
+Output blinds took 2059ms to calculate
+0 C1 branch blinds and 0 C2 branch blinds took 0ms to calculate
+FAILED
+
+failures:
+
+failures:
+    tests::measure_rows
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 354.05s
+

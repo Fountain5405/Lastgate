@@ -1,0 +1,24 @@
+   Compiling smallwood v0.1.0 (<home>/musings-jobs/smallwood-degree7/patched/prototype/smallwood)
+    Finished `release` profile [optimized] target(s) in 1.63s
+     Running tests/zz_d3_identity.rs (target/release/deps/zz_d3_identity-be5b0c68abb46653)
+
+running 1 test
+IDENT L128 N=4096 s=61 seed=1 len=45256 sha3_256=d8efb0590e6d78395df7633044503fcb954b32a7e266c33231b42f21e1254a10
+IDENT L128 N=4096 s=61 seed=2 len=45192 sha3_256=fb495163d82a0bd3c8bfecfdaf42893b8670069db9dbf713a6e57a21f44d1fc8
+IDENT L128 N=4096 s=61 seed=3 len=45256 sha3_256=9a347d741c2f416f502248e76ce1f16f080c7e2bc4f9819083a298643ad0e277
+IDENT L100 N=4096 s=70 seed=1 len=34948 sha3_256=13066cace33a766f7d17369be60af705f1719c1ace00ac48f3220da439dfdd86
+IDENT L100 N=4096 s=70 seed=2 len=35098 sha3_256=b9dbe600199146005561887c2ee64f49b63aef2546718b86ce6374311098abf7
+IDENT L100 N=4096 s=70 seed=3 len=35023 sha3_256=0b21e62aced7d376b2a3f7772d9b107820be1124288ded8c342bdd8c56c16558
+IDENT L128 N=1024 s=67 seed=1 len=66236 sha3_256=610f9411c8e662d549564fa3cc4e56471d49fd778c7997a906c43529ca0fb4c9
+IDENT L128 N=1024 s=67 seed=2 len=66524 sha3_256=7eb0fc80fdc1b067c288f18e46a945d705e8193f4aa2f3a7a486cb6a5d9cfcca
+IDENT L128 N=1024 s=67 seed=3 len=66172 sha3_256=b6595a9d4f809e1feee80f9754cd74994c94d03d7b60a70dae8711cc4030d1b8
+IDENT L128 N=65536 s=53 seed=1 len=33324 sha3_256=41574b15bcbb24f19ec4d3140a0158bb8a4642285718e8448f6ff806197778c2
+IDENT L128 N=65536 s=53 seed=2 len=33548 sha3_256=baaa9e90dfe1de4879964a760711af7a69889cf5d80bfb7a58d69dcbf9081e8a
+IDENT L128 N=65536 s=53 seed=3 len=33420 sha3_256=125f155c9cdfa39ce6533d32d319b1dba337fbcb647f89218ff201165b4773ba
+IDENT L128 N=4096 s=61 seed=1 len=45256 sha3_256=d8efb0590e6d78395df7633044503fcb954b32a7e266c33231b42f21e1254a10
+IDENT L128 N=4096 s=61 seed=2 len=45192 sha3_256=fb495163d82a0bd3c8bfecfdaf42893b8670069db9dbf713a6e57a21f44d1fc8
+IDENT L128 N=4096 s=61 seed=3 len=45256 sha3_256=9a347d741c2f416f502248e76ce1f16f080c7e2bc4f9819083a298643ad0e277
+test dump_d3_proof_hashes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.54s
+

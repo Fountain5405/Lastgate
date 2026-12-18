@@ -1,0 +1,232 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running unittests src/lib.rs (target/release/deps/smallwood-482cc6868fbe9f13)
+
+running 7 tests
+test sumcheck::cheat::test5_sanity_broken_verifier ... ignored, sanity check with a deliberately broken verifier; run with --ignored
+test sumcheck::cheat::copy_matches_real_prover ... ok
+test sumcheck::cheat::test2_sumcheck_d7 ... ok
+test sumcheck::cheat::test4_sumcheck_d3 ... ok
+test sumcheck::cheat::test1_claims_d7 ... ok
+test sumcheck::cheat::test3_mixed_d7 ... ok
+test sumcheck::cheat::test4_claims_d3 ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.45s
+
+     Running unittests src/bin/measure.rs (target/release/deps/measure-568d8f2b54fbbc95)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/broken.rs (target/release/deps/broken-1afbfaa3e55a4865)
+
+running 3 tests
+test control_valid_statement_verifies ... ok
+test broken_witness_vectors_are_rejected ... ok
+test broken_statements_are_rejected ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running tests/decs.rs (target/release/deps/decs-aab05be46924a079)
+
+running 12 tests
+test interpolate_over_k ... ok
+test unopened_set_is_smallest_not_in_e ... ok
+test kat_values ... ok
+test bad_e_rejected_without_panic ... ok
+test kat_full_decs ... ok
+test hand_built_params_do_not_panic ... ok
+test wrong_lengths_rejected_without_panic ... ok
+test bad_degree_row_always_rejected ... ok
+test eval_on_dom_matches_eval ... ok
+test single_tampering_rejected ... ok
+test interpolate_roundtrip ... ok
+test honest_small_and_real ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/degree7.rs (target/release/deps/degree7-808bfa96d582a6c7)
+
+running 4 tests
+test other_degree_verifier_rejects ... ok
+test wrong_sbox_output ... ok
+test one_element_per_class_changed ... ok
+test honest_proofs_verify ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+     Running tests/encoding.rs (target/release/deps/encoding-9dbb61e17e72f01b)
+
+running 13 tests
+test hash_helpers_agree_with_sidecar ... ok
+test public_words_equal_to_values ... ok
+test symbolic_permutation_matches_real ... ok
+test counts_and_shape ... ok
+test boundary_transactions_pass ... ok
+test path_tamper_hits_only_the_root_rows_of_that_input ... ok
+test selection_rows_bite_alone ... ok
+test bit_rows_bite_alone ... ok
+test broken_rules_are_caught ... ok
+test targeted_tampering ... ok
+test random_transactions_satisfy_all_rows ... ok
+test extreme_amounts_and_all_carries ... ok
+test carry_bit_rows_bite_alone ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/field.rs (target/release/deps/field-8e9587f96aa4842f)
+
+running 6 tests
+test defining_polynomials ... ok
+test deserialize_rejects ... ok
+test lagrange ... ok
+test kat_python ... ok
+test ser_roundtrip ... ok
+test points ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/forge.rs (target/release/deps/forge-a7d1b326553df457)
+
+running 5 tests
+test factor_q ... ignored, lab
+test tightness ... ignored, lab
+test free_attempt ... ok
+test quick ... ok
+test control ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 10.24s
+
+     Running tests/fs_order.rs (target/release/deps/fs_order-bc1be0d65853b831)
+
+running 3 tests
+test init_depends_on_each_of_the_eleven_parameters ... ok
+test order_l100 ... ok
+test order_l128 ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+
+     Running tests/lcs.rs (target/release/deps/lcs-5180da8529ec3ff1)
+
+running 14 tests
+test honest_k4 ... ok
+test hand_built_params_do_not_panic ... ok
+test honest_k5 ... ok
+test mask_sampling_rule ... ok
+test k_valued_constraint ... ok
+test point_check_catches_false_rhs_with_shifted_q ... ok
+test point_check_catches_om_preserving_change ... ok
+test tamper_q_every_coefficient ... ok
+test tamper_words_gammas_shapes ... ok
+test mask_sums_to_zero ... ok
+test honest_real_k4 ... ok
+test false_constraint_rejected ... ok
+test tamper_q_real ... ok
+test honest_real_k5 ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/measure.rs (target/release/deps/measure-bf2c34c06715f6dc)
+
+running 5 tests
+test usage_error ... ok
+test size_mode_two_proofs ... ok
+test info_mode_has_predicted_rows ... ok
+test seed_determinism ... ok
+test sweep_mode ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.35s
+
+     Running tests/merkle.rs (target/release/deps/merkle-73e5dde61c04c722)
+
+running 7 tests
+test adjacent_pairs_agree ... ok
+test path_len_fixed ... ok
+test single_leaf_tree ... ok
+test root_from_never_panics ... ok
+test kat_values ... ok
+test statistics_26_of_4096 ... ok
+test roundtrip_and_tamper ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/params.rs (target/release/deps/params-50b7595af78b44bb)
+
+running 8 tests
+test custom_huge_values_do_not_overflow ... ok
+test caps_on_eta_decs_and_vec_len ... ok
+test invalid_sets ... ok
+test custom_toy ... ok
+test headline_100 ... ok
+test headline_128 ... ok
+test validate_accepts_constructed_sets ... ok
+test best_table ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+     Running tests/prove.rs (target/release/deps/prove-6421c34c24848b43)
+
+running 9 tests
+test bad_params ... ok
+test invalid_witness ... ok
+test l100_4096 ... ok
+test equal_markers ... ok
+test l128_4096 ... ok
+test forced_parameter_sets ... ok
+test prover_uses_its_generator ... ok
+test every_public_word ... ok
+test l128_1024 ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+     Running tests/sumcheck.rs (target/release/deps/sumcheck-508d014ae56195e2)
+
+running 8 tests
+test masked_k4 ... ok
+test masked_k5 ... ok
+test broken_k4 ... ok
+test completeness_k4 ... ok
+test broken_k5 ... ok
+test completeness_k5 ... ok
+test tamper_k4 ... ok
+test tamper_k5 ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/tamper.rs (target/release/deps/tamper-8a5fa41981022337)
+
+running 4 tests
+test every_byte ... ignored, lab
+test truncated_and_extended ... ok
+test noncanonical_word ... ok
+test every_97th_byte ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 11.68s
+
+     Running tests/transcript.rs (target/release/deps/transcript-b10de766cadd501d)
+
+running 8 tests
+test chal_is_pure_and_labels_differ ... ok
+test absorb_states_match_kat ... ok
+test challenge_vectors ... ok
+test hash_vectors ... ok
+test leaf_set_shape_and_k_not_123_hook ... ok
+test sampling_vectors ... ok
+test init_with_public_struct_uses_52_words ... ok
+test stream_f_canonical ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/zk_structure.rs (target/release/deps/zk_structure-b7513f6bdd10536e)
+
+running 1 test
+test counting_argument_on_the_real_point_sets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests smallwood
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

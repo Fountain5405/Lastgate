@@ -1,0 +1,10 @@
+CHECK field=q383 ok
+CHECK field=p383-crandall ok
+CHECK field=r382-crandall ok
+MULCHAIN field=helioselene iters=5000000 reps=21 median_ns=20.102 min_ns=20.100 max_ns=20.111
+MULCHAIN field=ed25519-base iters=10000000 reps=21 median_ns=31.272 min_ns=30.921 max_ns=31.299
+MULCHAIN field=p383-crandall iters=5000000 reps=21 median_ns=36.737 min_ns=36.646 max_ns=36.870
+MULCHAIN field=r382-crandall iters=5000000 reps=21 median_ns=38.695 min_ns=38.631 max_ns=38.762
+MULCHAIN field=p383-montgomery iters=2000000 reps=21 median_ns=69.723 min_ns=69.068 max_ns=70.207
+MULCHAIN field=q383-montgomery iters=2000000 reps=21 median_ns=69.696 min_ns=69.286 max_ns=70.419
+MULCHAIN field=r382-montgomery iters=2000000 reps=21 median_ns=69.781 min_ns=69.259 max_ns=70.320

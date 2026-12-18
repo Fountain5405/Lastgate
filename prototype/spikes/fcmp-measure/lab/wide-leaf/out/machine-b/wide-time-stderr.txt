@@ -1,0 +1,20 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/release/deps/full_chain_membership_proofs-0ad5d9d0919c0116)
+FCMP_ROWS P mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+FCMP_ROWS V mode=0 inputs=2 layers=8 c1_muls=506 c2_muls=256 c1_padded=512 c2_padded=256 c1_vcs=23 c2_vcs=23
+LEAF_VERIFY_TIME wide=true c1_padded=512 c2_padded=256 runs=3 median_ms=42.323 q1_ms=42.308 q3_ms=42.517 iqr_ms=0.209 min_ms=42.308 max_ms=42.517 proof_bytes=7872 all_ms=[42.517035, 42.322994, 42.308476]

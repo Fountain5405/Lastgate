@@ -1,0 +1,11 @@
+sha256 exit=0
+unpack exit=0
+patch exit=0
+build exit=0
+test exit=0
+kat-py exit=0
+timing-d3-N4096 exit=0
+timing-d3-N65536 exit=0
+timing-d7-N4096 exit=0
+timing-d7-N65536 exit=0
+summary exit=0

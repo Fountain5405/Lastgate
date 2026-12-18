@@ -1,0 +1,19 @@
+build exit=0
+test exit=0
+test-ignored exit=0
+kat-py exit=0
+identity exit=0
+identity-diff exit=0
+checks exit=0
+size-d3-N4096 exit=0
+size-d3-N65536 exit=0
+size-d7-N4096 exit=0
+size-d7-N65536 exit=0
+model exit=0
+smoke-d3-N4096 exit=0
+smoke-d3-N65536 exit=0
+smoke-d7-N4096 exit=0
+smoke-d7-N65536 exit=0
+smoke-summary exit=0
+DONE
+size-d7-N4096-200 exit=0

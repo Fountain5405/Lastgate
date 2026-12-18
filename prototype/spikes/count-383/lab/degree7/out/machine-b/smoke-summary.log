@@ -1,0 +1,7 @@
+| d | N | runs | all verified | prove median | prove q1 | prove q3 | prove IQR | verify median | verify q1 | verify q3 | verify IQR | bytes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 4096 | 3 | True | 99.2 | 99.1 | 102.0 | 3.0 | 13.9 | 13.8 | 13.9 | 0.1 | 48088,48152 |
+| 3 | 65536 | 3 | True | 785.7 | 765.3 | 809.4 | 44.2 | 8.5 | 8.5 | 8.6 | 0.1 | 35220,35252,35316 |
+| 7 | 4096 | 3 | True | 54.4 | 54.4 | 56.2 | 1.8 | 6.8 | 6.8 | 6.8 | 0.0 | 35040,35136,35168 |
+| 7 | 65536 | 3 | True | 512.2 | 499.8 | 528.5 | 28.7 | 4.6 | 4.6 | 4.6 | 0.0 | 26948,27460,27556 |
+times in ms (prove and verify calls only, warm; see measure's README)

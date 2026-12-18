@@ -1,0 +1,187 @@
+{
+  "N": 4096,
+  "a_mt_expected": 162.97055994637657,
+  "a_mt_worst": 182,
+  "d": 7,
+  "ell": 12,
+  "encoding_build_ms": 0.47,
+  "eta": 5,
+  "eta_decs": 22,
+  "expected_bytes": 35135.05791828405,
+  "fixed_len": 29920,
+  "formula_mismatch": 0,
+  "k": 4096,
+  "lambda": 128,
+  "m_mult": 5,
+  "mode": "synth",
+  "n": 169,
+  "omega": 8192,
+  "proofs": [
+    {
+      "a_mt": 166,
+      "bytes": 35232,
+      "proof_len": 35232,
+      "prove_ms": 58.388,
+      "verified": true,
+      "verify_ms": 6.896
+    },
+    {
+      "a_mt": 173,
+      "bytes": 35456,
+      "proof_len": 35456,
+      "prove_ms": 54.636,
+      "verified": true,
+      "verify_ms": 6.86
+    },
+    {
+      "a_mt": 172,
+      "bytes": 35424,
+      "proof_len": 35424,
+      "prove_ms": 54.457,
+      "verified": true,
+      "verify_ms": 6.904
+    },
+    {
+      "a_mt": 166,
+      "bytes": 35232,
+      "proof_len": 35232,
+      "prove_ms": 54.415,
+      "verified": true,
+      "verify_ms": 6.825
+    },
+    {
+      "a_mt": 162,
+      "bytes": 35104,
+      "proof_len": 35104,
+      "prove_ms": 54.359,
+      "verified": true,
+      "verify_ms": 6.831
+    },
+    {
+      "a_mt": 164,
+      "bytes": 35168,
+      "proof_len": 35168,
+      "prove_ms": 54.437,
+      "verified": true,
+      "verify_ms": 6.83
+    },
+    {
+      "a_mt": 160,
+      "bytes": 35040,
+      "proof_len": 35040,
+      "prove_ms": 54.393,
+      "verified": true,
+      "verify_ms": 6.835
+    },
+    {
+      "a_mt": 171,
+      "bytes": 35392,
+      "proof_len": 35392,
+      "prove_ms": 54.319,
+      "verified": true,
+      "verify_ms": 6.817
+    },
+    {
+      "a_mt": 166,
+      "bytes": 35232,
+      "proof_len": 35232,
+      "prove_ms": 54.44,
+      "verified": true,
+      "verify_ms": 6.82
+    },
+    {
+      "a_mt": 163,
+      "bytes": 35136,
+      "proof_len": 35136,
+      "prove_ms": 54.42,
+      "verified": true,
+      "verify_ms": 6.814
+    },
+    {
+      "a_mt": 160,
+      "bytes": 35040,
+      "proof_len": 35040,
+      "prove_ms": 54.333,
+      "verified": true,
+      "verify_ms": 6.777
+    },
+    {
+      "a_mt": 170,
+      "bytes": 35360,
+      "proof_len": 35360,
+      "prove_ms": 54.334,
+      "verified": true,
+      "verify_ms": 6.852
+    },
+    {
+      "a_mt": 162,
+      "bytes": 35104,
+      "proof_len": 35104,
+      "prove_ms": 54.501,
+      "verified": true,
+      "verify_ms": 6.838
+    },
+    {
+      "a_mt": 167,
+      "bytes": 35264,
+      "proof_len": 35264,
+      "prove_ms": 54.424,
+      "verified": true,
+      "verify_ms": 6.856
+    },
+    {
+      "a_mt": 155,
+      "bytes": 34880,
+      "proof_len": 34880,
+      "prove_ms": 54.452,
+      "verified": true,
+      "verify_ms": 6.837
+    },
+    {
+      "a_mt": 165,
+      "bytes": 35200,
+      "proof_len": 35200,
+      "prove_ms": 54.364,
+      "verified": true,
+      "verify_ms": 6.83
+    },
+    {
+      "a_mt": 171,
+      "bytes": 35392,
+      "proof_len": 35392,
+      "prove_ms": 54.341,
+      "verified": true,
+      "verify_ms": 6.87
+    },
+    {
+      "a_mt": 168,
+      "bytes": 35296,
+      "proof_len": 35296,
+      "prove_ms": 54.374,
+      "verified": true,
+      "verify_ms": 6.855
+    },
+    {
+      "a_mt": 165,
+      "bytes": 35200,
+      "proof_len": 35200,
+      "prove_ms": 54.371,
+      "verified": true,
+      "verify_ms": 6.845
+    },
+    {
+      "a_mt": 169,
+      "bytes": 35328,
+      "proof_len": 35328,
+      "prove_ms": 54.337,
+      "verified": true,
+      "verify_ms": 6.867
+    }
+  ],
+  "rows": 4096,
+  "s": 52,
+  "s_prime": 25,
+  "seed": 11,
+  "tau_prime": 110,
+  "worst_bytes": 35744
+}

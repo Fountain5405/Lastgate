@@ -1,0 +1,129 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running unittests src/lib.rs (<home>/musings-jobs/fcmp-digit-tests/target/try1/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)
+DIGIT_PARAM NUM_BITS=253
+DIGIT_PARAM q=0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed (scalar field of the leaf curve, Ed25519)
+DIGIT_PARAM p=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed (circuit field, scalar field of Selene)
+DIGIT_PARAM K=244 checked: NUM_BITS*2^K=0x0fd0000000000000000000000000000000000000000000000000000000000000 < q (so NUM_BITS*2^(K-1) < q/2), and NUM_BITS*2^(K+1)=0x1fa0000000000000000000000000000000000000000000000000000000000000 > q (K is the largest such value)
+DIGIT_VALUE x=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7 (x < 2^(K-1) = 2^243)
+DIGIT_VALUE honest_digits: digit_sum=253 top_nonzero_index=232 integer_value=x
+DIGIT_VALUE honest_digits_hex_d0_first=[1,1,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_VALUE S=x+q=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4 (integer)
+DIGIT_VALUE v_control=x mod p=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_VALUE v_test1=S mod p=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_VALUE test1_digits: digit_sum=253 top_nonzero_index=245 integer_value=x+q value_mod_q=x value_mod_p=v_test1
+DIGIT_VALUE test1_digits_hex_d0_first=[0,0,1,0,1,1,0,1,0,1,1,1,0,0,0,0,0,0,1,1,0,0,1,0,1,1,1,1,1,0,0,1,1,0,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,1,0,0,1,0,1,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,0,1,0,1,1,1,0,0,1,1,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,0,10,78,0,0,0,0,0,0,0]
+DIGIT_VALUE X.x=0x500d00af4f34e35d1dd6cc5accba7f04d1517b8bd409236332078de60edbe9c8 X.y=0x2ba4f20199a2f9d2cace0a8bef4e36f0d19ccf41b25416d799acdb9ed7306c43 (public, the same for every case)
+DIGIT_CASE begin name=control digits=library fractional=false fix_k=None v_pub=none
+DIGIT_TEST P v=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P committed_digits_hex_d0_first=[1,1,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=control built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_CASE begin name=control_vpub_x digits=library fractional=false fix_k=None v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P v=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P committed_digits_hex_d0_first=[1,1,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=control_vpub_x built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_CASE begin name=sanity_honest_vpub_x_plus_1 digits=library fractional=false fix_k=None v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac8
+DIGIT_TEST P v=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P committed_digits_hex_d0_first=[1,1,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac8
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac8
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=sanity_honest_vpub_x_plus_1 built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_CASE begin name=sanity_honest_vpub_x_plus_q digits=library fractional=false fix_k=None v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_TEST P v=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P committed_digits_hex_d0_first=[1,1,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=sanity_honest_vpub_x_plus_q built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_CASE begin name=test1_malleated digits=caller-chosen fractional=false fix_k=None v_pub=none
+DIGIT_TEST P v=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_TEST P committed_digits_hex_d0_first=[0,0,1,0,1,1,0,1,0,1,1,1,0,0,0,0,0,0,1,1,0,0,1,0,1,1,1,1,1,0,0,1,1,0,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,1,0,0,1,0,1,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,0,1,0,1,1,1,0,0,1,1,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,0,10,78,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=test1_malleated built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_CASE begin name=test1_malleated_vpub_x_plus_q digits=caller-chosen fractional=false fix_k=None v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_TEST P v=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_TEST P committed_digits_hex_d0_first=[0,0,1,0,1,1,0,1,0,1,1,1,0,0,0,0,0,0,1,1,0,0,1,0,1,1,1,1,1,0,0,1,1,0,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,1,0,0,1,0,1,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,0,1,0,1,1,1,0,0,1,1,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,0,10,78,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=test1_malleated_vpub_x_plus_q built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_CASE begin name=test1b_control_fix digits=library fractional=false fix_k=Some(244) v_pub=none
+DIGIT_TEST P v=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P committed_digits_hex_d0_first=[1,1,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=Some(244) zero_constraints=9 v_pub=none
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=Some(244) zero_constraints=9 v_pub=none
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=test1b_control_fix built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_CASE begin name=test1b_control_fix_vpub_x digits=library fractional=false fix_k=Some(244) v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P v=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P committed_digits_hex_d0_first=[1,1,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=Some(244) zero_constraints=9 v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=Some(244) zero_constraints=9 v_pub=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=test1b_control_fix_vpub_x built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_CASE begin name=test1b_malleated_fix digits=caller-chosen fractional=false fix_k=Some(244) v_pub=none
+DIGIT_TEST P v=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_TEST P committed_digits_hex_d0_first=[0,0,1,0,1,1,0,1,0,1,1,1,0,0,0,0,0,0,1,1,0,0,1,0,1,1,1,1,1,0,0,1,1,0,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,1,0,0,1,0,1,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,0,1,0,1,1,1,0,0,1,1,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,0,10,78,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=Some(244) zero_constraints=9 v_pub=none
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=Some(244) zero_constraints=9 v_pub=none
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=test1b_malleated_fix built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_CASE begin name=test1b_malleated_fix_vpub_x_plus_q digits=caller-chosen fractional=false fix_k=Some(244) v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_TEST P v=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+DIGIT_TEST P committed_digits_hex_d0_first=[0,0,1,0,1,1,0,1,0,1,1,1,0,0,0,0,0,0,1,1,0,0,1,0,1,1,1,1,1,0,0,1,1,0,0,1,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,1,0,0,1,0,1,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,1,1,1,1,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,0,1,0,1,1,1,0,0,1,1,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0,0,0,0,0,10,78,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=Some(244) zero_constraints=9 v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=Some(244) zero_constraints=9 v_pub=0x100049483f06094cde3ddd050826f26eb3ad8f07790386a46d85d7d99f4c0eb4
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=test1b_malleated_fix_vpub_x_plus_q built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_CASE begin name=test2_fractional digits=library fractional=true fix_k=None v_pub=none
+DIGIT_TEST P v=0x000049483f06094cde3ddd050826f26e9ece9528d60be9ce157374bf42563ac7
+DIGIT_TEST P committed_digits_hex_d0_first=[3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8,1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc,1,0,0,0,1,1,0,1,0,1,1,1,0,0,0,1,1,0,1,0,1,0,0,1,0,0,0,0,1,0,1,1,1,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,0,0,1,1,1,0,1,0,1,0,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,1,0,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,0,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,0,1,1,1,1,0,0,0,1,1,1,1,0,1,1,0,0,1,1,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,1,80,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+DIGIT_TEST P circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_TEST V circuit: fix_k=None zero_constraints=0 v_pub=none
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+DIGIT_RESULT name=test2_fractional built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_SUMMARY begin
+DIGIT_RESULT name=control built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_RESULT name=control_vpub_x built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_RESULT name=sanity_honest_vpub_x_plus_1 built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_RESULT name=sanity_honest_vpub_x_plus_q built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_RESULT name=test1_malleated built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_RESULT name=test1_malleated_vpub_x_plus_q built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_RESULT name=test1b_control_fix built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_RESULT name=test1b_control_fix_vpub_x built=yes verify=ACCEPTED (verify()=Ok batch_c1=true batch_c2=true) expected=accept as_expected=yes
+DIGIT_RESULT name=test1b_malleated_fix built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_RESULT name=test1b_malleated_fix_vpub_x_plus_q built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_RESULT name=test2_fractional built=yes verify=REJECTED (verify()=Ok batch_c1=false batch_c2=true) expected=reject-or-not-built as_expected=yes
+DIGIT_SUMMARY end cases=11

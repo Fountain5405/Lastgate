@@ -1,0 +1,7 @@
+fetch exit=0
+build exit=0
+test exit=0
+test-ignored exit=0
+kat-py exit=0
+identity exit=0
+DONE

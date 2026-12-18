@@ -1,0 +1,49 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (target/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)
+FCMP_ROWS P mode=1 inputs=2 layers=1 c1_muls=213 c2_muls=0 c1_padded=256 c2_padded=128 c1_vcs=23 c2_vcs=0
+FCMP_ROWS V mode=1 inputs=2 layers=1 c1_muls=213 c2_muls=0 c1_padded=256 c2_padded=128 c1_vcs=23 c2_vcs=0
+MEASURE mode=1 layers=1 ok
+FCMP_ROWS P mode=1 inputs=2 layers=2 c1_muls=213 c2_muls=64 c1_padded=256 c2_padded=128 c1_vcs=24 c2_vcs=9
+FCMP_ROWS V mode=1 inputs=2 layers=2 c1_muls=213 c2_muls=64 c1_padded=256 c2_padded=128 c1_vcs=24 c2_vcs=9
+MEASURE mode=1 layers=2 ok
+FCMP_ROWS P mode=1 inputs=2 layers=3 c1_muls=317 c2_muls=64 c1_padded=512 c2_padded=128 c1_vcs=16 c2_vcs=10
+FCMP_ROWS V mode=1 inputs=2 layers=3 c1_muls=317 c2_muls=64 c1_padded=512 c2_padded=128 c1_vcs=16 c2_vcs=10
+MEASURE mode=1 layers=3 ok
+FCMP_ROWS P mode=1 inputs=2 layers=4 c1_muls=317 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=17 c2_vcs=19
+FCMP_ROWS V mode=1 inputs=2 layers=4 c1_muls=317 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=17 c2_vcs=19
+MEASURE mode=1 layers=4 ok
+FCMP_ROWS P mode=1 inputs=2 layers=5 c1_muls=421 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=20 c2_vcs=20
+FCMP_ROWS V mode=1 inputs=2 layers=5 c1_muls=421 c2_muls=128 c1_padded=512 c2_padded=128 c1_vcs=20 c2_vcs=20
+MEASURE mode=1 layers=5 ok
+FCMP_ROWS P mode=1 inputs=2 layers=6 c1_muls=421 c2_muls=192 c1_padded=512 c2_padded=256 c1_vcs=21 c2_vcs=17
+FCMP_ROWS V mode=1 inputs=2 layers=6 c1_muls=421 c2_muls=192 c1_padded=512 c2_padded=256 c1_vcs=21 c2_vcs=17
+MEASURE mode=1 layers=6 ok
+FCMP_ROWS P mode=1 inputs=2 layers=7 c1_muls=525 c2_muls=192 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=18
+FCMP_ROWS V mode=1 inputs=2 layers=7 c1_muls=525 c2_muls=192 c1_padded=1024 c2_padded=256 c1_vcs=16 c2_vcs=18
+MEASURE mode=1 layers=7 ok
+FCMP_ROWS P mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+FCMP_ROWS V mode=1 inputs=2 layers=8 c1_muls=525 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=17 c2_vcs=23
+MEASURE mode=1 layers=8 ok
+FCMP_ROWS P mode=1 inputs=2 layers=9 c1_muls=629 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=19 c2_vcs=24
+FCMP_ROWS V mode=1 inputs=2 layers=9 c1_muls=629 c2_muls=256 c1_padded=1024 c2_padded=256 c1_vcs=19 c2_vcs=24
+MEASURE mode=1 layers=9 ok
+FCMP_ROWS P mode=2 inputs=2 layers=1 c1_muls=466 c2_muls=0 c1_padded=512 c2_padded=128 c1_vcs=12 c2_vcs=0
+FCMP_ROWS V mode=2 inputs=2 layers=1 c1_muls=466 c2_muls=0 c1_padded=512 c2_padded=128 c1_vcs=12 c2_vcs=0
+
+thread 'tests::measure_rows' (1435454) panicked at crypto/fcmps/src/tests.rs:527:5:
+assertion failed: params.curve_1_generators.verify(verifier_1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p full-chain-membership-proofs --lib`

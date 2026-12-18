@@ -1,0 +1,11 @@
+ prototype/smallwood/src/bin/measure.rs |  61 +++++++-
+ prototype/smallwood/src/encoding.rs    |  55 ++++++-
+ prototype/smallwood/src/hash.rs        |  22 ++-
+ prototype/smallwood/src/lib.rs         |   5 +-
+ prototype/smallwood/src/params.rs      |  41 +++++-
+ prototype/smallwood/src/proof.rs       |  24 ++--
+ prototype/smallwood/src/prover.rs      |  66 ++++++---
+ prototype/smallwood/src/sumcheck.rs    | 255 +++++++++++++++++++++++----------
+ prototype/smallwood/src/transcript.rs  |  40 ++++--
+ prototype/smallwood/src/verifier.rs    |  69 ++++++---
+ 10 files changed, 486 insertions(+), 152 deletions(-)

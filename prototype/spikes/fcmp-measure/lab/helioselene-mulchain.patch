@@ -1,0 +1,202 @@
+diff --git a/crypto/helioselene/Cargo.toml b/crypto/helioselene/Cargo.toml
+index 687efc9..f58c3cc 100644
+--- a/crypto/helioselene/Cargo.toml
++++ b/crypto/helioselene/Cargo.toml
+@@ -53,6 +53,10 @@ ff-group-tests = "0.13"
+ name = "helioselene"
+ harness = false
+ 
++[[bench]]
++name = "mulchain"
++harness = false
++
+ [features]
+ alloc = ["std-shims", "ciphersuite/alloc", "ec-divisors"]
+ std = [
+diff --git a/crypto/helioselene/benches/mulchain.rs b/crypto/helioselene/benches/mulchain.rs
+new file mode 100644
+index 0000000..71426ce
+--- /dev/null
++++ b/crypto/helioselene/benches/mulchain.rs
+@@ -0,0 +1,181 @@
++//! Dependent-chain field multiplication benchmark (ns per multiplication).
++
++use core::hint::black_box;
++use std::time::Instant;
++
++use crypto_bigint::{
++  modular::runtime_mod::{DynResidue, DynResidueParams},
++  NonZero, Random, U384,
++};
++use helioselene::{group::ff::Field as _, Field25519, HelioseleneField};
++use rand_core::OsRng;
++
++const P_HEX: &str = "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff45";
++const R_HEX: &str = "3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97";
++const Q_HEX: &str = "7fffffffffffffffffffffffffffffffffffffffffffffffb63ee99829cad5ad95c413bf422c18410871b8078482190f";
++const QS_HEX: &str = "00000000000000000000000000000000000000000000000049c11667d6352a526a3bec40bdd3e7bef78e47f87b7de6f1";
++
++type W = [u64; 6];
++
++#[inline(always)]
++fn add_small(v: &mut W, s: u128) -> u128 {
++  let mut carry = s;
++  for limb in v.iter_mut() {
++    let x = *limb as u128 + carry;
++    *limb = x as u64;
++    carry = x >> 64;
++  }
++  carry
++}
++
++#[inline(always)]
++fn ge(a: &W, m: &W) -> bool {
++  for i in (0 .. 6).rev() {
++    if a[i] != m[i] {
++      return a[i] > m[i];
++    }
++  }
++  true
++}
++
++// Crandall multiplication: 2^384 = c (mod m). Result fully reduced.
++#[inline(always)]
++fn crandall_mul(a: &W, b: &W, c: u64, m: &W) -> W {
++  let mut t = [0u64; 12];
++  for i in 0 .. 6 {
++    let mut carry = 0u64;
++    for j in 0 .. 6 {
++      let x = (a[i] as u128) * (b[j] as u128) + (t[i + j] as u128) + (carry as u128);
++      t[i + j] = x as u64;
++      carry = (x >> 64) as u64;
++    }
++    t[i + 6] = carry;
++  }
++  // First fold: lo + hi * c
++  let mut v = [0u64; 6];
++  let mut carry = 0u128;
++  for k in 0 .. 6 {
++    let x = (t[k] as u128) + (t[k + 6] as u128) * (c as u128) + carry;
++    v[k] = x as u64;
++    carry = x >> 64;
++  }
++  // Second fold: the overflow limb times c, then a possible final carry times c
++  let mut over = add_small(&mut v, carry * (c as u128));
++  if over != 0 {
++    over = add_small(&mut v, over * (c as u128));
++  }
++  assert!(over == 0);
++  // v < 2^384; at most 4 subtractions are needed
++  for _ in 0 .. 4 {
++    if ge(&v, m) {
++      let mut borrow = 0u64;
++      for k in 0 .. 6 {
++        let (d1, b1) = v[k].overflowing_sub(m[k]);
++        let (d2, b2) = d1.overflowing_sub(borrow);
++        v[k] = d2;
++        borrow = (b1 | b2) as u64;
++      }
++    }
++  }
++  v
++}
++
++fn rand_below(m: &U384) -> U384 {
++  U384::random(&mut OsRng).rem(&NonZero::new(*m).unwrap())
++}
++
++fn check_crandall(name: &str, modulus: &U384, c: u64) {
++  let m = modulus.to_words();
++  let params = DynResidueParams::new(modulus);
++  let mont = |a: &U384, b: &U384| {
++    (DynResidue::new(a, params) * DynResidue::new(b, params)).retrieve().to_words()
++  };
++  let mut pairs = vec![];
++  for _ in 0 .. 1000 {
++    pairs.push((rand_below(modulus), rand_below(modulus)));
++  }
++  let x = rand_below(modulus);
++  let max = modulus.wrapping_sub(&U384::ONE);
++  pairs.push((max, max));
++  pairs.push((U384::ZERO, x));
++  pairs.push((x, U384::ZERO));
++  pairs.push((U384::ONE, x));
++  pairs.push((x, U384::ONE));
++  for (a, b) in pairs {
++    let got = crandall_mul(&a.to_words(), &b.to_words(), c, &m);
++    assert_eq!(got, mont(&a, &b), "{name} mismatch");
++  }
++  println!("CHECK field={name} ok");
++}
++
++fn run<T: Copy>(field: &str, iters: u64, x0: T, y: T, mul: impl Fn(T, T) -> T) {
++  let y = black_box(y);
++  let chain = |mut x: T, n: u64| {
++    for _ in 0 .. n {
++      x = mul(x, y);
++    }
++    black_box(x)
++  };
++  chain(x0, iters / 10);
++  let mut ns = vec![];
++  for _ in 0 .. 21 {
++    let start = Instant::now();
++    chain(x0, iters);
++    ns.push(start.elapsed().as_nanos() as f64 / iters as f64);
++  }
++  ns.sort_by(|a, b| a.partial_cmp(b).unwrap());
++  println!(
++    "MULCHAIN field={field} iters={iters} reps=21 median_ns={:.3} min_ns={:.3} max_ns={:.3}",
++    ns[10], ns[0], ns[20]
++  );
++}
++
++fn run_crandall(name: &str, modulus: &U384, c: u64, iters: u64) {
++  let m = modulus.to_words();
++  let x = rand_below(modulus).to_words();
++  let y = rand_below(modulus).to_words();
++  run(name, iters, x, y, |a, b| crandall_mul(&a, &b, c, &m));
++}
++
++fn run_mont(name: &str, modulus: &U384, iters: u64) {
++  let params = DynResidueParams::new(modulus);
++  let x = DynResidue::new(&rand_below(modulus), params);
++  let y = DynResidue::new(&rand_below(modulus), params);
++  run(name, iters, x, y, |a, b| a * b);
++}
++
++fn main() {
++  let p = U384::from_be_hex(P_HEX);
++  let r = U384::from_be_hex(R_HEX);
++  let q = U384::from_be_hex(Q_HEX);
++
++  // q + small == 2^383
++  let small = U384::from_be_hex(QS_HEX);
++  assert_eq!(q.wrapping_add(&small), U384::ONE.shl_vartime(383), "q constant wrong");
++  println!("CHECK field=q383 ok");
++  assert_eq!(p.wrapping_add(&U384::from_u64(187)), U384::ONE.shl_vartime(383), "p constant wrong");
++  assert_eq!(r.wrapping_add(&U384::from_u64(105)), U384::ONE.shl_vartime(382), "r constant wrong");
++
++  check_crandall("p383-crandall", &p, 374);
++  check_crandall("r382-crandall", &r, 420);
++
++  run(
++    "helioselene",
++    5_000_000,
++    HelioseleneField::random(&mut OsRng),
++    HelioseleneField::random(&mut OsRng),
++    |a, b| a * b,
++  );
++  run(
++    "ed25519-base",
++    10_000_000,
++    Field25519::random(&mut OsRng),
++    Field25519::random(&mut OsRng),
++    |a, b| a * b,
++  );
++  run_crandall("p383-crandall", &p, 374, 5_000_000);
++  run_crandall("r382-crandall", &r, 420, 5_000_000);
++  run_mont("p383-montgomery", &p, 2_000_000);
++  run_mont("q383-montgomery", &q, 2_000_000);
++  run_mont("r382-montgomery", &r, 2_000_000);
++}

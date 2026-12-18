@@ -1,0 +1,41 @@
+
+running 1 test
+test tests::digit_obs2_cases ... 4 C1 branch blinds and 3 C2 branch blinds took 3023ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3000ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3005ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3004ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3005ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2996ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3004ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3002ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2998ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2998ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3001ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3002ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2993ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3000ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3002ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3001ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2998ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3001ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3001ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2992ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3002ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2994ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3002ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2999ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2999ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2997ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2999ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 3002ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2934ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2931ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2930ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2929ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2929ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2930ms to calculate
+4 C1 branch blinds and 3 C2 branch blinds took 2927ms to calculate
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 937.65s
+

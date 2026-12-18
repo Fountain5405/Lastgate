@@ -1,0 +1,12 @@
+Selene Point add        took   2931795945 ticks
+Selene Point add        took          753 milliseconds
+helioselene mul         took   3515839236 ticks
+helioselene mul         took          903 milliseconds
+helioselene invert      took   3791285237 ticks
+helioselene invert      took          973 milliseconds
+Selene Point from_bytes took   2443993929 ticks
+Selene Point from_bytes took          627 milliseconds
+helioselene add         took   3515440227 ticks
+helioselene add         took          903 milliseconds
+helioselene sub         took   3516264648 ticks
+helioselene sub         took          903 milliseconds

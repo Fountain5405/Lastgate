@@ -1,0 +1,26 @@
+field alpha t M | Poseidon R_F R_P (sbox cost) [reference script, security margin on] | Rescue-Prime N [re-impl] | Anemoi rounds [re-impl; t=2l]
+p 7 3 128 | 8 46 (70); no margin 6 42 | 12 | n/a (odd width)
+p 7 3 192 | 8 70 (94); no margin 6 65 | 17 | n/a (odd width)
+p 7 4 128 | 8 46 (78); no margin 6 42 | 9 | 13
+p 7 4 192 | 8 70 (102); no margin 6 65 | 14 | 17
+q 3 3 128 | 8 83 (107); no margin 6 77 | 18 | n/a (odd width)
+q 3 3 192 | 8 127 (151); no margin 6 118 | 26 | n/a (odd width)
+q 3 4 128 | 8 84 (116); no margin 6 78 | 14 | 14
+q 3 4 192 | 8 128 (160); no margin 6 119 | 20 | 18
+q 5 3 128 | 8 56 (80); no margin 6 52 | 14 | n/a (odd width)
+q 5 3 192 | 8 85 (109); no margin 6 79 | 20 | n/a (odd width)
+q 5 4 128 | 8 56 (88); no margin 6 52 | 11 | 14
+q 5 4 192 | 8 85 (117); no margin 6 79 | 15 | 18
+q 7 3 128 | 8 46 (70); no margin 6 42 | 12 | n/a (odd width)
+q 7 3 192 | 8 70 (94); no margin 6 65 | 17 | n/a (odd width)
+q 7 4 128 | 8 46 (78); no margin 6 42 | 9 | 13
+q 7 4 192 | 8 70 (102); no margin 6 65 | 14 | 17
+r 5 3 128 | 8 56 (80); no margin 6 52 | 14 | n/a (odd width)
+r 5 3 192 | 8 85 (109); no margin 6 79 | 20 | n/a (odd width)
+r 5 4 128 | 8 56 (88); no margin 6 52 | 11 | 14
+r 5 4 192 | 8 85 (117); no margin 6 79 | 15 | 18
+r 7 3 128 | 8 46 (70); no margin 6 42 | 12 | n/a (odd width)
+r 7 3 192 | 8 70 (94); no margin 6 65 | 17 | n/a (odd width)
+r 7 4 128 | 8 46 (78); no margin 6 42 | 9 | 13
+r 7 4 192 | 8 70 (102); no margin 6 65 | 14 | 17
+2.00 s 11520 KB

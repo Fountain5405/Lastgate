@@ -1,0 +1,18 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+   Compiling ec-divisors v0.1.0 (<home>/musings-jobs/fcmp-digit-tests-obs2/tree-rel1/monero-oxide/crypto/divisors)
+   Compiling helioselene v0.1.0 (<home>/musings-jobs/fcmp-digit-tests-obs2/tree-rel1/monero-oxide/crypto/helioselene)
+   Compiling full-chain-membership-proofs v0.1.0 (<home>/musings-jobs/fcmp-digit-tests-obs2/tree-rel1/monero-oxide/crypto/fcmps)
+    Finished `release` profile [optimized] target(s) in 6.05s
+  Executable unittests src/lib.rs (<home>/musings-jobs/fcmp-digit-tests-obs2/target/rel1/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)

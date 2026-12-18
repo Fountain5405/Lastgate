@@ -1,0 +1,11 @@
++ [sha256] bash -c cd '<home>/musings-jobs/smallwood-degree7/kit' && sha256sum -c SHA256SUMS
++ [unpack] tar -xf <home>/musings-jobs/smallwood-degree7/kit/lastgate-d67f6f4.tar -C <home>/musings-jobs/smallwood-degree7/kit-smoke/src
++ [patch] bash -c cd '<home>/musings-jobs/smallwood-degree7/kit-smoke/src' && patch -p1 --forward < '<home>/musings-jobs/smallwood-degree7/kit/degree7.patch'
++ [build] cargo build --release --locked --offline --tests --bins
++ [test] cargo test --release --locked --offline
++ [kat-py] bash -c python3 -I tools/kat.py > '<home>/musings-jobs/smallwood-degree7/kit-smoke/logs/kat-py.out' && diff '<home>/musings-jobs/smallwood-degree7/kit-smoke/logs/kat-py.out' tests/kat.txt
++ [timing-d3-N4096] bash -c '<home>/musings-jobs/smallwood-degree7/kit-smoke/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 12 --d 3 --k 4096 --proofs 3 --seed 1 > '<home>/musings-jobs/smallwood-degree7/kit-smoke/timing/d3-N4096.json'
++ [timing-d3-N65536] bash -c '<home>/musings-jobs/smallwood-degree7/kit-smoke/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 16 --d 3 --k 4096 --proofs 3 --seed 1 > '<home>/musings-jobs/smallwood-degree7/kit-smoke/timing/d3-N65536.json'
++ [timing-d7-N4096] bash -c '<home>/musings-jobs/smallwood-degree7/kit-smoke/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 12 --d 7 --k 4096 --proofs 3 --seed 1 > '<home>/musings-jobs/smallwood-degree7/kit-smoke/timing/d7-N4096.json'
++ [timing-d7-N65536] bash -c '<home>/musings-jobs/smallwood-degree7/kit-smoke/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 16 --d 7 --k 4096 --proofs 3 --seed 1 > '<home>/musings-jobs/smallwood-degree7/kit-smoke/timing/d7-N65536.json'
++ [summary] bash -c python3 -I '<home>/musings-jobs/smallwood-degree7/kit/summarize.py' '<home>/musings-jobs/smallwood-degree7/kit-smoke'/timing/d3-N4096.json '<home>/musings-jobs/smallwood-degree7/kit-smoke'/timing/d3-N65536.json '<home>/musings-jobs/smallwood-degree7/kit-smoke'/timing/d7-N4096.json '<home>/musings-jobs/smallwood-degree7/kit-smoke'/timing/d7-N65536.json

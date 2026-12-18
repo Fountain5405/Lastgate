@@ -1,0 +1,14 @@
+[package]
+name = "curve383-msm"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# No `parallel`: arkworks stays single-threaded (no rayon). No `asm`: same portable code on all curves.
+[dependencies]
+ark-ff = { version = "0.6", default-features = false }
+ark-ec = { version = "0.6", default-features = false }
+ark-std = { version = "0.6", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,74 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling subtle v2.6.1
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.189
+   Compiling cfg-if v1.0.4
+   Compiling radium v0.7.0
+   Compiling tap v1.0.1
+   Compiling rustversion v1.0.23
+   Compiling funty v2.0.0
+   Compiling foldhash v0.2.0
+   Compiling wyz v0.5.1
+   Compiling spin v0.10.1
+   Compiling semver v1.0.28
+   Compiling hashbrown v0.16.1
+   Compiling cpufeatures v0.2.17
+   Compiling generic-array v0.14.7
+   Compiling rustc_version v0.4.1
+   Compiling bitvec v1.1.1
+   Compiling curve25519-dalek v4.1.3
+   Compiling syn v2.0.114
+   Compiling std-shims v0.1.5
+   Compiling generic-array v1.3.5
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling blake2 v0.10.6
+   Compiling sha2 v0.10.9
+   Compiling ff v0.13.1
+   Compiling group v0.13.0
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zeroize v1.9.0
+   Compiling flexible-transcript v0.3.4
+   Compiling multiexp v0.5.1
+   Compiling crypto-bigint v0.5.5
+   Compiling ciphersuite v0.4.2
+   Compiling generalized-bulletproofs v0.1.0 (<home>/work/musings/wl/work/monero-oxide/crypto/generalized-bulletproofs)
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling generalized-bulletproofs-circuit-abstraction v0.1.0 (<home>/work/musings/wl/work/monero-oxide/crypto/fcmps/circuit-abstraction)
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+   Compiling generalized-bulletproofs-ec-gadgets v0.1.0 (<home>/work/musings/wl/work/monero-oxide/crypto/fcmps/ec-gadgets)
+   Compiling dalek-ff-group v0.5.0
+   Compiling ec-divisors v0.1.0 (<home>/work/musings/wl/work/monero-oxide/crypto/divisors)
+   Compiling helioselene v0.1.0 (<home>/work/musings/wl/work/monero-oxide/crypto/helioselene)
+   Compiling full-chain-membership-proofs v0.1.0 (<home>/work/musings/wl/work/monero-oxide/crypto/fcmps)
+warning: variable does not need to be mutable
+   --> crypto/fcmps/src/tests.rs:721:8
+    |
+721 |   let (mut paths, root) = random_paths(params, layers, 2);
+    |        ----^^^^^
+    |        |
+    |        help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `full-chain-membership-proofs` (lib test) generated 1 warning (run `cargo fix --lib -p full-chain-membership-proofs --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 10.73s
+  Executable unittests src/lib.rs (target/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)

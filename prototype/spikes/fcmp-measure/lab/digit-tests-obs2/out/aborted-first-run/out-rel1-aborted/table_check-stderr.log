@@ -1,0 +1,18 @@
+warning: variant `InconsistentWitness` is never constructed
+   --> crypto/generalized-bulletproofs/src/inner_product.rs:101:3
+    |
+ 93 | pub(crate) enum IpProveError {
+    |                 ------------ variant in this enum
+...
+101 |   InconsistentWitness,
+    |   ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `IpProveError` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `generalized-bulletproofs` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running unittests src/lib.rs (<home>/musings-jobs/fcmp-digit-tests-obs2/target/rel1/release/deps/full_chain_membership_proofs-bffcaffedc3568ad)
+TABLE_CHECK curve=Helios order=0x7ffffffffffffffffffffffffffffffff735481d1969f317f9850b68df11df53 NUM_BITS=255 k_range=1..=510 hits=0 [] table_entries=255 distinct_x_coordinates=255
+TABLE_CHECK curve=Selene order=0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed NUM_BITS=255 k_range=1..=510 hits=0 [] table_entries=255 distinct_x_coordinates=255
+TABLE_CHECK curve=Ed25519 (not asked for; the group of the tables used in cases 1 to 4) order=0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed NUM_BITS=253 k_range=1..=510 hits=0 [] table_entries=253 distinct_x_coordinates=253

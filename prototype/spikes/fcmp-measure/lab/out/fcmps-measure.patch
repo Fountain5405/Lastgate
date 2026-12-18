@@ -1,0 +1,357 @@
+diff --git a/crypto/fcmps/src/circuit.rs b/crypto/fcmps/src/circuit.rs
+index fed2bc2..22ec7ae 100644
+--- a/crypto/fcmps/src/circuit.rs
++++ b/crypto/fcmps/src/circuit.rs
+@@ -148,6 +148,63 @@ where
+     self.tuple_member_of_list(transcript, vec![O.x(), O.y(), I.x(), I.y(), C.x(), C.y()], branch);
+   }
+ 
++  /// Measurement only: open `X = s G + t T`, and (mode 1/2) bind `s`'s digits to an ordinary
++  /// variable (mode 2 also constrains every digit to be a bit).
++  #[allow(clippy::too_many_arguments)]
++  pub(crate) fn extra_opening<T: Transcript, Parameters: DiscreteLogParameters>(
++    &mut self,
++    transcript: &mut T,
++    curve: &CurveSpec<C::F>,
++    G_table: &GeneratorTable<C::F, Parameters>,
++    T_table: &GeneratorTable<C::F, Parameters>,
++    X: (C::F, C::F),
++    s_claim: PointWithDlog<Parameters>,
++    t_claim: PointWithDlog<Parameters>,
++    mode: u8,
++    s_digits_witness: Option<Vec<C::F>>,
++  ) {
++    let s_dlog = s_claim.dlog.clone();
++    let (challenge, gens) = self.discrete_log_challenge(transcript, curve, &[G_table, T_table]);
++    let p1 = self.discrete_log(curve, s_claim, &challenge, &gens[0]);
++    let p2 = self.discrete_log(curve, t_claim, &challenge, &gens[1]);
++    self.incomplete_add_pub(X, p1, p2);
++    if mode == 0 {
++      return;
++    }
++
++    // One gate standing for "s used as an ordinary variable", bound to the digits
++    let mut weighted = LinComb::empty();
++    let mut pow = C::F::ONE;
++    for d in s_dlog.iter() {
++      weighted = weighted.term(pow, *d);
++      pow = pow + pow;
++    }
++    let witness = s_digits_witness.as_ref().map(|digits| {
++      let mut sum = C::F::ZERO;
++      let mut pow = C::F::ONE;
++      for d in digits {
++        sum += pow * *d;
++        pow = pow + pow;
++      }
++      (sum, C::F::ONE)
++    });
++    let (l, r, _o) = self.mul(None, None, witness);
++    self.constrain_equal_to_zero(LinComb::from(r).constant(-C::F::ONE));
++    self.constrain_equal_to_zero(LinComb::from(l) - &weighted);
++
++    if mode == 2 {
++      for (i, d) in s_dlog.iter().enumerate() {
++        let witness = s_digits_witness.as_ref().map(|digits| (digits[i], digits[i] - C::F::ONE));
++        let (_l, _r, o) = self.mul(
++          Some(LinComb::from(*d)),
++          Some(LinComb::from(*d).constant(-C::F::ONE)),
++          witness,
++        );
++        self.constrain_equal_to_zero(LinComb::from(o));
++      }
++    }
++  }
++
+   pub(crate) fn additional_layer_discrete_log_challenge<
+     T: Transcript,
+     Parameters: DiscreteLogParameters,
+diff --git a/crypto/fcmps/src/lib.rs b/crypto/fcmps/src/lib.rs
+index b05ad08..a3e537d 100644
+--- a/crypto/fcmps/src/lib.rs
++++ b/crypto/fcmps/src/lib.rs
+@@ -5,7 +5,11 @@
+ #![allow(non_snake_case)]
+ #![cfg_attr(test, recursion_limit = "256")]
+ 
+-use core::{marker::PhantomData, borrow::Borrow};
++use core::{
++  marker::PhantomData,
++  borrow::Borrow,
++  sync::atomic::{AtomicU8, AtomicUsize, Ordering::Relaxed},
++};
+ extern crate alloc;
+ use std_shims::{prelude::*, io};
+ 
+@@ -25,7 +29,7 @@ use ciphersuite::{
+   Ciphersuite,
+ };
+ 
+-use ec_divisors::DivisorCurve;
++use ec_divisors::{DivisorCurve, ScalarDecomposition};
+ use generalized_bulletproofs::{
+   BatchVerifier, PedersenVectorCommitment,
+   transcript::{Transcript as ProverTranscript, VerifierTranscript},
+@@ -62,6 +66,12 @@ pub const LAYER_TWO_LEN: usize = 18;
+ #[cfg(test)]
+ const TARGET_LAYERS: usize = 8;
+ 
++// Measurement knobs: 0 = unchanged circuit, 1 = extra opening with linear binding, 2 = mode 1 plus
++// bit constraints on s's digits
++pub(crate) static MEASURE_MODE: AtomicU8 = AtomicU8::new(0);
++// Extra C1 rows to reserve
++pub(crate) static EXTRA_ROWS: AtomicUsize = AtomicUsize::new(0);
++
+ const C1_LEAVES_ROWS_PER_INPUT: usize = 97;
+ const C1_BRANCH_ROWS_PER_INPUT: usize = 52;
+ const C2_ROWS_PER_INPUT_PER_LAYER: usize = 32;
+@@ -208,12 +218,32 @@ impl<C> Zeroize for Fcmp<C> {
+   }
+ }
+ 
++// The fixed public scalars for the measurement's extra opening
++fn measure_scalars<C: FcmpCurves>() -> (<C::OC as Ciphersuite>::F, <C::OC as Ciphersuite>::F) {
++  type F<C> = <<C as FcmpCurves>::OC as Ciphersuite>::F;
++  (
++    F::<C>::from(0x0123_4567_89ab_cdef) * F::<C>::from(0xfedc_ba98_7654_3210),
++    F::<C>::from(0x1111_2222_3333_4444) * F::<C>::from(0x5555_6666_7777_8888),
++  )
++}
++
++// X = s G + t T, as affine coordinates
++fn measure_x<C: FcmpCurves>(params: &FcmpParams<C>) -> (<C::C1 as Ciphersuite>::F, <C::C1 as Ciphersuite>::F)
++where
++  <C::OC as Ciphersuite>::G: DivisorCurve<FieldElement = <C::C1 as Ciphersuite>::F>,
++  <C::C1 as Ciphersuite>::G: DivisorCurve<FieldElement = <C::C2 as Ciphersuite>::F>,
++  <C::C2 as Ciphersuite>::G: DivisorCurve<FieldElement = <C::C1 as Ciphersuite>::F>,
++{
++  let (s, t) = measure_scalars::<C>();
++  <C::OC as Ciphersuite>::G::to_xy((params.T * t) - (params.G * s)).unwrap()
++}
++
+ impl<C> Fcmp<C> {
+   /// Returns how many rows would be used in each of the two IPAs.
+   ///
+   /// This may panic if too many inputs/layers are specified, causing an overflow. This may return
+   /// an incorrect value if either `inputs` or `layers` is zero.
+-  pub const fn ipa_rows(inputs: usize, layers: usize) -> (usize, usize) {
++  pub fn ipa_rows(inputs: usize, layers: usize) -> (usize, usize) {
+     // usize::max isn't `const`
+     const fn const_max(a: usize, b: usize) -> usize {
+       if a < b {
+@@ -225,7 +255,8 @@ impl<C> Fcmp<C> {
+ 
+     let non_leaves_c1_branches = layers.saturating_sub(1) / 2;
+     let c1_rows =
+-      inputs * (C1_LEAVES_ROWS_PER_INPUT + (non_leaves_c1_branches * C1_BRANCH_ROWS_PER_INPUT));
++      inputs * (C1_LEAVES_ROWS_PER_INPUT + (non_leaves_c1_branches * C1_BRANCH_ROWS_PER_INPUT)) +
++        EXTRA_ROWS.load(Relaxed);
+ 
+     let c2_branches = layers / 2;
+     let c2_rows = inputs * const_max(c2_branches * C2_ROWS_PER_INPUT_PER_LAYER, 1);
+@@ -279,7 +310,8 @@ where
+     const WORDS_PER_CLAIMED_POINT: usize = WORDS_PER_DLOG + WORDS_PER_DIVISOR;
+ 
+     let c1_words = (inputs * (WORDS_PER_DIVISOR + (4 * WORDS_PER_CLAIMED_POINT))) +
+-      ((inputs * ((layers - 1) / 2)) * WORDS_PER_CLAIMED_POINT);
++      ((inputs * ((layers - 1) / 2)) * WORDS_PER_CLAIMED_POINT) +
++      (if MEASURE_MODE.load(Relaxed) != 0 { 2 * WORDS_PER_CLAIMED_POINT } else { 0 });
+     let c2_words = (inputs * (layers / 2)) * WORDS_PER_CLAIMED_POINT;
+ 
+     {
+@@ -591,7 +623,30 @@ where
+     // This transcripts each input's branches, then the root
+     let transcripted_branches = branches.transcript_branches(&mut c1_tape, &mut c2_tape);
+     let transcripted_inputs = branches.transcript_inputs(&mut c1_tape);
++    let mode = MEASURE_MODE.load(Relaxed);
++    let (s, t) = measure_scalars::<C>();
++    let mut extra_claims = None;
++    if mode != 0 {
++      let s_blind = OBlind::new(params.G, ScalarDecomposition::new(s).unwrap()).unwrap();
++      let t_blind = OBlind::new(params.T, ScalarDecomposition::new(t).unwrap()).unwrap();
++      let s_digits = s_blind.0.scalar.decomposition().to_vec();
++      let mut append = |blind: &OBlind<<C::OC as Ciphersuite>::G>| {
++        let smd = &blind.0.scalar_mul_and_divisor;
++        c1_tape
++          .append_claimed_point::<C::OcParameters>(
++            Some(blind.0.scalar.decomposition()),
++            Some(smd.divisor.clone()),
++            Some((smd.x, smd.y)),
++            Some(vec![]),
++          )
++          .0
++      };
++      let s_claim = append(&s_blind);
++      let t_claim = append(&t_blind);
++      extra_claims = Some((s_claim, t_claim, s_digits));
++    }
+     let transcripted_blinds = branches.transcript_blinds(&mut c1_tape, &mut c2_tape);
++    let (c1_vcs, c2_vcs) = (c1_tape.commitments.len(), c2_tape.commitments.len());
+ 
+     // The blinds we have are for each input's branches
+     // We explicitly transcript each input's branches before transcripting anything else, so we
+@@ -720,6 +775,35 @@ where
+         transcripted_input,
+       )?;
+     }
++    if let Some((s_claim, t_claim, s_digits)) = extra_claims {
++      c1_circuit.extra_opening(
++        &mut transcript,
++        &CurveSpec {
++          a: <<C::OC as Ciphersuite>::G as DivisorCurve>::a(),
++          b: <<C::OC as Ciphersuite>::G as DivisorCurve>::b(),
++        },
++        &params.G_table,
++        &params.T_table,
++        measure_x::<C>(params),
++        s_claim,
++        t_claim,
++        mode,
++        Some(s_digits.into_iter().map(<C::C1 as Ciphersuite>::F::from).collect()),
++      );
++    }
++    eprintln!(
++      "FCMP_ROWS P mode={} inputs={} layers={} c1_muls={} c2_muls={} c1_padded={} c2_padded={} \
++       c1_vcs={} c2_vcs={}",
++      mode,
++      inputs,
++      layers,
++      c1_circuit.muls(),
++      c2_circuit.muls(),
++      c1_padded_pow_2,
++      c2_padded_pow_2,
++      c1_vcs,
++      c2_vcs
++    );
+     debug_assert!(transcripted_blinds_c1.next().is_none());
+     debug_assert!(transcripted_blinds_c2.next().is_none());
+ 
+@@ -855,6 +939,14 @@ where
+ 
+     // We now have committed to O, I, C, and all interpolated points
+ 
++    let mode = MEASURE_MODE.load(Relaxed);
++    let mut extra_claims = None;
++    if mode != 0 {
++      let s_claim = append_claimed_point_1(&mut c1_tape).0;
++      let t_claim = append_claimed_point_1(&mut c1_tape).0;
++      extra_claims = Some((s_claim, t_claim));
++    }
++
+     // The first circuit's tape opens the blinds from the second curve
+     let mut commitment_blind_claims_1 = vec![];
+     for _ in 0 .. (if c1_branches.is_empty() {
+@@ -968,6 +1060,36 @@ where
+       )?;
+     }
+ 
++    if let Some((s_claim, t_claim)) = extra_claims {
++      c1_circuit.extra_opening(
++        &mut transcript,
++        &CurveSpec {
++          a: <<C::OC as Ciphersuite>::G as DivisorCurve>::a(),
++          b: <<C::OC as Ciphersuite>::G as DivisorCurve>::b(),
++        },
++        &params.G_table,
++        &params.T_table,
++        measure_x::<C>(params),
++        s_claim,
++        t_claim,
++        mode,
++        None,
++      );
++    }
++    eprintln!(
++      "FCMP_ROWS V mode={} inputs={} layers={} c1_muls={} c2_muls={} c1_padded={} c2_padded={} \
++       c1_vcs={} c2_vcs={}",
++      mode,
++      inputs.len(),
++      layers,
++      c1_circuit.muls(),
++      c2_circuit.muls(),
++      c1_padded_pow_2,
++      c2_padded_pow_2,
++      c1_tape.commitments.len(),
++      c2_tape.commitments.len()
++    );
++
+     // Escape to the raw weights to form a GBP with
+     debug_assert!(c1_circuit.muls() <= c1_padded_pow_2);
+     debug_assert!(c2_circuit.muls() <= c2_padded_pow_2);
+diff --git a/crypto/fcmps/src/params.rs b/crypto/fcmps/src/params.rs
+index 9483fc9..a6f4c37 100644
+--- a/crypto/fcmps/src/params.rs
++++ b/crypto/fcmps/src/params.rs
+@@ -23,6 +23,9 @@ where
+   /// Initialization point for the hash function over the first curve.
+   pub(crate) curve_2_hash_init: <C::C2 as Ciphersuite>::G,
+ 
++  // Measurement patch: the leaf-curve generators G and T themselves
++  pub(crate) G: <C::OC as Ciphersuite>::G,
++  pub(crate) T: <C::OC as Ciphersuite>::G,
+   pub(crate) G_table: GeneratorTable<<C::C1 as Ciphersuite>::F, C::OcParameters>,
+   pub(crate) T_table: GeneratorTable<<C::C1 as Ciphersuite>::F, C::OcParameters>,
+   pub(crate) U_table: GeneratorTable<<C::C1 as Ciphersuite>::F, C::OcParameters>,
+@@ -77,6 +80,8 @@ where
+       curve_2_generators,
+       curve_1_hash_init,
+       curve_2_hash_init,
++      G,
++      T,
+       G_table,
+       T_table,
+       U_table,
+diff --git a/crypto/fcmps/src/tests.rs b/crypto/fcmps/src/tests.rs
+index a02771c..2484401 100644
+--- a/crypto/fcmps/src/tests.rs
++++ b/crypto/fcmps/src/tests.rs
+@@ -604,6 +604,49 @@ fn test_multiple_inputs() {
+   assert!(params.curve_2_generators.verify(verifier_2));
+ }
+ 
++// Measurement only. This flips global knobs, so run it alone (`cargo test measure_rows`).
++#[test]
++fn measure_rows() {
++  use core::sync::atomic::Ordering::Relaxed;
++  use generic_array::typenum::Unsigned;
++
++  let (G, T, U, V, params) = random_params(8);
++
++  for mode in [1u8, 2] {
++    let extra = match mode {
++      0 => 0,
++      1 => 19,
++      _ => 19 + <<Ed25519Params as DiscreteLogParameter>::ScalarBits as Unsigned>::USIZE,
++    };
++    MEASURE_MODE.store(mode, Relaxed);
++    EXTRA_ROWS.store(extra, Relaxed);
++
++    for layers in 1 ..= 9 {
++      let (paths, root) = random_paths(&params, layers, 2);
++
++      let mut output_blinds = vec![];
++      for _ in 0 .. paths.len() {
++        output_blinds.push(random_output_blinds(G, T, U, V));
++      }
++
++      let mut inputs = vec![];
++      for (path, output_blinds) in paths.iter().zip(&output_blinds) {
++        inputs.push(output_blinds.blind(&path.output).unwrap());
++      }
++
++      let branches = Branches::new(paths).unwrap();
++      let proof =
++        Fcmp::prove(&mut OsRng, &params, blind_branches(&params, branches, output_blinds)).unwrap();
++
++      verify_fn(1, 1, &proof, &params, root, layers, &inputs);
++      eprintln!("MEASURE mode={mode} layers={layers} ok");
++    }
++  }
++
++  MEASURE_MODE.store(0, Relaxed);
++  EXTRA_ROWS.store(0, Relaxed);
++}
++
+ #[test]
+ fn test_malleated_proofs() {
+   let (G, T, U, V, params) = random_params(2);

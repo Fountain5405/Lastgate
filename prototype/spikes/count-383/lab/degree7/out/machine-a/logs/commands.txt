@@ -1,0 +1,11 @@
++ [sha256] bash -c cd '<home>/work/musings/sw7/kit' && sha256sum -c SHA256SUMS
++ [unpack] tar -xf <home>/work/musings/sw7/kit/lastgate-d67f6f4.tar -C <home>/work/musings/sw7/work/src
++ [patch] bash -c cd '<home>/work/musings/sw7/work/src' && patch -p1 --forward < '<home>/work/musings/sw7/kit/degree7.patch'
++ [build] cargo build --release --locked --offline --tests --bins
++ [test] cargo test --release --locked --offline
++ [kat-py] bash -c python3 -I tools/kat.py > '<home>/work/musings/sw7/work/logs/kat-py.out' && diff '<home>/work/musings/sw7/work/logs/kat-py.out' tests/kat.txt
++ [timing-d3-N4096] bash -c '<home>/work/musings/sw7/work/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 12 --d 3 --k 4096 --proofs 15 --seed 1 > '<home>/work/musings/sw7/work/timing/d3-N4096.json'
++ [timing-d3-N65536] bash -c '<home>/work/musings/sw7/work/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 16 --d 3 --k 4096 --proofs 15 --seed 1 > '<home>/work/musings/sw7/work/timing/d3-N65536.json'
++ [timing-d7-N4096] bash -c '<home>/work/musings/sw7/work/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 12 --d 7 --k 4096 --proofs 15 --seed 1 > '<home>/work/musings/sw7/work/timing/d7-N4096.json'
++ [timing-d7-N65536] bash -c '<home>/work/musings/sw7/work/src/prototype/smallwood/target/release/measure' synth --lambda 128 --log-n 16 --d 7 --k 4096 --proofs 15 --seed 1 > '<home>/work/musings/sw7/work/timing/d7-N65536.json'
++ [summary] bash -c python3 -I '<home>/work/musings/sw7/kit/summarize.py' '<home>/work/musings/sw7/work'/timing/d3-N4096.json '<home>/work/musings/sw7/work'/timing/d3-N65536.json '<home>/work/musings/sw7/work'/timing/d7-N4096.json '<home>/work/musings/sw7/work'/timing/d7-N65536.json
