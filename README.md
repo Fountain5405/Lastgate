@@ -14,6 +14,8 @@ Every output is created and spent under two independent proofs:
 
 Breaking one of them, for example by a quantum computer or a broken curve, is not enough to forge or steal. The rule is meant to go live at the planned hop to 384-bit curves, inside Jamtis addresses.
 
+**Paused since 2026-12-18.** The owner has put the work on hold. `STATUS.md` says where it stopped and what was left undone.
+
 ## In plain words
 
 **The problem.** Monero protects your coins with elliptic-curve mathematics, and that mathematics can fail in more than one way. A large enough quantum computer could break it. So could a new mathematical attack that runs on ordinary computers, and that risk is not hypothetical: Monero is already planning to move from its 256-bit curves to 384-bit ones because of a reported attack that would weaken today's curves (Monero Research Lab issue #170; tevador's proposed curves aim for about 128-bit security "even under the rumored attack"). If a curve breaks, by either route, someone could create coins out of thin air or spend coins that aren't theirs. The usual fix is to switch to new mathematics and make every old coin pass through a "turnstile": a one-time gate where coins are moved into the new system and counted. Turnstiles cost privacy, because coins passing through them can reveal amounts. They also usually need caps or deadlines, and anyone who misses the deadline can lose their coins.
