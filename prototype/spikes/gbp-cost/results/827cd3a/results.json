@@ -1,0 +1,139 @@
+{
+  "crate_versions": {
+    "bulletproofs": "4.0.0",
+    "curve25519-dalek-ng": "4.1.1",
+    "merlin": "3.0.0"
+  },
+  "curve": "ristretto",
+  "results": {
+    "k12": {
+      "gates": 4096,
+      "linear_constraints": 8192,
+      "proof_bytes": 1185,
+      "prove_ms": [
+        665.623428,
+        653.240237,
+        654.429112
+      ],
+      "setup_ms": 56.435503,
+      "verify_ms": [
+        42.739302,
+        42.730394999999994,
+        42.409873
+      ]
+    },
+    "k15": {
+      "gates": 32768,
+      "linear_constraints": 65536,
+      "proof_bytes": 1377,
+      "prove_ms": [
+        5289.310731,
+        5287.284161,
+        5288.717664
+      ],
+      "setup_ms": 455.327243,
+      "verify_ms": [
+        334.083045,
+        329.834591,
+        328.468638
+      ]
+    },
+    "k16": {
+      "gates": 65536,
+      "linear_constraints": 131072,
+      "proof_bytes": 1441,
+      "prove_ms": [
+        10626.584505,
+        10577.638529,
+        10589.021447000001
+      ],
+      "setup_ms": 904.134376,
+      "verify_ms": [
+        675.79584,
+        676.897086,
+        681.615946
+      ]
+    },
+    "k17": {
+      "gates": 131072,
+      "linear_constraints": 262144,
+      "proof_bytes": 1505,
+      "prove_ms": [
+        21218.630408
+      ],
+      "setup_ms": 1809.8948930000001,
+      "verify_ms": [
+        1336.87844
+      ]
+    },
+    "k18": {
+      "gates": 262144,
+      "linear_constraints": 524288,
+      "proof_bytes": 1569,
+      "prove_ms": [
+        45399.512614
+      ],
+      "setup_ms": 3679.564273,
+      "verify_ms": [
+        2871.166654
+      ]
+    },
+    "k19": {
+      "gates": 524288,
+      "linear_constraints": 1048576,
+      "proof_bytes": 1633,
+      "prove_ms": [
+        90893.5567
+      ],
+      "setup_ms": 7737.210377,
+      "verify_ms": [
+        5714.546864
+      ]
+    },
+    "k20": {
+      "gates": 1048576,
+      "linear_constraints": 2097152,
+      "proof_bytes": 1697,
+      "prove_ms": [
+        181336.460357
+      ],
+      "setup_ms": 15531.634933,
+      "verify_ms": [
+        11410.806612
+      ]
+    },
+    "k8": {
+      "gates": 256,
+      "linear_constraints": 512,
+      "proof_bytes": 929,
+      "prove_ms": [
+        44.8099,
+        44.069635000000005,
+        44.682196
+      ],
+      "setup_ms": 3.576447,
+      "verify_ms": [
+        3.838508,
+        3.840612,
+        3.848667
+      ]
+    },
+    "k9": {
+      "gates": 512,
+      "linear_constraints": 1024,
+      "proof_bytes": 993,
+      "prove_ms": [
+        87.638492,
+        86.31394,
+        86.19766800000001
+      ],
+      "setup_ms": 7.07267,
+      "verify_ms": [
+        6.639042000000001,
+        6.6478079999999995,
+        6.6503630000000005
+      ]
+    }
+  },
+  "threads": 32
+}
