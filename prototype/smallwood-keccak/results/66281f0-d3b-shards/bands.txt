@@ -1,0 +1,4 @@
+PASS every_byte_tx: rejected 144074 of 144074 (200 of 200 shards); must be equal
+PASS tightness_a_tx: successes 389 of 100000 attempts (200 of 200 shards); band 318..=476 of 100000
+PASS factor_q_b_tx: trials with a success 313 of 5000 (200 of 200 shards); band 241..=376 of 5000
+PASS controls_tx: passed 3000 of 3000 (200 of 200 shards); must be equal, 3000

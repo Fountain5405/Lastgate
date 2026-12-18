@@ -1,0 +1,140 @@
+{
+  "N": 2048,
+  "a_mt_expected": 138.42,
+  "a_mt_worst": 157,
+  "error_bits": {
+    "batch_alpha": 128.0,
+    "decs": 134.4,
+    "deg2_round": 127.0,
+    "lcs_gamma": 128.0,
+    "lcs_open": 128.62,
+    "level1_round": 126.42,
+    "linearization": 126.0,
+    "merge_gamma": 128.0,
+    "min": 124.09,
+    "out_point": 124.09,
+    "ringswitch_batch": 125.19
+  },
+  "eta_decs": 29,
+  "expected_bytes": 19466,
+  "fixed_len": 15037,
+  "formula_mismatch": 0,
+  "l_star": 11,
+  "mode": "size",
+  "n": 1,
+  "n_rows": 129,
+  "omega_i": 1396,
+  "paper_formula": 18799,
+  "phi": 12,
+  "proofs": [
+    {
+      "a_mt": 136,
+      "bytes": 19389,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 271.282,
+      "verified": true,
+      "verify_ms": 38.396
+    },
+    {
+      "a_mt": 142,
+      "bytes": 19581,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 271.429,
+      "verified": true,
+      "verify_ms": 38.637
+    },
+    {
+      "a_mt": 140,
+      "bytes": 19517,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 269.832,
+      "verified": true,
+      "verify_ms": 38.502
+    },
+    {
+      "a_mt": 141,
+      "bytes": 19549,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 271.477,
+      "verified": true,
+      "verify_ms": 38.792
+    },
+    {
+      "a_mt": 138,
+      "bytes": 19453,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 270.394,
+      "verified": true,
+      "verify_ms": 38.295
+    }
+  ],
+  "ratio": null,
+  "ratio_1024": null,
+  "s": 23,
+  "s_prime": 25,
+  "seed": 1,
+  "table1_kb": null,
+  "tau_prime": 196,
+  "variant": "z-committed",
+  "worst_bytes": 20061
+}

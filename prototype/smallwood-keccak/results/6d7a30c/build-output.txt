@@ -1,0 +1,26 @@
+   Compiling version_check v0.9.5
+   Compiling autocfg v1.5.1
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling cpufeatures v0.3.2
+   Compiling getrandom v0.4.4
+   Compiling rand_core v0.10.1
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling keccak v0.1.6
+   Compiling memchr v2.8.4
+   Compiling generic-array v0.14.7
+   Compiling num-traits v0.2.19
+   Compiling chacha20 v0.10.2
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.8
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha3 v0.10.9
+   Compiling rand v0.10.5
+   Compiling smallwood-keccak v0.1.0 (<lab checkout>/prototype/smallwood-keccak)
+    Finished `release` profile [optimized] target(s) in 4.04s

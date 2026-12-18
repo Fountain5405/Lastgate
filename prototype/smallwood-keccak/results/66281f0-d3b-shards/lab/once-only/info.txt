@@ -1,0 +1,12 @@
+start 2026-12-11T03:01:05Z
+commit 66281f0183959d71f71e3c5878f9af33e00334ec nice 10
+unit limits: MemoryMax=17179869184 cpu.max=200000 100000
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo 1.99.1 (5f94df478 2026-08-27)
+load: 128.35 128.31 135.21 129/5239 3009615
+2026-12-11T03:01:05Z start structure_tx_success
+2026-12-11T03:01:05Z start every_byte
+2026-12-11T03:27:09Z end structure_tx_success rc=0
+2026-12-11T04:15:56Z end every_byte rc=0
+end 2026-12-11T04:15:56Z load: 129.02 129.08 129.24 129/5206 3024763
+memory.peak 271814656

@@ -1,0 +1,9 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/tx_tamper.rs (target/release/deps/tx_tamper-fd8f012fad357b87)
+
+running 1 test
+test every_byte_tx ... SHARD every_byte_tx 126/200 720 720
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1171.94s
+

@@ -1,0 +1,590 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling autocfg v1.5.1
+   Compiling cpufeatures v0.3.2
+   Compiling libc v0.2.191
+   Compiling getrandom v0.4.4
+   Compiling rand_core v0.10.1
+   Compiling zmij v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling serde_json v1.0.157
+   Compiling keccak v0.1.6
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling generic-array v0.14.7
+   Compiling num-traits v0.2.19
+   Compiling chacha20 v0.10.2
+   Compiling num-integer v0.1.47
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling num-bigint v0.4.8
+   Compiling digest v0.10.7
+   Compiling sha3 v0.10.9
+   Compiling rand v0.10.5
+   Compiling smallwood-keccak v0.1.0 (<lab checkout>/prototype/smallwood-keccak)
+    Finished `release` profile [optimized] target(s) in 6.19s
+     Running unittests src/lib.rs (target/release/deps/smallwood_keccak-872a66d0aa23c014)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/measure.rs (target/release/deps/measure-3b48066f00eebbb5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/broken.rs (target/release/deps/broken-f9380df352179590)
+
+running 6 tests
+test false_y1 ... ok
+test intermediate_state_bit ... ok
+test last_instance_public ... ok
+test layer_bit ... ok
+test q_forcing_entries ... ok
+test x_and_z_bits ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.59s
+
+     Running tests/counters.rs (target/release/deps/counters-6c5cc06a3a8a4811)
+
+running 3 tests
+test mg_ctr_both_sides ... ok
+test rejected_candidate_counter ... ok
+test second_accepted_rejected ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.40s
+
+     Running tests/decs.rs (target/release/deps/decs-fd6aa802edf41098)
+
+running 10 tests
+test bad_row_rejected_p1 ... ok
+test bad_row_rejected_p512 ... ok
+test honest_p1 ... ok
+test honest_p512 ... ok
+test kat_leaf_and_hr ... ok
+test malformed_p1 ... ok
+test malformed_p512 ... ok
+test tamper_p1 ... ok
+test tamper_p512 ... ok
+test unopened_set_is_smallest_outside_e ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+
+     Running tests/field.rs (target/release/deps/field-d397153817b1f755)
+
+running 13 tests
+test axioms_and_inverses ... ok
+test binius_t3 ... ok
+test binius_t4 ... ok
+test binius_t6 ... ok
+test defining_relations ... ok
+test eq_and_lagrange ... ok
+test generators ... ok
+test python_products ... ok
+test rank ... ok
+test serialization ... ok
+test subfield_coords ... ok
+test two_implementations ... ok
+test two_implementations_1e6 ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.32s
+
+     Running tests/forge.rs (target/release/deps/forge-ddd69e752f73ae14)
+
+running 4 tests
+test controls ... ok
+test factor_q_b ... factor_q_b: 500 trials, successes so far 36
+factor_q_b: 1000 trials, successes so far 72
+factor_q_b: 1500 trials, successes so far 104
+factor_q_b: 2000 trials, successes so far 140
+factor_q_b: 2500 trials, successes so far 175
+factor_q_b: 3000 trials, successes so far 205
+factor_q_b: 3500 trials, successes so far 235
+factor_q_b: 4000 trials, successes so far 265
+factor_q_b: 4500 trials, successes so far 299
+factor_q_b: 5000 trials, successes so far 333
+trials with a success 333 (expected 308.4)
+ok
+test structure ... first commitment with a success: seed Some(22)
+ok
+test tightness_a ... tightness_a: 500 commitments, successes so far 31
+tightness_a: 1000 commitments, successes so far 60
+tightness_a: 1500 commitments, successes so far 85
+tightness_a: 2000 commitments, successes so far 111
+tightness_a: 2500 commitments, successes so far 146
+tightness_a: 3000 commitments, successes so far 185
+tightness_a: 3500 commitments, successes so far 218
+tightness_a: 4000 commitments, successes so far 251
+tightness_a: 4500 commitments, successes so far 293
+tightness_a: 5000 commitments, successes so far 326
+tightness_a: 5500 commitments, successes so far 358
+tightness_a: 6000 commitments, successes so far 379
+successes 400 (expected 397.1)
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9073.72s
+
+     Running tests/fs_order.rs (target/release/deps/fs_order-011e0d007baa169a)
+
+running 2 tests
+test flip_changes_exactly_later ... ok
+test order_of_challenges ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.92s
+
+     Running tests/keccak.rs (target/release/deps/keccak-1995c506f349957a)
+
+running 7 tests
+test a_tilde_brute ... ok
+test decomposed_round_c3 ... ok
+test f1600_zero_c2 ... ok
+test matches_crate ... ok
+test matrices_c3 ... ok
+test rc_matches_crate_table ... ok
+test rho_by_algorithm ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
+
+     Running tests/layer.rs (target/release/deps/layer-83adc45b8248dcf9)
+
+running 6 tests
+test a_combo_brute ... ok
+test completeness ... ok
+test corrupt_layer ... ok
+test layer_verify_zero_lambda ... ok
+test tamper_message ... ok
+test w_top_c4 ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 83.29s
+
+     Running tests/layout.rs (target/release/deps/layout-343bca3d766f1f40)
+
+running 9 tests
+test affine_maps_2_5 ... ok
+test boundaries ... ok
+test layer_relation_every_slot_c3 ... ok
+test mle_formulas_c4 ... ok
+test selector ... ok
+test slot_index ... ok
+test statement_kat_c2 ... ok
+test w_star_and_packing ... ok
+test witness_layout ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.25s
+
+     Running tests/lcs.rs (target/release/deps/lcs-06a7a1bfc81b3230)
+
+running 5 tests
+test false_constraint ... ok
+test honest_lcs ... ok
+test mask_sums_to_zero ... ok
+test power_sum_rule ... ok
+test tampering ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+
+     Running tests/linearize.rs (target/release/deps/linearize-d7bf931bb72fd352)
+
+running 6 tests
+test lcs_statement_positions ... ok
+test lcs_statement_zero_lam ... ok
+test lin_complete ... ok
+test lin_masked ... ok
+test lin_sound ... ok
+test lin_verify_rejects_wrong_length ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/measure.rs (target/release/deps/measure-9538c0a450bbd16d)
+
+running 2 tests
+test info_mode ... {
+  "constants": {
+    "a_matrix_ones": {
+      "a_left": 17600,
+      "a_off": 17600,
+      "a_right": 17600
+    },
+    "counters": "0..=255",
+    "k_over_i": 8,
+    "l_x": 11,
+    "m": "D = 24 / phi",
+    "m_lcs": 4,
+    "masks": {
+      "bits": 128,
+      "count": 16
+    },
+    "n_m": 16,
+    "pfx": {
+      "z-committed": "M2P-D3a-v1 02",
+      "z-free": "M2P-D3a-v1 01"
+    },
+    "phis": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      24
+    ]
+  },
+  "mode": "info",
+  "rows": [
+    {
+      "N": 2048,
+      "a_mt_expected": 138.42,
+      "a_mt_worst": 157,
+      "best_phi": {
+        "expected_bytes": 19316,
+        "phi": 12,
+        "s": 23,
+        "s_prime": 25
+      },
+      "error_bits": {
+        "batch_alpha": 128.0,
+        "decs": 134.4,
+        "deg2_round": 127.0,
+        "lcs_gamma": 128.0,
+        "lcs_open": 128.62,
+        "level1_round": 126.42,
+        "linearization": 126.0,
+        "merge_gamma": 128.0,
+        "min": 124.09,
+        "out_point": 124.09,
+        "ringswitch_batch": 125.19
+      },
+      "eta_decs": 29,
+      "expected_bytes": 19316,
+      "fixed_len": 14887,
+      "l_star": 11,
+      "n": 1,
+      "n_rows": 126,
+      "omega_i": 1312,
+      "paper_formula": 18649,
+      "phi": 12,
+      "ratio": 1.067,
+      "ratio_1024": 1.042,
+      "s": 23,
+      "s_prime": 25,
+      "table1_kb": 18.1,
+      "tau_prime": 196,
+      "variant": "z-free",
+      "worst_bytes": 19911
+    },
+    {
+      "N": 2048,
+      "a_mt_expect
+ok
+test size_mode ... {
+  "N": 512,
+  "a_mt_expected": 130.08,
+  "a_mt_worst": 158,
+  "error_bits": {
+    "batch_alpha": 128.0,
+    "decs": 131.18,
+    "deg2_round": 127.0,
+    "lcs_gamma": 128.0,
+    "lcs_open": 128.25,
+    "level1_round": 126.42,
+    "linearization": 126.0,
+    "merge_gamma": 128.0,
+    "min": 124.09,
+    "out_point": 124.09,
+    "ringswitch_batch": 125.19
+  },
+  "eta_decs": 27,
+  "expected_bytes": 25846,
+  "fixed_len": 21683,
+  "formula_mismatch": 0,
+  "l_star": 11,
+  "mode": "size",
+  "n": 1,
+  "n_rows": 111,
+  "omega_i": 1312,
+  "paper_formula": 24827,
+  "phi": 12,
+  "proofs": [
+    {
+      "a_mt": 130,
+      "bytes": 25843,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 198.705,
+      "verified": true,
+      "verify_ms": 46.938
+    }
+  ],
+  "ratio": null,
+  "ratio_1024": null,
+  "s": 26,
+  "s_prime": 47,
+  "seed": 1,
+  "table1_kb": null,
+  "tau_prime": 196,
+  "variant": "z-free",
+  "worst_bytes": 26739
+}
+
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests/merge.rs (target/release/deps/merge-99026cf28c7de01a)
+
+running 10 tests
+test a_tilde_c4 ... ok
+test accepted_point_hiding ... ok
+test chi_matches_product ... ok
+test completeness ... ok
+test counter_kat ... ok
+test counter_routine_8_5a ... ok
+test crafted_vectors_c6 ... ok
+test mg_ctr_absorbed ... ok
+test reject_all_restarts ... ok
+test second_accepted_counter_rejected ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.15s
+
+     Running tests/merkle.rs (target/release/deps/merkle-9572088bea79acbc)
+
+running 6 tests
+test adjacent_pairs_and_single_leaf ... ok
+test kat_root8_path8 ... ok
+test path_len_fixed ... ok
+test root_from_never_panics ... ok
+test roundtrip_and_tamper ... ok
+test statistics_25_of_2048 ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/params.rs (target/release/deps/params-e6a2eb31bf7d38b4)
+
+running 7 tests
+test error_bits_6_1 ... ok
+test rules_and_toy ... ok
+test shapes_2_6 ... ok
+test validation_1_4 ... ok
+test z_committed_rows ... ok
+test z_free_1024_512 ... ok
+test z_free_2048_rows ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.52s
+
+     Running tests/poly.rs (target/release/deps/poly-b71bb46fbc199293)
+
+running 4 tests
+test eval_on_dom_matches ... ok
+test interpolate_eval ... ok
+test k_polys ... ok
+test points_are_elem ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/prove.rs (target/release/deps/prove-8d8164faf69d6c17)
+
+running 10 tests
+test edge_shapes_round_trip ... ok
+test full_pipeline_trace_layout ... ok
+test kat_statement_c2 ... ok
+test padding_round_trip ... ok
+test public_bytes_bound ... ok
+test public_shape_and_param_gate ... ok
+test restart_round_trip ... ok
+test round_trip_n2 ... ok
+test table1_rows ... ok
+test zk_structure ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 58.82s
+
+     Running tests/regression.rs (target/release/deps/regression-39acd8b928e85ee1)
+
+running 1 test
+test frozen_proofs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+
+     Running tests/rejection.rs (target/release/deps/rejection-fa780dd270477064)
+
+running 2 tests
+test per_prefix_rates ... prefix 0: 685 / 1000 rejected
+prefix 1: 705 / 1000 rejected
+prefix 2: 720 / 1000 rejected
+prefix 3: 712 / 1000 rejected
+prefix 4: 709 / 1000 rejected
+prefix 5: 718 / 1000 rejected
+prefix 6: 740 / 1000 rejected
+prefix 7: 707 / 1000 rejected
+prefix 8: 707 / 1000 rejected
+prefix 9: 711 / 1000 rejected
+prefix 10: 696 / 1000 rejected
+prefix 11: 691 / 1000 rejected
+prefix 12: 703 / 1000 rejected
+prefix 13: 674 / 1000 rejected
+prefix 14: 721 / 1000 rejected
+prefix 15: 694 / 1000 rejected
+prefix 16: 709 / 1000 rejected
+prefix 17: 712 / 1000 rejected
+prefix 18: 681 / 1000 rejected
+prefix 19: 704 / 1000 rejected
+prefix 20: 717 / 1000 rejected
+prefix 21: 737 / 1000 rejected
+prefix 22: 724 / 1000 rejected
+prefix 23: 707 / 1000 rejected
+prefix 24: 706 / 1000 rejected
+prefix 25: 704 / 1000 rejected
+prefix 26: 706 / 1000 rejected
+prefix 27: 684 / 1000 rejected
+prefix 28: 732 / 1000 rejected
+prefix 29: 701 / 1000 rejected
+prefix 30: 717 / 1000 rejected
+prefix 31: 692 / 1000 rejected
+prefix 32: 692 / 1000 rejected
+prefix 33: 709 / 1000 rejected
+prefix 34: 712 / 1000 rejected
+prefix 35: 713 / 1000 rejected
+prefix 36: 726 / 1000 rejected
+prefix 37: 717 / 1000 rejected
+prefix 38: 711 / 1000 rejected
+prefix 39: 699 / 1000 rejected
+prefix 40: 704 / 1000 rejected
+prefix 41: 706 / 1000 rejected
+prefix 42: 719 / 1000 rejected
+prefix 43: 692 / 1000 rejected
+prefix 44: 688 / 1000 rejected
+prefix 45: 721 / 1000 rejected
+prefix 46: 742 / 1000 rejected
+prefix 47: 709 / 1000 rejected
+prefix 48: 694 / 1000 rejected
+prefix 49: 706 / 1000 rejected
+prefix 50: 713 / 1000 rejected
+prefix 51: 728 / 1000 rejected
+prefix 52: 713 / 1000 rejected
+prefix 53: 710 / 1000 rejected
+prefix 54: 711 / 1000 rejected
+prefix 55: 705 / 1000 rejected
+prefix 56: 712 / 1000 rejected
+prefix 57: 736 / 1000 rejected
+prefix 58: 687 / 1000 rejected
+prefix 59: 721 / 1000 rejected
+prefix 60: 690 / 1000 rejected
+prefix 61: 725 / 1000 rejected
+prefix 62: 726 / 1000 rejected
+prefix 63: 680 / 1000 rejected
+prefix 64: 691 / 1000 rejected
+prefix 65: 729 / 1000 rejected
+prefix 66: 706 / 1000 rejected
+prefix 67: 717 / 1000 rejected
+prefix 68: 718 / 1000 rejected
+prefix 69: 713 / 1000 rejected
+prefix 70: 710 / 1000 rejected
+prefix 71: 684 / 1000 rejected
+prefix 72: 722 / 1000 rejected
+prefix 73: 721 / 1000 rejected
+prefix 74: 719 / 1000 rejected
+prefix 75: 706 / 1000 rejected
+prefix 76: 741 / 1000 rejected
+prefix 77: 731 / 1000 rejected
+prefix 78: 711 / 1000 rejected
+prefix 79: 705 / 1000 rejected
+prefix 80: 716 / 1000 rejected
+prefix 81: 727 / 1000 rejected
+prefix 82: 720 / 1000 rejected
+prefix 83: 682 / 1000 rejected
+prefix 84: 724 / 1000 rejected
+prefix 85: 709 / 1000 rejected
+prefix 86: 719 / 1000 rejected
+prefix 87: 731 / 1000 rejected
+prefix 88: 706 / 1000 rejected
+prefix 89: 726 / 1000 rejected
+prefix 90: 717 / 1000 rejected
+prefix 91: 716 / 1000 rejected
+prefix 92: 730 / 1000 rejected
+prefix 93: 734 / 1000 rejected
+prefix 94: 693 / 1000 rejected
+prefix 95: 687 / 1000 rejected
+prefix 96: 712 / 1000 rejected
+prefix 97: 711 / 1000 rejected
+prefix 98: 693 / 1000 rejected
+prefix 99: 680 / 1000 rejected
+ok
+test rate_at_round_7 ... 7102 of 10000 rejected
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.09s
+
+     Running tests/ringswitch.rs (target/release/deps/ringswitch-8489ac15fdd8f111)
+
+running 8 tests
+test completeness ... ok
+test identity_c4 ... ok
+test lam_c4 ... ok
+test masks_hide_s_hat ... ok
+test rs_verify_zero_factor ... ok
+test s_hat_swap_keeps_rs_breaks_e_fin ... ok
+test s_is_mle ... ok
+test wrong_s_hat ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.39s
+
+     Running tests/sumcheck.rs (target/release/deps/sumcheck-753cb9e2892609d4)
+
+running 6 tests
+test bad_shape ... ok
+test false_claim ... ok
+test forms ... ok
+test honest ... ok
+test masks_hide ... ok
+test nodes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/tamper.rs (target/release/deps/tamper-3ca40cd7bc73ad76)
+
+running 5 tests
+test counter_bytes ... ok
+test every_97th_byte ... 400 alterations rejected
+ok
+test every_byte ... ZFree: 38798 alterations rejected, 0 accepted
+ZCommitted: 38586 alterations rejected, 0 accepted
+ok
+test random_truncations_and_flips ... ok
+test truncated_and_extended ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2689.87s
+
+     Running tests/transcript.rs (target/release/deps/transcript-33b965009b8c2411)
+
+running 8 tests
+test chal_is_stateless ... ok
+test chalc_is_not_chal ... ok
+test init_binds_everything ... ok
+test init_state_n5 ... ok
+test kat_vectors ... ok
+test labels_distinct ... ok
+test samplers ... ok
+test shake256_known_answer ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests smallwood_keccak
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

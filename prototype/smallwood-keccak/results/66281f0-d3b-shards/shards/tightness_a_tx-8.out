@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 1.73s
+     Running tests/tx_forge.rs (target/release/deps/tx_forge-1b6f110745eedc5b)
+
+running 1 test
+test tightness_a_tx ... SHARD tightness_a_tx 8/200 1 512
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 2651.98s
+

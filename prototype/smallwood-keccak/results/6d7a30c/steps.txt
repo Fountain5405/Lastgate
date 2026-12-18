@@ -1,0 +1,6 @@
+2026-12-10T10:12:46Z start build the measured binary (default features)
+2026-12-10T10:12:50Z end   build the measured binary (default features)
+2026-12-10T10:12:50Z start measurements
+2026-12-10T10:27:31Z end   measurements
+2026-12-10T10:27:31Z start tests (all, including ignored)
+2026-12-10T13:47:36Z end   tests (all, including ignored)

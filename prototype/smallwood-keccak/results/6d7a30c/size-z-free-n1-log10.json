@@ -1,0 +1,80 @@
+{
+  "N": 1024,
+  "a_mt_expected": 135.06,
+  "a_mt_worst": 160,
+  "error_bits": {
+    "batch_alpha": 128.0,
+    "decs": 134.78,
+    "deg2_round": 127.0,
+    "lcs_gamma": 128.0,
+    "lcs_open": 128.15,
+    "level1_round": 126.42,
+    "linearization": 126.0,
+    "merge_gamma": 128.0,
+    "min": 124.09,
+    "out_point": 124.09,
+    "ringswitch_batch": 125.19
+  },
+  "eta_decs": 28,
+  "expected_bytes": 21421,
+  "fixed_len": 17099,
+  "formula_mismatch": 0,
+  "l_star": 11,
+  "mode": "size",
+  "n": 1,
+  "n_rows": 120,
+  "omega_i": 1312,
+  "paper_formula": 20642,
+  "phi": 12,
+  "proofs": [
+    {
+      "a_mt": 132,
+      "bytes": 21323,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 207.698,
+      "verified": true,
+      "verify_ms": 38.835
+    },
+    {
+      "a_mt": 138,
+      "bytes": 21515,
+      "ctrs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prove_ms": 208.379,
+      "verified": true,
+      "verify_ms": 38.735
+    }
+  ],
+  "ratio": null,
+  "ratio_1024": null,
+  "s": 24,
+  "s_prime": 32,
+  "seed": 1,
+  "table1_kb": null,
+  "tau_prime": 196,
+  "variant": "z-free",
+  "worst_bytes": 22219
+}

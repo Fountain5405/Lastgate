@@ -1,0 +1,12 @@
+start 2026-12-11T02:19:26Z
+commit 66281f0183959d71f71e3c5878f9af33e00334ec SHARDS=200 JOBS=128 nice 10
+unit limits: MemoryMax=103079215104 cpu.max=12800000 100000
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo 1.99.1 (5f94df478 2026-08-27)
+Model name: AMD EPYC 7H12 64-Core Processor
+Thread(s) per core: 2
+Core(s) per socket: 64
+Socket(s): 2
+load: 222.33 222.14 222.11 223/4797 2997587
+end 2026-12-11T06:05:57Z load: 223.07 223.06 217.72 223/4811 3044795
+memory.peak 28995411968

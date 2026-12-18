@@ -1,0 +1,12 @@
+box: 5600G box (<host>), AMD Ryzen 5 5600G with Radeon Graphics, 6 cores / 12 threads, 14 GB RAM, 6.8.0-151-generic
+os: Ubuntu 24.04.5 LTS (PRETTY_NAME in /etc/os-release); kernel 6.8.0-151-generic
+governor during the run: performance (restored to powersave after)
+commit: 66281f0183959d71f71e3c5878f9af33e00334ec; toolchain: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+start: 2026-12-11T02:25:39Z UTC, load average 0.00 0.00 0.00 1/268 643955
+end:   2026-12-11T05:56:39Z UTC, load average 1.00 1.00 1.00 1/258 665092
+run: jobs/lab-d3b.sh in a systemd transient service (MemoryMax=6G, no swap, RuntimeMaxSec=32400, OOMPolicy=continue, no network, no new privileges, nice 0, no pinning); exit code of the service 0; lab-exit-code.txt 0
+memory (memory.txt, read every 30 s, so a peak shorter than that can be missed): largest single process RSS 256 MiB (2026-12-11T05:41:51Z); the service's anonymous memory 263 MiB (2026-12-11T05:41:51Z); the service's memory.peak, which also counts the page cache of the build and the results files, 927 MiB (2026-12-11T02:37:59Z)
+time -v over lab.sh: Elapsed (wall clock) time (h:mm:ss or m:ss): 3:30:59;Maximum resident set size (kbytes): 331840; (the maximum RSS of the largest single process; time -v sees every process lab.sh waited for)
+systemd OOMPolicy of the service: OOMPolicy=continue
+NOT idle: 1 of the 30-second checks during the run found another process; see monitor.txt.
+note on the one non-idle check: it was Ubuntu's own apt-daily.service (with apt-news.service and esm-cache.service), started by its systemd timer at 03:13:28Z and finished at 03:13:35Z; the journal says apt-daily consumed 6.407 s of CPU time. That was during the test step; the measurements step had already ended at 02:37:35Z, so no measure call overlapped it.

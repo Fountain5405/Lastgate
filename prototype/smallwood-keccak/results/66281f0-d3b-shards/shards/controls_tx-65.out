@@ -1,0 +1,9 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/tx_forge.rs (target/release/deps/tx_forge-1b6f110745eedc5b)
+
+running 1 test
+test controls_tx ... SHARD controls_tx 65/200 15 15
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 795.90s
+
