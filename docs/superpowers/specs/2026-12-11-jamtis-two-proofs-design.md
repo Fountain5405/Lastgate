@@ -10,7 +10,7 @@ Design note, 2026-12-11, third draft, revised after the review of the trimmed ti
 
 Labels: **[Decided]** the owner decided it. **[Decided for now]** the owner decided it for now and may change it. **[My call]** I decided it; the owner can overrule. **[Open]** it needs the owner or a measurement. **[Unverified]** it was not checked against a primary source. Figures are labelled measured, computed, estimated or relayed. **(helper agent)** marks a figure from the surveys of the helper agent (Fable 5.2). Those are its own estimates or recalled from memory. Only the items said to be checked were checked here.
 
-**Base.** Since 2026-12-16: tevador's "Jamtis-383 [draft]", gist created 2026-12-15 (https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801), cited as "J383 §n". It is a draft; its sections 7 and 8 read TODO.
+**Base.** Since 2026-12-16: tevador's "Jamtis-383" (titled "Jamtis-383 [draft]" until 2026-12-18), gist created 2026-12-15 (https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801), cited as "J383 §n". Section numbers follow the copy of 2026-12-17, which the copy of 2026-12-18 keeps. Its balance recovery (J383 §8) and security properties (J383 §9) were TODO when Lastgate was rebased onto it; §8 was filled in by 2026-12-17 and §9 on 2026-12-18.
 
 **History of the base.** This note was first built on tevador's Jamtis gist, file `jamtis-pq.md`, revision of 2026-10-08 (fetched read-only on 2026-12-11; it calls itself "Jamtis [draft]"; a digest is a local copy, not published). Jamtis-PQ included a CSIDH-1024 key exchange for post-quantum privacy. On 2026-12-16 the owner rebased Lastgate onto Jamtis-383, which drops every post-quantum part (read). The rebase changes names, sizes and the privacy text; no soundness or ownership argument used CSIDH (design review, 2026-12-16, section 4; argued). The Jamtis-PQ line references ("Lnnn") that earlier versions of this note used are replaced by Jamtis-383 section numbers.
 
@@ -130,7 +130,7 @@ All read from the draft, section numbers as given.
 - **Receiving** (J383 §7.5, §7.7): two shared secrets, both M-383 Diffie-Hellman, are hashed with D_e, input_context and enote_type into s_sr^ctx. Internal enotes use s_fr, and s_vb or s_vr, instead. Every per-output secret comes from s_sr^ctx (§6.8.1).
 - **Amount commitment** (J383 §7.1.3, §7.8.1): k_a = KeyDeriveW("Jamtis commitment mask" || s_sr^ctx || IntToBytes64(a) || K_1^j) and C_a = k_a G + a H.
 - **Spent marker.** The draft gives no formula. Key images need k_gi (§4.3), and input_context uses the first spent key image (§6.4).
-- **Not in the draft:** how a spend is authorised, hardware wallets, migration, balance recovery (§7, TODO) and security properties (§8, TODO).
+- **Not in the draft at the rebase (2026-12-16):** how a spend is authorised, hardware wallets, migration, balance recovery and security properties. Balance recovery (J383 §8) was added by 2026-12-17 and security properties (J383 §9) on 2026-12-18. The rest of this list has not been rechecked against the later copies.
 - **Curves** (J383 §3.3): M-383 for Diffie-Hellman only, Helios-383 for everything else, both over p = 2^383 − 187. Section 11 has more.
 - **Post-quantum provisions: none.** No CSIDH, no KEM, nothing hash-based. Its forward secrecy (§2.2) hides sender, receiver and amount from a curve-breaker who does not know the receiver's address; internal enotes stay hidden even from one who does.
 
@@ -683,7 +683,7 @@ On Jamtis-PQ, the earlier base, the 384-bit address was 550 characters (387-byte
 
 - How a later family checks nf once the suite's hash itself is replaced (the 2026-12-08 note's "second, unrelated hash"; option 4 of section 8 is one form of it).
 - The scanning cost of rebuilding records. Outside the proof, Rescue-Prime needs a 383-bit exponentiation per inverse S-box, and Griffin and Anemoi one per round.
-- Jamtis-383's security properties (J383 §9), TODO in the draft, and its balance recovery (J383 §8), which was TODO until the copy of 2026-12-17 and has not yet been compared with Lastgate's wallet rules. J383 section numbers in this note follow that copy, which moved sections 4 and later up by one. Every wallet rule Lastgate needs is therefore stated in `SPEC.md` section 6.
+- Jamtis-383's security properties (J383 §9), which were TODO until the copy of 2026-12-18 and have been compared only with `SPEC.md` 8a (no contradiction found; AI, not reviewed by a human), and its balance recovery (J383 §8), which was TODO until the copy of 2026-12-17 and has not yet been compared with Lastgate's wallet rules. J383 section numbers in this note follow that copy, which moved sections 4 and later up by one. Every wallet rule Lastgate needs is therefore stated in `SPEC.md` section 6.
 - The inconsistencies found in Jamtis-PQ (listed in its digest) no longer concern the base.
 - Fees and transaction weight for the larger proofs.
 - FCMP++'s internals: the lab ran its code for the row and verify figures (sections 6.4, 7), but nobody here has audited it. The digit claim rests on the review's reading of the code.
@@ -708,7 +708,7 @@ SPEC.md section 8a has the full text. In short:
 
 ## Sources
 
-- tevador, "Jamtis-383 [draft]", gist created 2026-12-15, the base since 2026-12-16 (fetched 2026-12-15): https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801
+- tevador, "Jamtis-383" (titled "Jamtis-383 [draft]" until 2026-12-18), gist created 2026-12-15, the base since 2026-12-16 (fetched 2026-12-15, 2026-12-17 and 2026-12-18): https://gist.github.com/tevador/8fc1e47ef9bce264a614fad71e335801
 - tevador, Jamtis gist, file `jamtis-pq.md`, revision of 2026-10-08, the base until 2026-12-16: https://gist.github.com/tevador/639d083c994c1ef9401832c08e2b7832
 - tevador, curves write-up, fetched 2026-12-11: (a local copy, not published).
 - tevador, "Turnstile design for Monero", gist revision of 2026-12-13, fetched 2026-12-14: https://gist.github.com/tevador/779adf19044683ab610393fd0c06cc5a.
