@@ -1,0 +1,39 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/zk_sim.rs (target/release/deps/zk_sim-8cf3769875fd23e0)
+
+running 1 test
+params: lambda=L128 N=1024 s=32 s'=2 eta_decs=12 n=472 n_tot=482 dP=33 dQ=65 eta=5
+T3: randomness words [("t (66 K)", 330), ("Rnd (n x s')", 944), ("mask pieces (eta x 2(s+s'))", 340), ("Md (eta_decs x (s+s'))", 408)] total 2022
+T3: free values [("trace msgs (66 K, deg-5 ext)", 330), ("Q coeffs 1..dQ (K, deg-5 ext)", 325), ("P_i(e_j) (F)", 944), ("M_{a,2}(e_j) (F)", 10), ("R_k(e_j), j in S (F)", 384), ("R_k(e_j), j in E (F)", 24)] total 2017
+T3 witness 0 challenges 0: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 0 challenges 1: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 0 challenges 2: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 0 challenges 3: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 0 challenges 4: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 1 challenges 0: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 1 challenges 1: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+test t3_rank has been running for over 60 seconds
+T3 witness 1 challenges 2: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 1 challenges 3: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 1 challenges 4: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 2 challenges 0: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 2 challenges 1: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 2 challenges 2: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 2 challenges 3: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 2 challenges 4: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 3 challenges 0: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 3 challenges 1: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 3 challenges 2: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 3 challenges 3: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 3 challenges 4: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 4 challenges 0: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 4 challenges 1: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 4 challenges 2: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 4 challenges 3: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 witness 4 challenges 4: full rank 2017/2017; diag ranks t->trace 330, Rnd->P(E) 944, mask->(Q,M2(E)) 335, Md->R 408; off-diagonal nonzero 0; affinity failures per free group: full [0, 320, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 expected diag ranks (spec 7.3) [330, 944, 335, 408]
+T3: 25/25 (witness, challenge) pairs with full rank, spec 7.3 diagonal ranks, zero off-diagonal blocks and affinity with t fixed
+test t3_rank ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 191.06s
+

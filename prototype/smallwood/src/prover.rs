@@ -145,3 +145,16 @@ pub fn prove_until_q<K: Ext, R: Rng + CryptoRng>(
 pub fn finish_for_tests<K: Ext>(c: &Committed<K>, q_coeffs: &[K]) -> (Vec<u8>, Vec<usize>) {
     finish_stage(&c.0, q_coeffs)
 }
+
+/// Test instrument (d1-zk-test): `prove` with the challenges taken from `ch` instead of the hash
+/// (interactive honest verifier). Every other step and check is the code of `prove`.
+#[cfg(feature = "test-instruments")]
+pub fn prove_with_challenges_for_tests<R: Rng + CryptoRng>(
+    params: &Params,
+    public: &tx::Public,
+    witness: &tx::Witness,
+    ch: &crate::transcript::Supplied,
+    rng: &mut R,
+) -> Result<Vec<u8>, ProveError> {
+    crate::transcript::with_supplied_challenges(ch, || prove(params, public, witness, rng))
+}

@@ -206,7 +206,7 @@ What the inputs do give:
 6. **Scope of the security claims.**
    - Classical, per-round only. There is no bound for the non-interactive proof.
    - The quantum line is a rule of thumb. Nothing is claimed to be post-quantum secure.
-   - Zero knowledge is argued, not tested.
+   - Zero knowledge is argued. One part was tested on 2026-12-18: honest-verifier zero knowledge of D1's interactive protocol, on the prototype, by a simulator test with controls (`prototype/smallwood/results/8e2b30f-zk-test/REPORT.md`). Nothing is tested for the non-interactive proof, for a malicious verifier, or for D3a and D3b.
    - Stage A's list-decoding rating rests on a bound we have not checked.
 7. **Open, unexplained results.**
    - At N = 512, D3a's 100-permutation proof is 15.4 percent above the paper's range.

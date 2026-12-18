@@ -171,10 +171,14 @@ and at 100 bits from 4,096 leaves up.
    it), the batching of three kinds of constraint in one sum-check, the split of the cubic check
    into products, and the handling of constraints that are linear from the start. The specification
    gives the argument for each (section 6.3).
-4. **Zero knowledge is argued, not tested.** The paper proves honest-verifier zero knowledge of the
-   interactive protocol; one of its proofs is only cited from an earlier paper we do not have; one
-   step (how a mask is split in two) is our own argument. No test establishes zero knowledge.
-   Nothing is claimed for the non-interactive proof or against a malicious verifier.
+4. **Zero knowledge is argued; one part of it was tested on 2026-12-18.** The paper proves
+   honest-verifier zero knowledge of the interactive protocol; one of its proofs is only cited
+   from an earlier paper we do not have; one step (how a mask is split in two) is our own
+   argument. A simulator test of that interactive protocol, as coded, passed in a lab run at
+   lambda 128 and two parameter sets, with controls (`results/8e2b30f-zk-test/REPORT.md`; read
+   by AI only). It takes hash values to hide and does not test that, and its step from measured
+   ranks to a uniform distribution is argued. Nothing is claimed, and nothing was tested, for the
+   non-interactive proof or against a malicious verifier.
 5. **The statement's own hashes give about 124 bits** against collisions (8 KoalaBear elements),
    whatever the proof system's level. A "128-bit" D1 proof is a 128-bit proof system over a
    statement with 124-bit hashes.

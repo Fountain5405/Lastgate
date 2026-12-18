@@ -1,0 +1,14 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/zk_sim.rs (target/release/deps/zk_sim-8cf3769875fd23e0)
+
+running 1 test
+params: lambda=L128 N=1024 s=67 s'=48 eta_decs=21 n=226 n_tot=236 dP=114 dQ=181 eta=5
+T3 control 1 (deterministic cut): randomness words [("t (66 K)", 330), ("Rnd (n x s')", 10848), ("mask pieces (eta x 2(s+s'))", 1150), ("Md (eta_decs x (s+s'))", 2415)] total 14743
+T3 control 1 (deterministic cut): free values [("trace msgs (66 K, deg-5 ext)", 330), ("Q coeffs 1..dQ (K, deg-5 ext)", 905), ("P_i(e_j) (F)", 10848), ("M_{a,2}(e_j) (F)", 240), ("R_k(e_j), j in S (F)", 1407), ("R_k(e_j), j in E (F)", 1008)] total 14738
+test t3_control_cut has been running for over 60 seconds
+T3 control 1 (deterministic cut) witness 0 challenges 0: full rank 14498/14738; diag ranks t->trace 330, Rnd->P(E) 10848, mask->(Q,M2(E)) 905, Md->R 2415; off-diagonal nonzero 0; affinity failures per free group: full [0, 900, 0, 0, 0, 0], t fixed [0, 0, 0, 0, 0, 0]
+T3 control 1: rank deficit in 1/1 runs (expected diag [330, 10848, 1145, 2415])
+test t3_control_cut ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 162.13s
+

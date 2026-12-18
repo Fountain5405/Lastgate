@@ -1477,7 +1477,36 @@ rule of 3.3.
    malicious verifier, or reuse of prover randomness.
 5. The proof length reveals a_MT(E), a function of the public set E only.
 
-No statistical or simulator test is planned in D1 (design, call 6).
+No statistical or simulator test was planned in D1 (design, call 6). One
+was run later; see 7.5.
+
+### 7.5 Simulator test (added 2026-12-18)
+
+A lab run tested honest-verifier zero knowledge of the interactive
+protocol as coded. It has three parts: a simulator that takes no
+witness (`src/zk_sim.rs`), checked by a verifier that is handed the
+same challenges; a replay of honest proofs from their challenges; and
+the ranks of the maps counted in 7.3, with two provers broken on
+purpose as controls. It passed at lambda 128, at the toy set of 8.1
+and at Params::best(L128, 1024). Report:
+`prototype/smallwood/results/8e2b30f-zk-test/REPORT.md` (measured in
+the lab; read by AI only). The limits of 7.4 stand. Rows 1, 2 and 12
+were taken to hide as hashes and were not tested, and items 1 and 4
+of 7.4 are untouched.
+
+The test found one thing this section did not say. Q is not an affine
+function of the prover's randomness taken as a whole. Constraint (L2)
+scales two of its coefficients by v (row 6), and v depends on t,
+so Q contains products of two elements of t. Measured: with all
+randomness varied, 320 of the 325 base-field coordinates of Q fail an
+affinity test at the toy set (900 of 905 at the other set); with t
+fixed, none fails. The cause is argued from the code and was not
+isolated by a measurement. Row 7 is not affected, since M is added to
+those terms and is uniform whatever t is (argued). But the count of
+7.3 has to be read in two steps: the trace messages are affine in t
+alone, and for fixed t everything else is affine in (Rnd, the mask
+pieces, Md). The test measured full rank in each step and zeros in
+the block between them. That this gives joint uniformity is argued.
 
 ## 8. Toy forgery test for the opening term C(dQ, s') / C(N, s')
 

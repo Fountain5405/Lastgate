@@ -1,0 +1,16 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/zk_sim.rs (target/release/deps/zk_sim-8cf3769875fd23e0)
+
+running 1 test
+params: lambda=L128 N=1024 s=32 s'=2 eta_decs=12 n=472 n_tot=482 dP=33 dQ=65 eta=5
+T2: replay equal on items 2..11 (2032 F words + h_R + s' tapes each) for 100/100 honest proofs
+T2 control: different valid transaction, same challenges: replay equal 100/100
+T2 control: honest proof with P_i(e_j) (free, row 8a) altered after the fact: replay differs 100/100
+T2 control: honest proof with M_{a,1}(e_j) altered after the fact: replay differs 100/100
+T2 control: honest proof with Md_k(e_j) altered after the fact: replay differs 100/100
+T2 control: honest proof with Q[0] altered after the fact: replay differs 100/100
+T2 control: honest proof with h_R altered after the fact: replay differs 100/100
+test t2_replay ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 13.97s
+

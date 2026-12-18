@@ -1,0 +1,18 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/zk_sim.rs (target/release/deps/zk_sim-8cf3769875fd23e0)
+
+running 1 test
+params: lambda=L128 N=1024 s=32 s'=2 eta_decs=12 n=472 n_tot=482 dP=33 dQ=65 eta=5
+T1: supplied-challenge verifier accepted 100/100 simulated proofs
+T1 control (a): accepted 100/100 honest supplied-challenge proofs
+T1 control (b): ordinary (Fiat-Shamir) verifier rejected 100/100 simulated proofs; public entry point rejected 100/100
+T1 control (c): root replaced by random: rejected 100/100
+T1 control (c): h_R replaced by random: rejected 100/100
+T1 control (c): Q[0] replaced by random: rejected 100/100
+T1 control (c): M_{a,1}(e_j) replaced by random: rejected 100/100
+T1 control (c): Md_k(e_j) replaced by random: rejected 100/100
+T1 control (c): sibling digest replaced by random: rejected 100/100
+test t1_simulator_accepted ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 9.81s
+

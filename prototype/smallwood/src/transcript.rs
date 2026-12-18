@@ -28,6 +28,28 @@ pub mod label {
 #[cfg(feature = "test-instruments")]
 thread_local! {
     static LOG: std::cell::RefCell<Option<Vec<(u8, Vec<u8>)>>> = const { std::cell::RefCell::new(None) };
+    static SUPPLIED: std::cell::RefCell<Option<Supplied>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Test instrument (d1-zk-test): the byte stream of every challenge, keyed by (label, index); the
+/// index is the round (0..14) for SC_R and 0 for every other label. Stands in for the interactive
+/// verifier's messages.
+#[cfg(feature = "test-instruments")]
+pub type Supplied = std::collections::BTreeMap<(u8, u32), Vec<u8>>;
+
+/// Test instrument (d1-zk-test): runs `f` with every `Transcript::chal` on this thread returning the
+/// supplied stream instead of the hash output. Nothing else changes. Panics on a missing key.
+#[cfg(feature = "test-instruments")]
+pub fn with_supplied_challenges<T>(ch: &Supplied, f: impl FnOnce() -> T) -> T {
+    SUPPLIED.with(|c| *c.borrow_mut() = Some(ch.clone()));
+    struct Reset;
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            SUPPLIED.with(|c| *c.borrow_mut() = None);
+        }
+    }
+    let _r = Reset;
+    f()
 }
 
 /// Test instrument: runs `f` and returns its result with (label, first 32 bytes of the stream) of
@@ -44,6 +66,9 @@ pub fn record_challenges<T>(f: impl FnOnce() -> T) -> (T, Vec<(u8, Vec<u8>)>) {
 pub struct Transcript {
     lambda: Lambda,
     ts: Vec<u8>,
+    /// Number of SC absorbs so far (the round index of the next SC_R), for supplied challenges.
+    #[cfg(feature = "test-instruments")]
+    n_sc: u32,
 }
 
 impl Transcript {
@@ -93,7 +118,12 @@ impl Transcript {
         for w in public_words {
             ser_f(*w, &mut d);
         }
-        Transcript { lambda: l, ts: h(l, TAG_FS_INIT, &[&d]) }
+        Transcript {
+            lambda: l,
+            ts: h(l, TAG_FS_INIT, &[&d]),
+            #[cfg(feature = "test-instruments")]
+            n_sc: 0,
+        }
     }
 
     /// Test instrument: INIT from the eleven parameter words directly, to change them one at a time.
@@ -105,10 +135,23 @@ impl Transcript {
     pub fn absorb(&mut self, label: u8, data: &[u8]) {
         let len = (data.len() as u32).to_le_bytes();
         self.ts = h(self.lambda, TAG_FS_ABSORB, &[&self.ts, &[label], &len, data]);
+        #[cfg(feature = "test-instruments")]
+        if label == label::SC {
+            self.n_sc += 1;
+        }
     }
 
     /// Does not change the state.
     pub fn chal(&self, label: u8) -> Stream {
+        #[cfg(feature = "test-instruments")]
+        if let Some(b) = SUPPLIED.with(|c| {
+            c.borrow().as_ref().map(|m| {
+                let idx = if label == label::SC_R { self.n_sc - 1 } else { 0 };
+                m.get(&(label, idx)).unwrap_or_else(|| panic!("no supplied challenge {label:#x}/{idx}")).clone()
+            })
+        }) {
+            return Stream::from_bytes(b);
+        }
         #[cfg(feature = "test-instruments")]
         LOG.with(|l| {
             if let Some(v) = l.borrow_mut().as_mut() {

@@ -1,6 +1,6 @@
 //! A counting check for the real point sets; it is NOT a test of zero knowledge.
 //!
-//! Spec 7.1 row 9a (item 8a of the proof) says: for fixed witness values W of a row, the map from
+//! Spec 7.1 row 8a says: for fixed witness values W of a row, the map from
 //! the s' random values Rnd on Om' to the row polynomial's values on E is a bijection, because Om
 //! and the domain are disjoint. This test checks that counting argument on the actual points of
 //! both real parameter sets. Nothing here simulates a proof or measures leakage; no test in this

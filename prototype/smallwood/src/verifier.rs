@@ -89,6 +89,18 @@ pub fn verify_custom_params_for_tests(params: &Params, public: &tx::Public, proo
     verify_any(params, public, proof)
 }
 
+/// Test instrument (d1-zk-test): `verify_custom_params_for_tests` with the challenges taken from
+/// `ch` instead of the hash (interactive honest verifier). Every other step and check is unchanged.
+#[cfg(feature = "test-instruments")]
+pub fn verify_with_challenges_for_tests(
+    params: &Params,
+    public: &tx::Public,
+    proof: &[u8],
+    ch: &crate::transcript::Supplied,
+) -> Result<(), Reject> {
+    crate::transcript::with_supplied_challenges(ch, || verify_any(params, public, proof))
+}
+
 /// Test instrument: (label, digest) of every challenge the verifier derives from (params, public,
 /// proof bytes), in order, or `None` if the replay stops early. It checks nothing else.
 #[cfg(feature = "test-instruments")]

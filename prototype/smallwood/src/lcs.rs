@@ -28,6 +28,19 @@ pub struct LcsProver<K: Ext> {
     _k: std::marker::PhantomData<K>,
 }
 
+/// Test instrument (d1-zk-test negative controls): 0 = honest; 1 = cut each M_a deterministically
+/// at degree s after sampling (spec 7.2); 2 + i = set Rnd[i][.] to zero.
+#[cfg(feature = "test-instruments")]
+pub mod zk_control {
+    thread_local! { pub static MODE: std::cell::Cell<usize> = const { std::cell::Cell::new(0) }; }
+    pub fn set(m: usize) {
+        MODE.with(|c| c.set(m));
+    }
+    pub fn get() -> usize {
+        MODE.with(|c| c.get())
+    }
+}
+
 /// Spec 3.3: draw both pieces uniformly, then fix the constant coefficient of the first.
 pub fn sample_mask_pieces<R: Rng + CryptoRng>(params: &Params, eta: usize, rng: &mut R) -> Vec<Vec<F>> {
     let (s, len) = (params.s, params.s + params.s_prime);
@@ -40,6 +53,19 @@ pub fn sample_mask_pieces<R: Rng + CryptoRng>(params: &Params, eta: usize, rng: 
             acc + eval(&m1, x) + x.exp_u64(s as u64) * eval(&m2, x)
         });
         m1[0] -= sigma * F::from_usize(s).inverse();
+        #[cfg(feature = "test-instruments")]
+        if zk_control::get() == 1 {
+            // M_a = m1 + X^s m2 (degree <= 2s + s' - 1); M_{a,1} := its low s coefficients, M_{a,2} := the rest
+            let mut ma = vec![F::ZERO; s + len];
+            m1.iter().enumerate().for_each(|(d, &c)| ma[d] += c);
+            m2.iter().enumerate().for_each(|(d, &c)| ma[s + d] += c);
+            let (lo, hi) = ma.split_at(s);
+            let (mut c1, c2) = (lo.to_vec(), hi.to_vec());
+            c1.resize(len, F::ZERO);
+            out.push(c1);
+            out.push(c2);
+            continue;
+        }
         out.push(m1);
         out.push(m2);
     }
@@ -47,7 +73,7 @@ pub fn sample_mask_pieces<R: Rng + CryptoRng>(params: &Params, eta: usize, rng: 
 }
 
 /// abar = sum_k gamma_k a_k, padded with zeros to n * s. None if a position is >= vec_len.
-fn abar<K: Ext>(params: &Params, gammas: &[K], constraints: &[Constraint<K>]) -> Option<Vec<K>> {
+pub(crate) fn abar<K: Ext>(params: &Params, gammas: &[K], constraints: &[Constraint<K>]) -> Option<Vec<K>> {
     let mut v = vec![K::ZERO; params.n * params.s];
     for (g, c) in gammas.iter().zip(constraints) {
         for &(i, a) in &c.coeffs {
@@ -72,6 +98,14 @@ impl<K: Ext> LcsProver<K> {
                 let ys: Vec<F> = (0..s + sp)
                     .map(|j| if j < s { u.get(i * s + j).copied().unwrap_or(F::ZERO) } else { rand_f(rng) })
                     .collect();
+                #[cfg(feature = "test-instruments")]
+                let ys = {
+                    let mut ys = ys;
+                    if zk_control::get() == 2 + i {
+                        ys[s..].iter_mut().for_each(|y| *y = F::ZERO);
+                    }
+                    ys
+                };
                 interpolate(&xs, &ys)
             })
             .collect();

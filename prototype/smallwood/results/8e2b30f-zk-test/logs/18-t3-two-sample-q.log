@@ -1,0 +1,10 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running tests/zk_sim.rs (target/release/deps/zk_sim-8cf3769875fd23e0)
+
+running 1 test
+params: lambda=L128 N=1024 s=32 s'=2 eta_decs=12 n=472 n_tot=482 dP=33 dQ=65 eta=5
+T3 two-sample (weak evidence): 2016 honest vs 2016 simulated proofs, 325 Q coordinates mod 16: mean X^2 15.08 (15 dof, expect 15), 0/325 above the 0.001 critical value (expect about 0.33)
+test t3_two_sample_q ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 7.63s
+

@@ -13,6 +13,8 @@ pub mod prover;
 pub mod sumcheck;
 pub mod transcript;
 pub mod verifier;
+#[cfg(feature = "test-instruments")]
+pub mod zk_sim;
 pub use params::*;
 pub use proof::Reject;
 pub use prover::{ProveError, prove};

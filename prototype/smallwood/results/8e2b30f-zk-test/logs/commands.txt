@@ -1,0 +1,20 @@
+01-default-build-no-feature: nice -n 10 cargo build --release --locked --offline -j 8 --lib
+02-full-suite: nice -n 10 cargo test --release --locked --offline -j 8
+03-t1: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t1_simulator_accepted -- --ignored --nocapture
+04-t2: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t2_replay -- --ignored --nocapture
+05-t3: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_rank -- --ignored --nocapture --exact
+06-t3-control-cut: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_control_cut -- --ignored --nocapture
+07-t3-control-zero-row: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_control_zero_row -- --ignored --nocapture
+08-t3-two-sample-q: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_two_sample_q -- --ignored --nocapture
+11-default-build-no-feature: nice -n 10 cargo build --release --locked --offline -j 8 --lib
+12-full-suite: nice -n 10 cargo test --release --locked --offline -j 8
+13-t1: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t1_simulator_accepted -- --ignored --nocapture
+14-t2: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t2_replay -- --ignored --nocapture
+15-t3: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_rank -- --ignored --nocapture --exact
+16-t3-control-cut: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_control_cut -- --ignored --nocapture
+17-t3-control-zero-row: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_control_zero_row -- --ignored --nocapture
+18-t3-two-sample-q: nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_two_sample_q -- --ignored --nocapture
+21-gateC-t2: ZK_SET=c nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t2_replay -- --ignored --nocapture
+22-gateC-t3: ZK_SET=c ZK_WIT=1 ZK_CH=1 nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_rank -- --ignored --nocapture --exact
+23-gateC-t3-control-cut: ZK_SET=c ZK_WIT=1 ZK_CH=1 nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_control_cut -- --ignored --nocapture
+24-gateC-t3-control-zero-row: ZK_SET=c ZK_WIT=1 ZK_CH=1 nice -n 10 cargo test --release --locked --offline -j 8 --test zk_sim t3_control_zero_row -- --ignored --nocapture
