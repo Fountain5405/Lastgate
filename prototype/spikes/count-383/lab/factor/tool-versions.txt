@@ -1,0 +1,6 @@
+ii  gmp-ecm        7.0.5+ds-1build1 amd64        Factor integers using the Elliptic Curve Method
+ii  pari-gp        2.15.4-2.1build1 amd64        PARI/GP Computer Algebra System binaries
+Unknown option: --version
+                  GP/PARI CALCULATOR Version 2.15.4 (released)
+          amd64 running linux (x86-64/GMP-6.3.0 kernel) 64-bit version
+Python 3.12.3

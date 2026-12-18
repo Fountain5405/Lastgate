@@ -1,0 +1,41 @@
+p=19701003098197239606139520050071806902539869635232723333974146702122860885748605305707133127442457820403313995153221 q=19701003098197239606139520050071806902539869635232723333972338253220733033033748376612768470393804324624333250107663
+input check (p-1) == P-1: 1
+== p-1
+factor 2^2 bits=2 ispseudoprime=1
+factor 3^1 bits=2 ispseudoprime=1
+factor 5^1 bits=3 ispseudoprime=1
+factor 10211^1 bits=14 ispseudoprime=1
+factor 575131529129^1 bits=40 ispseudoprime=1
+factor 1631235845567066729^1 bits=61 ispseudoprime=1
+factor 34275585315876169535825731013955432020686980960977076060073381689104960386232837^1 bits=265 ispseudoprime=1
+product(factors^exp * cofactor) == input: 1
+input check (p+1) == P+1: 1
+== p+1
+factor 2^1 bits=2 ispseudoprime=1
+factor 7^1 bits=3 ispseudoprime=1
+factor 109^1 bits=7 ispseudoprime=1
+factor 1051^1 bits=11 ispseudoprime=1
+cofactor bits=363 ispseudoprime=0 ispseudoprime==0 means BPSW compositeness proven-composite=1
+product(factors^exp * cofactor) == input: 1
+input check (q-1) == Q-1: 1
+== q-1
+factor 2^1 bits=2 ispseudoprime=1
+factor 53^1 bits=6 ispseudoprime=1
+factor 21391^1 bits=15 ispseudoprime=1
+factor 683489^1 bits=20 ispseudoprime=1
+factor 65314602877^1 bits=36 ispseudoprime=1
+factor 194629903015625546971737692610552428548723205207106032874727847809214217163120607712498933449^1 bits=307 ispseudoprime=1
+product(factors^exp * cofactor) == input: 1
+input check (q+1) == Q+1: 1
+== q+1
+factor 2^4 bits=2 ispseudoprime=1
+factor 3^1 bits=2 ispseudoprime=1
+factor 17^1 bits=5 ispseudoprime=1
+factor 101^1 bits=7 ispseudoprime=1
+factor 44244443708583031^1 bits=56 ispseudoprime=1
+factor 501242067601033631^1 bits=59 ispseudoprime=1
+factor 10778803506619868508050491020307765449839962887119899888565535143085611218039^1 bits=253 ispseudoprime=1
+product(factors^exp * cofactor) == input: 1
+2026-11-26 15:58:20
+11298
+3300

@@ -1,0 +1,197 @@
+[2026-12-14 14:01:23Z] trial division to 1e7: {'2': 4, '3': 1, '17': 1, '101': 1}; remaining pieces: [111] digits
+[2026-12-14 14:01:23Z] level B1=11000 curves=86 on composite of 367 bits
+GMP-ECM 7.0.5 [configured with GMP 6.3.0, --enable-asm-redc] [ECM]
+Input number is 239043427225262565595752281718013576278148292021363853304847823883963466232694481370277233430326688077853004879 (111 digits)
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3401532187
+Step 1 took 6ms
+Step 2 took 8ms
+Run 2 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:851527455
+Step 1 took 6ms
+Step 2 took 8ms
+Run 3 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3441693995
+Step 1 took 7ms
+Step 2 took 8ms
+Run 4 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:179441931
+Step 1 took 7ms
+Step 2 took 8ms
+********** Factor found in step 2: 44244443708583031
+Found prime factor of 17 digits: 44244443708583031
+Composite cofactor 5402789755923414483662706365520142679497438822556927559928575062462411493395105500845312869609 has 94 digits
+GMP-ECM 7.0.5 [configured with GMP 6.3.0, --enable-asm-redc] [ECM]
+Input number is 239043427225262565595752281718013576278148292021363853304847823883963466232694481370277233430326688077853004879 (111 digits)
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1363582863
+Step 1 took 6ms
+Step 2 took 8ms
+Run 2 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:48053138
+Step 1 took 7ms
+Step 2 took 8ms
+Run 3 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:221555854
+Step 1 took 7ms
+Step 2 took 8ms
+Run 4 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:755711177
+Step 1 took 7ms
+Step 2 took 7ms
+Run 5 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:298720008
+Step 1 took 6ms
+Step 2 took 8ms
+Run 6 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3685642028
+Step 1 took 7ms
+Step 2 took 8ms
+Run 7 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2056330220
+Step 1 took 7ms
+Step 2 took 8ms
+Run 8 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1945998765
+Step 1 took 7ms
+Step 2 took 8ms
+Run 9 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:4293362818
+Step 1 took 7ms
+Step 2 took 8ms
+Run 10 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3683050148
+Step 1 took 7ms
+Step 2 took 8ms
+Run 11 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2381286782
+Step 1 took 7ms
+Step 2 took 7ms
+Run 12 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1011499907
+Step 1 took 7ms
+Step 2 took 7ms
+Run 13 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2428441258
+Step 1 took 6ms
+Step 2 took 8ms
+Run 14 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:909108868
+Step 1 took 6ms
+Step 2 took 8ms
+Run 15 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3958374822
+Step 1 took 7ms
+Step 2 took 8ms
+Run 16 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1638946913
+Step 1 took 7ms
+Step 2 took 8ms
+Run 17 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2779041364
+Step 1 took 7ms
+Step 2 took 8ms
+Run 18 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2066638923
+Step 1 took 7ms
+Step 2 took 8ms
+Run 19 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2774798331
+Step 1 took 7ms
+Step 2 took 7ms
+Run 20 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1071117093
+Step 1 took 7ms
+Step 2 took 7ms
+Run 21 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1915823943
+Step 1 took 6ms
+Step 2 took 8ms
+Run 22 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1625865123
+Step 1 took 7ms
+Step 2 took 8ms
+Run 23 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3530467832
+Step 1 took 7ms
+Step 2 took 8ms
+Run 24 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2885990390
+Step 1 took 7ms
+Step 2 took 8ms
+Run 25 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:4198719060
+Step 1 took 6ms
+Step 2 took 8ms
+[2026-12-14 14:01:24Z] factor found: 44244443708583031
+[2026-12-14 14:01:24Z] level B1=11000 curves=86 on composite of 312 bits
+GMP-ECM 7.0.5 [configured with GMP 6.3.0, --enable-asm-redc] [ECM]
+Input number is 5402789755923414483662706365520142679497438822556927559928575062462411493395105500845312869609 (94 digits)
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2570281554
+Step 1 took 5ms
+Step 2 took 6ms
+Run 2 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:257087392
+Step 1 took 5ms
+Step 2 took 6ms
+Run 3 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3418396693
+Step 1 took 5ms
+Step 2 took 6ms
+Run 4 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1136866477
+Step 1 took 5ms
+Step 2 took 6ms
+Run 5 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1258103805
+Step 1 took 5ms
+********** Factor found in step 1: 501242067601033631
+Found prime factor of 18 digits: 501242067601033631
+Prime cofactor 10778803506619868508050491020307765449839962887119899888565535143085611218039 has 77 digits
+GMP-ECM 7.0.5 [configured with GMP 6.3.0, --enable-asm-redc] [ECM]
+Input number is 5402789755923414483662706365520142679497438822556927559928575062462411493395105500845312869609 (94 digits)
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1058153000
+Step 1 took 5ms
+Step 2 took 6ms
+Run 2 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2783090914
+Step 1 took 5ms
+Step 2 took 6ms
+Run 3 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3143595704
+Step 1 took 5ms
+Step 2 took 6ms
+Run 4 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1366450436
+Step 1 took 5ms
+Step 2 took 6ms
+Run 5 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:756378601
+Step 1 took 6ms
+Step 2 took 6ms
+Run 6 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:2822287903
+Step 1 took 6ms
+Step 2 took 6ms
+Run 7 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:3958689419
+Step 1 took 5ms
+Step 2 took 6ms
+Run 8 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:941457799
+Step 1 took 5ms
+Step 2 took 6ms
+Run 9 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1152585953
+Step 1 took 5ms
+Step 2 took 6ms
+Run 10 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1679551912
+Step 1 took 5ms
+Step 2 took 6ms
+Run 11 out of 25:
+Using B1=11000, B2=1873422, polynomial x^1, sigma=1:1318540843
+Step 1 took 6ms
+********** Factor found in step 1: 501242067601033631
+Found prime factor of 18 digits: 501242067601033631
+Prime cofactor 10778803506619868508050491020307765449839962887119899888565535143085611218039 has 77 digits
+[2026-12-14 14:01:24Z] factor found: 501242067601033631
+[2026-12-14 14:01:24Z] end: all pieces probable primes

@@ -1,0 +1,5 @@
+Files whose content or name was changed before publishing, to remove lab machine names, user names and local paths.
+Every other file is byte-identical to what the lab returned. The lab checksum file (lab-SHA256SUMS) refers to the original bytes and names.
+
+REPORT.md
+lab-SHA256SUMS
